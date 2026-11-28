@@ -2,9 +2,11 @@
 // Runs on CPU, no API key, no quota. Embeddings are cached per story id so
 // we only embed stories we haven't seen before.
 //
-// Cache file: cache/embeddings.json  ->  { [storyId]: number[384], ... }
+// Cache files: cache/embeddings/shard-N.json  ->  { [storyId]: number[384], ... }
+// Sharded by id hash so no single file can approach GitHub's 100MB ceiling.
+// The legacy monolithic cache/embeddings.json is migrated on first load.
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, unlinkSync } from 'fs';
 import { join } from 'path';
 import { pipeline, env } from '@xenova/transformers';
 
@@ -13,6 +15,20 @@ env.allowLocalModels = false;
 
 const CACHE_DIR = 'cache';
 const EMBED_FILE = join(CACHE_DIR, 'embeddings.json');
+const EMBED_SHARD_DIR = join(CACHE_DIR, 'embeddings');
+const SHARD_COUNT = 16;
+
+// Shard index from a small string hash — ids are not uniformly hex-shaped
+// (rss- prefixed ids all share their first char), so we hash the whole id.
+function shardIndex(id) {
+  let h = 5381;
+  for (let i = 0; i < id.length; i++) h = ((h << 5) + h + id.charCodeAt(i)) | 0;
+  return (h >>> 0) % SHARD_COUNT;
+}
+
+function shardPath(i) {
+  return join(EMBED_SHARD_DIR, `shard-${i.toString(16)}.json`);
+}
 const MODEL_ID = 'Xenova/all-MiniLM-L6-v2';
 const EMBED_DIM = 384;
 const MAX_TEXT_CHARS = 1000; // title + description + truncated content
@@ -29,8 +45,22 @@ async function getExtractor() {
 }
 
 function loadCache() {
-  if (!existsSync(EMBED_FILE)) return {};
-  try { return JSON.parse(readFileSync(EMBED_FILE, 'utf8')); } catch { return {}; }
+  const cache = {};
+  // Shards first, then merge the legacy monolith if present (migration — the
+  // monolith is deleted on the next save).
+  try {
+    if (existsSync(EMBED_SHARD_DIR)) {
+      for (let i = 0; i < SHARD_COUNT; i++) {
+        const p = shardPath(i);
+        if (!existsSync(p)) continue;
+        try { Object.assign(cache, JSON.parse(readFileSync(p, 'utf8'))); } catch {}
+      }
+    }
+  } catch {}
+  if (existsSync(EMBED_FILE)) {
+    try { Object.assign(cache, JSON.parse(readFileSync(EMBED_FILE, 'utf8'))); } catch {}
+  }
+  return cache;
 }
 
 function roundVec(v) {
@@ -38,10 +68,12 @@ function roundVec(v) {
 }
 
 function saveCache(cache) {
-  mkdirSync(CACHE_DIR, { recursive: true });
-  const out = {};
-  for (const [id, vec] of Object.entries(cache)) out[id] = roundVec(vec);
-  writeFileSync(EMBED_FILE, JSON.stringify(out));
+  mkdirSync(EMBED_SHARD_DIR, { recursive: true });
+  const shards = Array.from({ length: SHARD_COUNT }, () => ({}));
+  for (const [id, vec] of Object.entries(cache)) shards[shardIndex(id)][id] = roundVec(vec);
+  for (let i = 0; i < SHARD_COUNT; i++) writeFileSync(shardPath(i), JSON.stringify(shards[i]));
+  // Remove the legacy monolith once shards are written — it is fully migrated.
+  try { if (existsSync(EMBED_FILE)) unlinkSync(EMBED_FILE); } catch {}
 }
 
 // Drop embeddings for story ids that are no longer live (expired from the
@@ -56,7 +88,7 @@ export function pruneEmbeddings(liveIds) {
   for (const [id, vec] of Object.entries(cache)) {
     if (live.has(id)) { out[id] = vec; kept++; } else dropped++;
   }
-  if (dropped > 0) saveCache(out);
+  if (dropped > 0 || existsSync(EMBED_FILE)) saveCache(out);
   return { kept, dropped };
 }
 

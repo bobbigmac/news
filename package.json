@@ -11,6 +11,7 @@
     "preview": "vite preview",
     "watch": "node scripts/watch.js & vite",
     "test": "vitest run",
+    "audit": "node scripts/cache-audit.js",
     "test:unit": "vitest run test/view-model.test.js test/pipeline.test.js test/story-groups.test.js",
     "test:integration": "vitest run test/build-output.test.js test/catchup.test.js test/feed.test.js test/filter-bar.test.js test/glimpse.test.js test/manage-panels.test.js"
   },

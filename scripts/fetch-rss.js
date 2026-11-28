@@ -90,7 +90,7 @@ const TECHPRESS_FEEDS = [
 const SCIENCE_FEEDS = [
   { url: 'https://www.nature.com/nature.rss', category: 'Science', maxItems: 8, sourceName: 'Nature' },
   { url: 'https://phys.org/rss-feed/', category: 'Science', maxItems: 12, sourceName: 'Phys.org' },
-  { url: 'https://www.quantamagazine.org/quanta/feed/', category: 'Science', sourceName: 'Quanta Magazine' },
+  { url: 'https://www.quantamagazine.org/feed/', category: 'Science', sourceName: 'Quanta Magazine' },
   { url: 'https://scitechdaily.com/feed/', category: 'Science', sourceName: 'SciTechDaily' },
   { url: 'https://www.news-medical.net/syndication.axd?format=rss', category: 'Health', sourceName: 'News-Medical' },
 ];
@@ -115,7 +115,9 @@ const UKLOCAL_FEEDS = [
 const SPORTS_FEEDS = [
   { url: 'https://www.si.com/feed', category: 'Sports', sourceName: 'Sports Illustrated' },
   { url: 'https://feeds.bleacherreport.com/articles', category: 'Sports', sourceName: 'Bleacher Report' },
-  { url: 'https://www.espn.com/espn/rss/news', category: 'Sports', sourceName: 'ESPN' },
+  // ESPN disabled 2026-11-28 — returns HTTP 202 empty body (bot-hold) to
+  // non-browser agents; zero-yield in practice even though browsers see XML.
+  // { url: 'https://www.espn.com/espn/rss/news', category: 'Sports', sourceName: 'ESPN' },
   { url: 'https://www.mlbtraderumors.com/feed', category: 'Sports', sourceName: 'MLB Trade Rumors' },
   { url: 'https://www.the-race.com/rss/', category: 'Sports', sourceName: 'The Race' },
   { url: 'https://www.crash.net/rss', category: 'Sports', sourceName: 'Crash.net' },
@@ -125,12 +127,15 @@ const SPORTS_FEEDS = [
 // General/news digital additions: CNN's still-live RSS, investigative and
 // digital-native outlets, entertainment/celebrity desks, and US local papers.
 const DIGITAL_FEEDS = [
-  { url: 'http://rss.cnn.com/rss/edition.rss', category: 'General', sourceName: 'CNN' },
-  { url: 'http://rss.cnn.com/rss/edition_world.rss', category: 'World', sourceName: 'CNN' },
+  // CNN disabled 2026-11-28 — feeds serve but are frozen zombies (newest items
+  // April 2023; CNN killed RSS). Zero new articles can ever arrive.
+  // { url: 'http://rss.cnn.com/rss/edition.rss', category: 'General', sourceName: 'CNN' },
+  // { url: 'http://rss.cnn.com/rss/edition_world.rss', category: 'World', sourceName: 'CNN' },
   { url: 'https://www.occrp.org/en/feed', category: 'World', sourceName: 'OCCRP' },
   { url: 'https://www.thebulwark.com/feed', category: 'Politics', sourceName: 'The Bulwark' },
   { url: 'https://asiatimes.com/feed/', category: 'World', sourceName: 'Asia Times' },
-  { url: 'https://www.positive.news/feed/', category: 'General', sourceName: 'Positive News' },
+  // Positive News disabled 2026-11-28 — hard 403 even with realistic UA.
+  // { url: 'https://www.positive.news/feed/', category: 'General', sourceName: 'Positive News' },
   { url: 'https://www.digitalspy.com/rss/all.xml', category: 'Entertainment', sourceName: 'Digital Spy' },
   { url: 'https://www.tvline.com/feed/', category: 'Entertainment', sourceName: 'TVLine' },
   { url: 'https://www.tmz.com/rss.xml', category: 'Celebrity', sourceName: 'TMZ' },
@@ -238,6 +243,20 @@ function normalizeTechmemeItem(item, feed) {
     _plugin: 'tech',
     _pluginPriority: 0,
   };
+}
+
+// Full feed inventory regardless of which groups are enabled — for audit tooling.
+export function feedInventory() {
+  const groups = {
+    bbc: BBC_FEEDS, gaming: GAMING_FEEDS, urgent: URGENT_FEEDS, tech: TECHMEME_FEEDS,
+    sky: SKY_FEEDS, techpress: TECHPRESS_FEEDS, science: SCIENCE_FEEDS,
+    uklocal: UKLOCAL_FEEDS, sports: SPORTS_FEEDS, digital: DIGITAL_FEEDS,
+  };
+  const out = [];
+  for (const [group, feeds] of Object.entries(groups)) {
+    for (const f of feeds) out.push({ ...f, group });
+  }
+  return out;
 }
 
 export async function fetchRssFeeds() {

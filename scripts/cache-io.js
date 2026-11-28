@@ -16,5 +16,10 @@ export function loadJson(path, fallback) {
 
 export function saveJson(path, data) {
   mkdirSync(CACHE_DIR, { recursive: true });
-  writeFileSync(path, JSON.stringify(data, null, 2));
+  // Big rolling-state files are machine-read only — pretty-printing doubles
+  // their size (indentation dominated digest.json/stories.json). Small files
+  // humans inspect by hand stay readable.
+  const PRETTY = ['run-log.json', 'run-state.json', 'model-registry.json'];
+  const compact = !PRETTY.some(f => path.endsWith(f));
+  writeFileSync(path, JSON.stringify(data, null, compact ? 0 : 2));
 }
