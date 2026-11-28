@@ -116,7 +116,8 @@
     "runnersworld.com",
     "bicycling.com",
     "oprahdaily.com",
-    "townandcountrymag.com"
+    "townandcountrymag.com",
+    "digitalspy.com"
    ]
   },
   {
@@ -132,7 +133,8 @@
     "billboard.com",
     "sportico.com",
     "wwd.com",
-    "footwearnews.com"
+    "footwearnews.com",
+    "tvline.com"
    ]
   },
   {
@@ -228,7 +230,12 @@
     "foreignpolicy.com",
     "westernjournal.com",
     "nysun.com",
-    "sott.net"
+    "sott.net",
+    "thebulwark.com",
+    "asiatimes.com",
+    "positive.news",
+    "hellomagazine.com",
+    "visualcapitalist.com"
    ]
   },
   {
@@ -243,7 +250,8 @@
     "theconversation.com",
     "news.mongabay.com",
     "grist.org",
-    "thebureauinvestigates.com"
+    "thebureauinvestigates.com",
+    "occrp.org"
    ]
   }
  ]

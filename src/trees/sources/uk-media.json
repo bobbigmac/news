@@ -52,6 +52,15 @@
             "sky.com",
             "skysports.com"
           ]
+        },
+        {
+          "id": "stv",
+          "label": "STV (Scotland)",
+          "icon": "news.stv.tv",
+          "sources": [
+            "news.stv.tv",
+            "stv.tv"
+          ]
         }
       ]
     },
@@ -233,6 +242,29 @@
         "euroweeklynews.com",
         "hot-dinners.com",
         "timeout.com/london"
+      ]
+    },
+    {
+      "id": "newsquest",
+      "label": "Newsquest (Gannett)",
+      "icon": "dailyecho.co.uk",
+      "sources": [
+        "dailyecho.co.uk",
+        "yorkpress.co.uk",
+        "thetelegraphandargus.co.uk",
+        "dorsetecho.co.uk",
+        "bournemouthecho.co.uk",
+        "edp24.co.uk",
+        "theargus.co.uk",
+        "derbyshiretimes.co.uk"
+      ]
+    },
+    {
+      "id": "tindle",
+      "label": "Tindle Newspapers",
+      "icon": "iomtoday.co.im",
+      "sources": [
+        "iomtoday.co.im"
       ]
     }
   ]

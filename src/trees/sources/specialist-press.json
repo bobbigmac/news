@@ -68,7 +68,10 @@
       "rpgfan.com",
       "gematsu.com",
       "nintendoworldreport.com",
-      "aftermath.site"
+      "aftermath.site",
+      "videogameschronicle.com",
+      "insider-gaming.com",
+      "trueachievements.com"
      ]
     },
     {
@@ -143,7 +146,9 @@
         "sciencealert.com",
         "psypost.org",
         "sci.news",
-        "zmescience.com"
+        "zmescience.com",
+        "quantamagazine.org",
+        "scitechdaily.com"
        ]
       },
       {
@@ -221,7 +226,8 @@
       "healthline.com",
       "medscape.com",
       "endpoints.news",
-      "biomedviews.com"
+      "biomedviews.com",
+      "news-medical.net"
      ]
     }
    ]
@@ -396,7 +402,9 @@
         "techcrunch.com",
         "theregister.com",
         "zdnet.com",
-        "decrypt.co"
+        "decrypt.co",
+        "hackaday.com",
+        "thenextweb.com"
        ]
       },
       {
@@ -483,7 +491,9 @@
       "windowscentral.com",
       "thewindowsclub.com",
       "mspoweruser.com",
-      "ghacks.net"
+      "ghacks.net",
+      "gsmarena.com",
+      "windowslatest.com"
      ]
     },
     {
@@ -541,7 +551,8 @@
         "freightwaves.com",
         "mining.com",
         "oilprice.com",
-        "businessoffashion.com"
+        "businessoffashion.com",
+        "constructionenquirer.com"
        ]
       }
      ]
@@ -571,7 +582,8 @@
       "vulture.com",
       "pitchfork.com",
       "sportico.com",
-      "radiotimes.com"
+      "radiotimes.com",
+      "tvline.com"
      ]
     },
     {
@@ -618,7 +630,22 @@
     "planetfootball.com",
     "90min.com",
     "theanalyst.com",
-    "sempremilan.com"
+    "sempremilan.com",
+    "si.com",
+    "bleacherreport.com",
+    "mlbtraderumors.com",
+    "the-race.com",
+    "crash.net",
+    "actionnetwork.com"
+   ]
+  },
+  {
+   "id": "motoring-press",
+   "label": "Motoring Press",
+   "icon": "carscoops.com",
+   "sources": [
+    "carscoops.com",
+    "autoexpress.co.uk"
    ]
   }
  ]

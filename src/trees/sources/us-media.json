@@ -215,7 +215,8 @@
       "fox40.com",
       "fox59.com",
       "fox5sandiego.com",
-      "thehill.com"
+      "thehill.com",
+      "kxan.com"
      ]
     },
     {
@@ -327,6 +328,24 @@
       "fox46charlotte.com",
       "fox47news.com",
       "fox59.com"
+     ]
+    },
+    {
+     "id": "hubbard",
+     "label": "Hubbard Broadcasting",
+     "icon": "kstp.com",
+     "sources": [
+      "kstp.com"
+     ]
+    },
+    {
+     "id": "independent-us-locals",
+     "label": "Independent Local",
+     "icon": "bangordailynews.com",
+     "sources": [
+      "bangordailynews.com",
+      "phillyvoice.com",
+      "westword.com"
      ]
     }
    ]
