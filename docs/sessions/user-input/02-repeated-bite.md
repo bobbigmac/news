@@ -3,8 +3,8 @@ devin-sessionlog: user-input
 session_id: repeated-bite
 session_title: "repeated-bite"
 created: 2026-11-27 03:14:55 UTC
-last_activity: 2026-11-28 09:33:11 UTC
-entries: 93
+last_activity: 2026-11-28 15:46:49 UTC
+entries: 110
 ---
 
 # repeated-bite
@@ -744,6 +744,125 @@ dead domains means dead sources, right?
 ### 2026-11-28 09:33:11 UTC
 
 so update the 'keys', no bad data please
+
+---
+
+<!-- r:0 m:hook:a65a82df-e6a8-4fad-8f34-d64345c7e030 h:3b29aae8 -->
+### 2026-11-28 10:04:54 UTC
+
+use cdp on my browser and browse google news for additional sources, then try and find their rss or equiv. Pull together an expansion pool, but don't wire everythign in already, I expect quite a lot of sources and want data-gathering before full ingestion
+
+---
+
+<!-- r:0 m:hook:80efc3b4-88df-4456-9dd9-8e3bd0384e63 h:f7c3278c -->
+### 2026-11-28 10:07:24 UTC
+
+try that again
+
+---
+
+<!-- r:0 m:hook:48b49931-8a51-4265-a7e4-cada9e58162d h:9b282eec -->
+### 2026-11-28 10:07:45 UTC
+
+i didn't tell you to script everything in one chunk. I told YOU (the LLM_ to do it, interactvely
+
+---
+
+<!-- r:0 m:hook:17502213-8797-47b5-a7e0-cb8f09464d84 h:a99abff8 -->
+### 2026-11-28 10:17:20 UTC
+
+I can live without the times, bot filtering is common, we're not going to try and workaround anything in prod, and our CI-ingester should probably be made smarter/more-aware concerning various bot-blocks, 429s and the like, we _should_ generally be fine, because we only run rare top-endpoint queries usually, but work through the proposed additions (updating to move them to DONE as done) and wire up our processes to understand some of these new sources (where they have zero articles or you can't find any kind of feed, pospone/backlog them and we'll take additional revisits in future). They will also need scoring/etc via data-metrics, and you should prefer to run fetches here in dev, and update the cache-branch as needed, so you can update partially, without affecting our regular run, which isnt sceduled on CI for an hour or two. Basically, add what you can, but be sensible about it, and ingest from here (laptop in dev) so our normal ci-based updater doesn't have to do a lot of extra work later
+
+---
+
+<!-- r:0 m:hook:a127fa13-a1fe-4449-a52f-f7c5069e1a5c h:4dcb2974 -->
+### 2026-11-28 10:22:29 UTC
+
+why are you setting such thin maxItems? I want everything they'll give us (I think up to our search window, which is date based, not count based, isn't it)?
+
+---
+
+<!-- r:0 m:hook:bf7fa006-677e-4b72-b433-5c315873abe7 h:a4e75b14 -->
+### 2026-11-28 10:50:49 UTC
+
+stuff 1408 headlines/clusters into a single call is probably way too much. It MIGHT be able to handle 400-500 if absolutely neessary, but openrouter doesn't have big contexts and will quitout on big jobs sometimes giving us basically nonsense
+
+---
+
+<!-- r:0 m:hook:6f771883-f713-422a-a2de-d5acacf8af87 h:cb29571f -->
+### 2026-11-28 10:51:53 UTC
+
+actually since we now have several clickbait-detect systems, SOME can be prequalified either way and either included for checking (uncertain) or excluded (very clearly detected by lib/vendor-heuristics)
+
+---
+
+<!-- r:0 m:hook:4eba1d60-570b-4da5-873f-da7c2d314c18 h:8793e9e8 -->
+### 2026-11-28 10:54:09 UTC
+
+We might prefer to separate categorisation from LLm-quality requests, cos they're very different and we're probably not getting good results with such large datasets. This needs experiementation and research before we can be sure about what sizes make sense, just use sensible sizes and preqalify what you can.
+
+---
+
+<!-- r:0 m:hook:5269cf6c-9088-452c-aed3-f9b80d2dbfc6 h:076ab14e -->
+### 2026-11-28 10:54:34 UTC
+
+Remember, YOU are an LLM and can do this work too, then later batches will be smaller anyway
+
+---
+
+<!-- r:0 m:hook:1830b40c-b920-4eec-b9af-53f6c8d492d6 h:462e0abc -->
+### 2026-11-28 10:55:37 UTC
+
+YOU ARE A FUCKING LLM... YOU can satisfy these info-needs by just reading and writing info. Don't be stupid or lazy... heuristics are good site-finders, but YOU can do anything OpenRouter calls can do.
+
+---
+
+<!-- r:0 m:hook:a018c152-72d0-430e-a88e-516b65a315f6 h:acdbbbbc -->
+### 2026-11-28 11:21:13 UTC
+
+I said YOU can handle these LLM calls, just fine. 
+
+---
+
+<!-- r:0 m:hook:567f9ace-f6ef-487d-99eb-a07b013d40a6 h:9988dd8f -->
+### 2026-11-28 11:21:42 UTC
+
+define the task as an LLM should do it, then do it.
+
+---
+
+<!-- r:0 m:hook:a6418857-96f4-444b-9939-4e007beaeaa0 h:e01a7c06 -->
+### 2026-11-28 11:32:33 UTC
+
+it's clickbait
+
+---
+
+<!-- r:0 m:hook:311b3325-e495-4010-9062-3ef3dfb94a42 h:e9767f19 -->
+### 2026-11-28 11:58:36 UTC
+
+this cluster is mislabbeled cluster-1788522136414-cluksh, maybe even mis-clusetered
+
+---
+
+<!-- r:0 m:hook:e941554e-50ac-447d-8f96-6789773ebf0a h:d5a49c19 -->
+### 2026-11-28 12:00:19 UTC
+
+we have a LOT of analysis tech that runs in dev, against the entire corpus, but does anything we can run on the CI during ingestion, relatively quickyl, give us parts of this analysis for every story as we ingest it (using the historical corpus metrics as ongoing/windowed baselines)? Like can we give a reasonable 'clickbaitScore' score based on mostly the article headline and/or content/summary, and do that for any of the various systems within our corpus measurement systems (but without the big overhead). Like clickbait is the most obvious here, but treating each article as expressible on the matrices defined by our spiderwebs woudl be useful per-post to be able to show lists per-metric of say "news by most curiousity bait" or similar for other metrics. This wouldn't just be useful as ordering metrics for the main client, but would also give us 'check if this metric makes sense' reviwable sub-views orderering by each metric so a human reader can look at what headlines in their existing client-side corpus have those properties and where they stand relative to others in the dataset at any time, just by decorating our article records with a simple hash of keys to scores? i..e. low/no-bloat, but high value for indication of text-metrics based on CI-ran tests (but not necssarily ALL of them, cos some are heavy and mostly target qualifying sorces/feeds, rather than individua. articles)
+
+---
+
+<!-- r:0 m:hook:71d9f3f8-f834-40dd-95e5-b274f8db5ee0 h:59dda108 -->
+### 2026-11-28 14:23:49 UTC
+
+yeah, do it
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2 h:fc5d40db -->
+### 2026-11-28 15:46:49 UTC
+
+shit, large files detected. Make commits with oneliners like the history, but make sure no big files are sneaking in
 
 ---
 

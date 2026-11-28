@@ -2,6 +2,30 @@
 
 ## Dead tree keys corrected to live domains (2026-11-28)
 
+### Per-article text-metrics: JS port of the measurement pipeline, validated against the Python oracle
+
+- `scripts/text-metrics.js` computes the full per-headline measurement feature set
+  (event clarity, quantified specificity, time/place anchor, evidence provenance,
+  curiosity-gap score, attention packaging, composite value) in pure Node using
+  compromise.js instead of spaCy, so articles can be decorated with metric scores
+  at ingest time in CI (no Python dependency).
+- `scripts/text-metrics-lexicon.js` is GENERATED mechanically from the Python
+  lexicon module (the single source of truth) via the dump+generate scripts in
+  `.working/metrics-validation/` — never hand-edit it.
+- Validated over 400 stratified corpus headlines against the Python oracle:
+  pure-regex features 100% exact; curiosity-gap 95% exact/98% binary; evidence 98%;
+  quantified 97%; event clarity 93%/96% binary; time/place 89% with disagreements
+  running in both directions (NER-coverage differences — compromise catches
+  Southampton/Oxford/Dorchester that spaCy misses, spaCy catches smaller towns
+  compromise doesn't know; neither is consistently more correct).
+- Key adaptations for the compromise backbone: crude lowercase dual-parse for
+  title-case headlines (mirroring the Python truecased dual-parse, used only for
+  event detection), copula-participle rescue ("is delayed"), doubled-consonant
+  inflection stripping ("admitting"->"admit"), acronym-as-PROPN, and
+  capitalisation-as-PROPN promotion in sentence-case headlines.
+- Cost: ~7.5ms per headline (≈22s per 3,000-story run), decoration ≈160 bytes per
+  article (`metricsForArticle` compact hash). Not yet wired into ingestion.
+
 - Browser-verified each suspicious tree key in the real browser (CDP): several were unregistered or dead domains carrying zero corpus stories. Corrections, all verified live before editing: `bristollive.co.uk` removed (bristolpost.co.uk was already present), `surrey.live` → `getsurrey.co.uk`, `mailonline.com` removed (dailymail.com is canonical), `bbci.co.uk` squatter removed from BBC node, `peopledaily.com` → `en.people.cn`, `shanghaidaily.com` → `shine.cn` + `citynewsservice.cn` (Shanghai Daily now redirects to City News Service), `anadoluagency.com` removed (aa.com.tr already in state-media), `newson5.com` removed (dead, no discernible correct target), `r.smartbrief.com` → `smartbrief.com` with the curated profile rekeyed to match.
 - The other Reach keys (derbyshirelive, kentlive.news, lancs.live, cornwalllive, examinerlive, hulldailymail, somersetlive, sussexlive, stokesentinel, cambridge-news, leicestermercury, chroniclelive) were all browser-verified as live and correct — no changes.
 - New tiles fetched via the browser for getsurrey.co.uk, en.people.cn, shine.cn, citynewsservice.cn, smartbrief.com (citynewsservice serves a JPEG mislabeled as image/x-icon); spritesheet now 1220 tiles.
