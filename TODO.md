@@ -15,6 +15,86 @@ Revisit these from `.working/source-expansion-pool-2026-11-28.md` in future pass
 - [ ] US local TV tail (wral, kob, koat, wlwt, ktvn, local12, cnycentral, channel3000, ksl) — network affiliates with inconsistent/absent feeds; revisit individually if wanted.
 - [ ] SB Nation pattern (`host/rss/index.xml`, verified on two sites) — covers ~30 team-community sports sites if sports depth is ever wanted. NOTE: `REJECT_CATEGORIES=Sports` currently discards all sports stories at ingestion — the wired sports feeds (SI, Bleacher Report, ESPN, MLB Trade Rumors, the-race, crash.net, actionnetwork) are being filtered out by design. Decide: drop the sports feeds, or narrow the reject filter.
 
+## Backlog: reoptimise pipeline throughput for the expanded source set
+
+The ingestion surface roughly doubled on 2026-11-28 (uklocal/sports/digital groups,
+~69 feeds, ~2,600 items per fetch). OpenRouter call volume per run now scales with
+a much larger backlog, and we will hit limits: slug preflight chunks, singleton
+screening batches and cluster copy all compete for the same slow free-tier budget.
+Ideas to evaluate together, not piecemeal:
+
+- [ ] **Move to ~6 runs/day with better segmentation** (user direction 2026-11-28 —
+  do properly, needs design work before implementation). Same total work spread
+  across smaller increments keeps per-run LLM volume well inside the 1,000/day
+  free-tier cap (measured: steady ~75/day pre-expansion, expect ~150-180 post;
+  documented in AGENTS.md). Design problems that must be solved together:
+
+  - **Cluster reintegration across run boundaries.** More, smaller runs mean the
+    same event routinely arrives split across 2-3 runs: run N's singleton must
+    merge into run N-1's cluster. Current reintegration is centroid-similarity
+    matching (>= 0.62) plus slug matching — but centroid matching is the diagnosed
+    snowballing defect (mega-clusters absorbing unrelated stories). Segmentation
+    done properly probably requires the clustering redesign first: replace centroid
+    matching with strong pairwise linkage to recent member stories (e.g. max
+    pairwise >= 0.75 within a short time window) and let slug matching (precise,
+    explicit) do more of the cross-run merging work. The pass-1 slug cache already
+    makes slugs cheap and stable per-story.
+  - **Batching efficiency loss.** Screening batches 50 singletons/call and cluster
+    copy batches 5 clusters/call — small increments mean underfilled batches, i.e.
+    MORE calls per story, not fewer. Options: deferral windows (hold singleton
+    screening/copy until a batch fills or max N hours old — cheap stories wait,
+    important ones shouldn't), tiered urgency (multi-source events get copy now,
+    singletons queue), or accept the cost inside the headroom.
+  - **Scheduler realities.** GitHub fires scheduled runs hours late or drops them
+    entirely — but 6 slots/day is statistically more resilient than 3 (missing one
+    of six hurts less). Time slots to publish peaks: 08:00 is the busiest hour,
+    14:00-17:00 a plateau, 03:00-05:00 dead — candidate grid something like
+    06/09/12/15/18/21 or 07/10/13/16/19/22.
+  - **cancel-in-progress collisions.** More runs = more windows in which a code
+    push kills an ingestion mid-flight. Consider splitting concurrency groups
+    (ingestion vs deploy) or making push-runs not cancel scheduled ones.
+  - **Cache save races.** Orphan force-push per run is fine while the concurrency
+    group serializes runs, but revisit if that ever changes.
+
+  - **Cluster-graph as the baseline model** (user direction 2026-11-28): model
+    clustering as a graph — stories as nodes, typed weighted edges — rather than
+    embedding blobs + centroid reintegration. Design notes:
+    - Edges are heterogeneous: embedding similarity is one signal among several.
+      Cheap local pre-signals can seed membership before/regardless of embeddings:
+      shared topic slug, shared entities (compromise NER already extracted),
+      keyword/tags overlap, same-series URL paths, text-metrics similarity, time
+      proximity (embeddings are time-blind; news events are not).
+    - Membership attaches by strong linkage to individual members, never to a
+      fuzzy centroid — kills the snowballing feedback loop structurally.
+    - Multi-pass strays: first pass forms confident clusters, later passes relax
+      thresholds to sweep orphans — either attaching them or forming small clean
+      clusters. Orphans are cheap (singletons render fine); false merges are
+      expensive (poisoned copy, snowball absorption).
+    - LLM self-correction: batch/solo copy prompts already read every member
+      story, so a small addition — "also return ids of stories that don't belong
+      in this cluster" — costs almost nothing and produces a misclustered-ejection
+      feed. Ejected stories re-enter the stray pool for the next pass.
+    - Accepted tradeoff: more orphans than today. But today already has the worst
+      of both — very few very large clusters absorbing the most-connected stories
+      while similar stories stay separated anyway. Graph linkage inverts that:
+      clean singles plus correct merges.
+    - The existing oversized digest clusters (229-story GTA blob etc.) become
+      re-splittable under the same model: re-cluster their members pairwise rather
+      than trusting the inherited blob.
+
+- [ ] Offload pipeline parts to local LLM-agent work instead of OpenRouter, the way
+  gud-tools/podcasts handles checks: dev-run passes that write keyed cache artifacts
+  (the slug cache + singleton-screening merge paths already support this — pass-1
+  proved the shape with 1,982 stories screened externally).
+- [ ] Post-predictor-style prioritisation (cf. podcasts repo) — but note the pressure
+  shapes differ: a podcast publishes a few times a week so prediction primarily saves
+  wasted polls, while news sources publish many times a day, so here the win would be
+  predicting *which* items become multi-source events worth cluster copy versus
+  staying singletons — deciding where scarce LLM copy budget goes, not when to fetch.
+- [ ] Decide the role of `scripts/text-metrics.js` per-article decoration in this:
+  cheap local scores (curiosity/evidence/event) could pre-rank stories so LLM copy
+  budget goes to high-value clusters first and low-value singletons never consume calls.
+
 ## Future features
 
 

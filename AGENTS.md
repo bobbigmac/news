@@ -387,6 +387,23 @@ eyeballing the multi-story groups for false merges.
   language** or the safety classifier will return.
 - `callLLM` detects and retries safety-classifier responses (by model ID and output
   pattern), and strips markdown fences from models that ignore `response_format`.
+- **Free-tier limits vs actual usage** (measured 2026-11-28): free models are capped at
+  20 req/min for everyone; the daily cap is 50/day if the account has bought <$10 of
+  credits all-time, or **1,000/day at $10+** — our account is on the 1,000/day tier
+  (the $10 purchase is an unlock, not spendable budget; the paid-model safeguard above
+  keeps it unspent). The counter is account-wide, resets at UTC midnight, **failed
+  attempts count**, and `openrouter/free` router retries burn it too. Check anytime:
+  `GET /api/v1/key` → `free_model_daily_requests` {used,limit,remaining}.
+  Measured usage 2026-11-28: 39 used of 1,000 by ~17:00 UTC — but that day was
+  mostly cancelled runs. Steady state from run-log: ~25 calls/run, ~75/day at
+  3 runs/day with the pre-expansion corpus (~150 stories/run). Post-expansion expect
+  roughly double. Spiky backlog events (e.g. the 1,982-story backlog) cost ~100-200
+  calls in a single run: slug preflight (1 per 350 stories) + singleton screening
+  (1 per 50 singletons) + batch/solo copy. **IMPORTANT: the cap is shared with the
+  branch-books/language-books project on the same account** — its usage counts
+  against the same 1,000. Overhead exists for spreading calls across more, smaller
+  runs, but clustering design constrains how small calls can get (see TODO backlog).
+
 - The pipeline degrades gracefully: every story gets clustered and stored with fallback
   copy even if all LLM calls fail. Override the model with `OPENROUTER_MODEL` for a
   pinned model, or use Featherless/OpenAI.

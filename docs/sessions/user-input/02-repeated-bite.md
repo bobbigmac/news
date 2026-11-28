@@ -3,8 +3,8 @@ devin-sessionlog: user-input
 session_id: repeated-bite
 session_title: "repeated-bite"
 created: 2026-11-27 03:14:55 UTC
-last_activity: 2026-11-28 16:05:30 UTC
-entries: 112
+last_activity: 2026-11-28 17:21:54 UTC
+entries: 120
 ---
 
 # repeated-bite
@@ -877,6 +877,62 @@ any files that are almost too big, split them and their writers/handlers. Also a
 ### 2026-11-28 16:05:30 UTC
 
 push what you need to. You made a lot of changes to the remote cache/storage branch too today, so check that's going to all run fine on CI at its next run (you have github cli so can check it). I dont think a full remote run has executed since 2am (14hrs ago)
+
+---
+
+<!-- r:0 m:hook:29df1271-e740-4c02-afeb-abcc37ff752e h:1d4fe12c -->
+### 2026-11-28 17:00:28 UTC
+
+remember, YOU are an LLM and can handle a LOT of these calls instead of waiting on operouter, which we know is slow
+
+---
+
+<!-- r:0 m:hook:835803aa-0d64-4e4e-b53c-bc4d6d9d9afc h:d8e2b68c -->
+### 2026-11-28 17:01:32 UTC
+
+Don't switch to heuristics. I said YOU (the LLM) are an LLM, you can do LLM things
+
+---
+
+<!-- r:0 m:hook:70c47c24-656f-4aa9-93ff-fb9ab62ac26e h:b8b82787 -->
+### 2026-11-28 17:02:40 UTC
+
+you actually already did today, and I only asked you to make sure the work you did today doesn't fuck with our CI which does use the LLM, and we KNOW openrouter is slow, we literally designed for it to be slow. This is WHY I didn't ask you to do a new ingestion, but I suspect we will need to make more runs per day, but as a later task
+
+---
+
+<!-- r:0 m:hook:799521c9-ae6d-494a-9cc1-b2899d98afda h:539434b0 -->
+### 2026-11-28 17:03:44 UTC
+
+make a note we need to reoptimise this process now we have more sources. I suspect we're going to be hitting more limits there and want to either spread out but still keep within our openrouter call limits, and/or offload some parts of the process to work more with gud-tools/podcasts-like checks, including with post-predictor (tho more complex here because news can publish many times a day, wheras an individual podcast posts only a few times a week, so the pressurees/needs are quite different). 
+
+---
+
+<!-- r:0 m:hook:e28b0590-28fa-4971-9320-45b25998c79c h:2835f406 -->
+### 2026-11-28 17:04:51 UTC
+
+locally-only is NO use to me if we have data n the local cache branch, what I was asking was for oyu to get the remotes up to date so the next ci run doesn't have to rechurn through EVEYRHTING
+
+---
+
+<!-- r:0 m:hook:4efee400-5d38-47a4-b1ae-34da265836f5 h:eda49504 -->
+### 2026-11-28 17:13:08 UTC
+
+did we document how many daily openrouter requests we have vs how many we actually use? I think I bought $10 of credit there which unlocks my daily call limit (worth searching the web to check currnet rules) cos I had another project running with it too (under projects/branch-books/language-books iirc). It's worth updating/rechking limits vs usage for our actual key if possible, and then we'll know how much overhead we have to rejig our calls and spread them throughtout the day or into smaller calls where possible (tho clustering might make this tricky and may need clustering-process redesigns later too)
+
+---
+
+<!-- r:0 m:hook:28ef64e1-adeb-4d2c-8e71-3db6a50ae280 h:40826c9a -->
+### 2026-11-28 17:17:31 UTC
+
+okay, log this to TODO.md and I'll come back to re-adjust the process for maybe 6-per-day runs, segmenting better. It will need more design to reintegrate clusters properly, but it's worth doing properly, which needs more work. Put some recommendations in too.
+
+---
+
+<!-- r:0 m:hook:69ab74db-305f-43d2-80e6-51879af59565 h:c0ca488d -->
+### 2026-11-28 17:21:54 UTC
+
+I think a cluster-graph gives us more of a solid baseline, AND lets us pre-signal clusters via our existing heuristics, and use multi-pass to pick-up strays, and include a small prompt addiiton to suggest the LLM recommendas misclustered items in its current graph. It leaves us more orphans, but we already essentially have the problem of very few, but very large clusters that DO catch the most connected stories, but leave a lot of similar ones separated
 
 ---
 
