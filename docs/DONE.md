@@ -2,6 +2,29 @@
 
 ## Dead tree keys corrected to live domains (2026-11-28)
 
+### Cache-size defences: sharded embeddings, compact writes, cache-audit tooling, dead-feed cleanup
+
+- `cache/embeddings.json` monolith replaced by `cache/embeddings/shard-N.json`
+  (16 shards by id-hash, ~2.1MB each). The shard ceiling scales with the shard
+  count, not the corpus: at 3x today's corpus the largest shard is ~6.5MB, so the
+  100MB per-file push ceiling holds to roughly 45x current size. Legacy monolith
+  migrates automatically on first load. All access stays inside `scripts/embeddings.js`.
+- `scripts/cache-io.js` writes rolling state compactly — pretty-printing only the
+  small human-inspected files (run-log/run-state/model-registry). Indentation had
+  been doubling machine-state file sizes for no benefit.
+- `scripts/cache-audit.js` (`npm run audit`): cache-file anatomy (sizes, record
+  counts, per-field byte-hogs), embeddings shard stats + growth projection,
+  per-source yield table, and a live probe of every configured feed reporting
+  zero-article/stale/error states. `--no-feeds` skips the network probe.
+- Feed audit adjudication (2026-11-28): CNN's two feeds are frozen zombies
+  (serve XML but newest items are April 2023 — CNN killed RSS), Quanta's
+  /quanta/feed/ path was frozen in 2013 (corrected to the live root feed),
+  ESPN returns a 202 bot-hold with zero bytes to non-browser agents, and
+  Positive News hard-403s even with a realistic UA. All disabled/commented with
+  reasons in `scripts/fetch-rss.js`. Initial probe "failures" for urgent.news,
+  Techmeme, VGC and Action Network were concurrency/timeout artifacts — all
+  verified live serially.
+
 ### Per-article text-metrics: JS port of the measurement pipeline, validated against the Python oracle
 
 - `scripts/text-metrics.js` computes the full per-headline measurement feature set
