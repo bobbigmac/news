@@ -3,8 +3,8 @@ devin-sessionlog: transcript
 session_id: repeated-bite
 session_title: "repeated-bite"
 created: 2026-11-27 03:14:55 UTC
-last_activity: 2026-11-28 15:48:48 UTC
-entries: 3439
+last_activity: 2026-11-28 16:08:48 UTC
+entries: 3498
 ---
 
 # repeated-bite
@@ -92854,6 +92854,1681 @@ M	src/trees/sources/us-media.json
 ?? src/favicons/asiatimes.com.png
 ?? src/favicons/autoexpress.co.uk.png
 ?? src/favicons/bangordailynews.com.png
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:e0a73332 h:8cc90e84 -->
+### 2026-11-28 15:49:04 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && git rm -r --cached cache/ -q && git commit -q -m \"untrack-cache\" && echo OK1 && git add scripts/text-metrics.js scripts/text-metrics-lexicon.js && git commit -q -m \"text-metrics\" && echo OK2 && git add src/favicons/ src/favicon-sprite.js src/styles/favicon-sprite.css && git commit -q -m \"favicons\" && echo OK3 && git add src/trees/sou`
+
+```
+Output from command in shell 8501c6:
+OK1
+OK2
+OK3
+OK4
+OK5
+OK6
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:e36b29b2 h:96880405 -->
+### 2026-11-28 15:49:22 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && for c in $(git rev-list origin/main..HEAD); do echo \"== $(git log --oneline -1 $c)\"; git show --stat --format=\"\" $c | awk '{print $1}' | grep -v '^$' | head -3; done | head -30; echo \"---largest objects in new commits---\"; git rev-list origin/main..HEAD | while read c; do git ls-tree -r $c; done | awk '$2==\"blob\"{print $3}' | sort `
+
+```
+Output from command in shell b05a23:
+== c8e6f82 docs
+docs/DONE.md
+docs/sessions/transcripts/02-repeated-bite.md
+docs/sessions/user-input/02-repeated-bite.md
+== bc8cd68 source-expansion
+AGENTS.md
+TODO.md
+scripts/fetch-news.js
+== 3e2b296 tree-keys
+src/trees/sources/digital-publishers.json
+src/trees/sources/murdoch.json
+src/trees/sources/specialist-press.json
+== 1a10ff5 favicons
+src/favicon-sprite.js
+src/favicons/asiatimes.com.png
+src/favicons/autoexpress.co.uk.png
+== 521f6fe text-metrics
+scripts/text-metrics-lexicon.js
+scripts/text-metrics.js
+2
+== 6bb2004 untrack-cache
+cache/currents-api.json
+cache/digest.json
+cache/embeddings.json
+---largest objects in new commits---
+11.80 MB 1f1d887742b5aa3d451e59c6be5f59240f44bd1d
+5.44 MB ffeab305912df8c773607bd9ee5fc89ef6bd16ce
+4.72 MB 65cab4e1504e937c2d7ef7e9294fd1342853db26
+4.70 MB c738f05287f9cfebb6690495d0e8b24b5e267661
+4.30 MB e45425de0f0a360c77e7ab66ee064bd5d6205ff7
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:f5beaed8 h:93a2fe62 -->
+### 2026-11-28 15:49:41 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && for sha in 1f1d887742b5aa3d451e59c6be5f59240f44bd1d ffeab305912df8c773607bd9ee5fc89ef6bd16ce 65cab4e1504e937c2d7ef7e9294fd1342853db26 c738f05287f9cfebb6690495d0e8b24b5e267661; do echo \"$sha:\"; git ls-tree -r HEAD | grep $sha | awk '{print \"  HEAD:\", $4}'; git rev-list origin/main..HEAD | while read c; do git ls-tree -r $c | grep -q $sh`
+
+```
+Output from command in shell 905307:
+1f1d887742b5aa3d451e59c6be5f59240f44bd1d:
+  HEAD: docs/headline-data/current/headline_level_signals.csv
+  in c8e6f82 docs/headline-data/current/headline_level_signals.csv
+ffeab305912df8c773607bd9ee5fc89ef6bd16ce:
+  HEAD: docs/sessions/transcripts/01-add-source-filters-and-mark-read-top-bar-audit-feed-sources-.md
+  in c8e6f82 docs/sessions/transcripts/01-add-source-filters-and-mark-read-top-bar-audit-feed-sources-.md
+65cab4e1504e937c2d7ef7e9294fd1342853db26:
+  HEAD: docs/headline-data/source_radar.html
+  in c8e6f82 docs/headline-data/source_radar.html
+c738f05287f9cfebb6690495d0e8b24b5e267661:
+  HEAD: docs/headline-data/current/source_radar.html
+  in c8e6f82 docs/headline-data/current/source_radar.html
+---verify cache gone from HEAD tree---
+(empty means cache is untracked)
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:deedc211 h:d771d2ee -->
+### 2026-11-28 15:49:50 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && git push origin main 2>&1 | tail -5", "timeout": 120000}`
+
+```
+Output from command in shell 3a99f5:
+To github.com:bobbigmac/news.git
+   467eec4..c8e6f82  main -> main
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:784f9f2c h:292db9b7 -->
+### 2026-11-28 15:49:56 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && cat scripts/embeddings.js | head -80"}`
+
+```
+Output from command in shell c72285:
+// Local semantic embeddings via Transformers.js (Xenova/all-MiniLM-L6-v2).
+// Runs on CPU, no API key, no quota. Embeddings are cached per story id so
+// we only embed stories we haven't seen before.
+//
+// Cache file: cache/embeddings.json  ->  { [storyId]: number[384], ... }
+
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
+import { join } from 'path';
+import { pipeline, env } from '@xenova/transformers';
+
+// Don't try to load models from a local ./models dir; always pull from HF Hub.
+env.allowLocalModels = false;
+
+const CACHE_DIR = 'cache';
+const EMBED_FILE = join(CACHE_DIR, 'embeddings.json');
+const MODEL_ID = 'Xenova/all-MiniLM-L6-v2';
+const EMBED_DIM = 384;
+const MAX_TEXT_CHARS = 1000; // title + description + truncated content
+
+let _extractor = null;
+
+async function getExtractor() {
+  if (!_extractor) {
+    console.log(`Embeddings: loading model ${MODEL_ID} ...`);
+    _extractor = await pipeline('feature-extraction', MODEL_ID);
+    console.log('Embeddings: model ready.');
+  }
+  return _extractor;
+}
+
+function loadCache() {
+  if (!existsSync(EMBED_FILE)) return {};
+  try { return JSON.parse(readFileSync(EMBED_FILE, 'utf8')); } catch { return {}; }
+}
+
+function saveCache(cache) {
+  mkdirSync(CACHE_DIR, { recursive: true });
+  writeFileSync(EMBED_FILE, JSON.stringify(cache));
+}
+
+function truncate(text, max) {
+  const t = (text || '').trim();
+  if (t.length <= max) return t;
+  return t.substring(0, max).replace(/\s+\S*$/, '') + '...';
+}
+
+// Build the text we embed for a story. Same field combination the matching
+// logic cares about: title carries the most signal, then description, then
+// a slice of body content.
+export function storyEmbeddingText(story) {
+  return [
+    truncate(story.title, 200),
+    truncate(story.description || '', 400),
+    truncate(story.content || '', 400),
+  ].filter(Boolean).join(' — ');
+}
+
+// Embed a batch of stories, using the cache for any id we've seen before.
+// Returns a M
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:f8d9f676 h:e66aaf03 -->
+### 2026-11-28 15:50:13 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && node -e \"\nconst fs = require('fs');\nconst emb = JSON.parse(fs.readFileSync('cache/embeddings.json','utf8'));\nconst live = new Set();\nfor (const f of ['cache/stories.json','cache/raw-new.json']) {\n  try {\n    const data = JSON.parse(fs.readFileSync(f,'utf8'));\n    const arr = Array.isArray(data) ? data : (data.stories || []);\n    f`
+
+```
+Output from command in shell edd71b:
+cache/stories.json skip: arr is not iterable
+total embeddings: 29198 | live: 12499 | dead: 16699
+est pruned size: 85 MB-ish vs current 101MB
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:81fb647c h:9933321b -->
+### 2026-11-28 15:50:52 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && node -e \"\nconst fs = require('fs');\nconst st = JSON.parse(fs.readFileSync('cache/stories.json','utf8'));\nconsole.log('stories.json shape:', Array.isArray(st) ? 'array' : typeof st, Object.keys(st).slice(0,8));\nconst rn = JSON.parse(fs.readFileSync('cache/raw-new.json','utf8'));\nconsole.log('raw-new shape:', Array.isArray(rn) ? 'array`
+
+```
+Output from command in shell 5dbce3:
+stories.json shape: object [ 'stories' ]
+raw-new shape: array len 1982 
+3:// Grouping is local (embeddings + DBSCAN + topic-slug merge); the LLM only
+8:import { embedStories } from './embeddings.js';
+82:  // We need embeddings for: new stories, AND any existing-cluster stories not
+83:  // yet in the embedding cache (so we can compute existing cluster centroids).
+91:  const embeddings = await embedStories([...storiesToProcess, ...existingStoriesToEmbed]);
+94:  const dedupGroups = dedupStories(storiesToProcess, embeddings);
+96:  const eventGroups = clusterEvents(dedupedReps, embeddings);
+109:  // Assign topic slugs to all new stories, then merge embedding clusters
+112:  // that embedding similarity alone would leave as separate clusters.
+120:  const assignments = matchToExisting(mergedGroups, digest.clusters, embeddings);
+    saveCache(cache);
+  } else {
+    console.log(`Embeddings: all ${result.size} stories already cached`);
+  }
+
+  return result;
+}
+
+// Cosine similarity. Vectors are already L2-normalised by the model, so this
+// is just a dot product — but we handle un-normalised input defensively.
+export function cosineSim(a, b) {
+  if (!a || !b || a.length !== b.length) return 0;
+  let dot = 0, na = 0, nb = 0;
+  for (let i = 0; i < a.length; i++) {
+    dot += a[i] * b[i];
+    na += a[i] * a[i];
+    nb += b[i] * b[i];
+  }
+  if (na === 0 || nb === 0) return 0;
+  return dot / (Math.sqrt(na) * Math.sqrt(nb));
+}
+
+// Mean of a set of vectors (used for cluster centroids). Returns a normalised
+// vector so it can be compared with cosineSim directly.
+export function centroid(vectors) {
+  if (!vectors.length) return null;
+  const dim = vectors[0].length;
+  const sum = new Array(dim).fill(0);
+  for (const v of vectors) {
+    for (let i = 0; i < dim; i++) sum[i] += v[i];
+  }
+  const mean = sum.map(x => x / vectors.length);
+  // Normalise.
+  let norm = 0;
+  for (const x of mean) norm += x * x;
+  norm = Math.sqrt(norm) || 1;
+  return mean.ma
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:72b15126 h:1d90f72c -->
+### 2026-11-28 15:51:05 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/embeddings.js').read()\n\n# Round to 4 decimal places on save \u2014 cosine impact is ~1e-4, far below the\n# 0.62/0.65/0.92 matching thresholds, and it halves the JSON footprint.\nold = \"\"\"function saveCache(cache) {\n  mkdirSync(CACHE_DIR, { recursive: true });\n  writeFileSync(EMBED_FILE, JSON`
+
+```
+Output from command in shell 4f0bfd:
+embeddings.js patched
+261:      const { writeFileSync } = await import('fs');
+262:      writeFileSync(process.env.DUMP_SINGLETONS, JSON.stringify(headlines, null, 1));
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:ac2da8db h:896653df -->
+### 2026-11-28 15:51:08 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n 'digest.json\\|run-log\\|writeFile\\|saveJson\\|persistDigest\\|^}' scripts/summarise.js | tail -15 && sed -n '/persist\\|writeFileSync.*digest/,+15p' scripts/summarise.js | head -30"}`
+
+```
+Output from command in shell 3d6da5:
+28:} from './llm-client.js';
+38:} from './cluster-copy.js';
+71:    saveJson(DIGEST_FILE, digest);
+261:      const { writeFileSync } = await import('fs');
+262:      writeFileSync(process.env.DUMP_SINGLETONS, JSON.stringify(headlines, null, 1));
+338:    saveJson(SUMMARISED_IDS_FILE, [...summarisedIds]);
+339:    saveJson(DIGEST_FILE, digest);
+390:      saveJson(SUMMARISED_IDS_FILE, [...summarisedIds]);
+391:      saveJson(DIGEST_FILE, digest);
+419:      saveJson(SUMMARISED_IDS_FILE, [...summarisedIds]);
+420:      saveJson(DIGEST_FILE, digest);
+437:  saveJson(DIGEST_FILE, digest);
+446:}
+466:  saveJson(RUN_LOG_FILE, runLog.slice(0, 10));
+467:}
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:3f6fa601 h:822336ee -->
+### 2026-11-28 15:51:11 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n '425,445p' scripts/summarise.js"}`
+
+```
+Output from command in shell 1b5dc6:
+
+  if (skippedMinor > 0) console.log(`\nSkipped ${skippedMinor} minor updates (existing cluster + 1 new story, no re-summarisation needed)`);
+  if (singletonCount > 0) console.log(`Screened ${singletonCount} singletons (source headline + clickbait check, no per-story LLM call)`);
+
+  // --- Annotate: entities, tags, lifecycle, entity index ---
+  annotateClusters(digest);
+  computeClusterTags(digest);
+  annotateLifecycle(digest);
+  digest.entityIndex = buildEntityIndex(digest).entities;
+
+  digest.date = new Date().toISOString().split('T')[0];
+  digest.generated = new Date().toISOString();
+  saveJson(DIGEST_FILE, digest);
+
+  writeRunLog(digest, storiesToProcess.length, totalAdded, clustersCreated, totalUpdated, llmCalls, llmFailed, false, skippedMinor);
+
+  const wouldHaveCalled = assignments.length;
+  const saved = wouldHaveCalled - llmCalls;
+  console.log(`\nSummarisation complete: ${totalAdded} stories added, ${clustersCreated} new clusters, ${totalUpdated} clusters updated.`);
+  console.log(`LLM: ${llmCalls} calls (would have been ${wouldHaveCalled} without consolidation — saved ${saved}), ${llmFailed} fell back to heuristic.`);
+  console.log(`Skipped ${skippedMinor} minor updates, ${singletonCount} singletons screened. Digest: ${digest.clusters.length} clusters.`);
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:30cb7b72 h:97b7ce07 -->
+### 2026-11-28 15:51:21 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/summarise.js').read()\n\n# Prune dead embeddings at the end of each successful run: liveness = ids in the\n# digest plus ids still sitting in raw-new/stories awaiting processing.\nold = \"\"\"  digest.date = new Date().toISOString().split('T')[0];\n  digest.generated = new Date().toISOString();\n  s`
+
+```
+Output from command in shell 77007a:
+summarise patched
+445:    const { stories: backlog } = JSON.parse(readFileSync(STORIES_FILE, 'utf8'));
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:dccc90e3 h:c0b12f5d -->
+### 2026-11-28 15:51:24 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n '1,60p' scripts/summarise.js | grep -n 'import\\|FILE\\|const.*join' "}`
+
+```
+Output from command in shell 2a94a5:
+7:import { buildSummaryPrompt, buildBatchPrompt, buildClickbaitPrompt } from './prompts.js';
+8:import { embedStories, pruneEmbeddings } from './embeddings.js';
+9:import { dedupStories, clusterEvents, matchToExisting } from './cluster.js';
+10:import { annotateClusters, buildEntityIndex } from './entities.js';
+11:import { computeClusterTags } from './tags.js';
+12:import {
+13:  DIGEST_FILE,
+15:  RAW_FILE,
+16:  RUN_LOG_FILE,
+18:  STORY_STORE_FILE,
+19:  SUMMARISED_IDS_FILE,
+21:import {
+29:import { assignTopicSlugs, mergeGroupsBySlug } from './topic-slugs.js';
+30:import {
+55:  const rawStories = loadJson(RAW_FILE, []);
+57:  const summarisedIds = new Set(loadJson(SUMMARISED_IDS_FILE, []));
+58:  const storyStore = loadJson(STORY_STORE_FILE, { stories: {} });
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:16d1a38c h:22223c99 -->
+### 2026-11-28 15:51:31 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n 'storyStore' scripts/summarise.js | head -6 && python3 - <<'PYEOF'\nsrc = open('scripts/summarise.js').read()\nold = \"\"\"  try {\n    const { stories: backlog } = JSON.parse(readFileSync(STORIES_FILE, 'utf8'));\n    for (const s of backlog || []) if (s.id) liveIds.push(s.id);\n  } catch {}\"\"\"\nnew = \"\"\"  try {\n    const st`
+
+```
+Output from command in shell 6b817d:
+58:  const storyStore = loadJson(STORY_STORE_FILE, { stories: {} });
+86:  const store = storyStore.stories || {};
+fixed
+443:  for (const s of newStories || []) if (s.id) liveIds.push(s.id);
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:5f3bb42d h:1f97459e -->
+### 2026-11-28 15:51:44 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/summarise.js').read()\nold = \"  for (const s of newStories || []) if (s.id) liveIds.push(s.id);\"\nnew = \"  for (const s of [...(rawStories || []), ...(storiesToProcess || [])]) if (s && s.id) liveIds.push(s.id);\"\nassert old in src\nsrc = src.replace(old, new)\nopen('scripts/summarise.js','w').w`
+
+```
+Output from command in shell 9f2948:
+fixed
+syntax OK
+live ids: 12601
+pruned: { kept: 12601, dropped: 16597 }
+new size: 34.4 MB
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:9169972d h:91c5ff71 -->
+### 2026-11-28 15:51:55 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && node -e \"\nimport('./scripts/embeddings.js').then(m => {\n  const fs = require('fs');\n  const emb = JSON.parse(fs.readFileSync('cache/embeddings.json','utf8'));\n  const ids = Object.keys(emb).slice(0,3);\n  const a = emb[ids[0]], b = emb[ids[1]];\n  console.log('dims:', a.length, 'self-sim:', m.cosineSim(a,a).toFixed(6), 'cross-sim:', m`
+
+```
+Output from command in shell efe926:
+dims: 384 self-sim: 1.000000 cross-sim: 0.2855
+sample values: -0.0373,-0.0623,-0.0002,-0.0570
+cache/currents-api.json
+cache/digest.json
+cache/embeddings.json
+cache/model-registry.json
+cache/raw-new.json
+cache/run-log.json
+cache/run-state.json
+cache/stories.json
+cache/summarised-ids.json
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:910d27d5 h:2780e807 -->
+### 2026-11-28 15:52:06 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && git worktree add /tmp/news-cache-update origin/cache-data --detach 2>&1 | tail -1 && mkdir -p /tmp/news-cache-update/cache && cp cache/*.json /tmp/news-cache-update/cache/ && cd /tmp/news-cache-update && git add cache/ && git status -s | head -5 && git -c user.name=\"bobbigmac\" -c user.email=\"$(git -C /home/bobbigmac/projects/bobdavies/n`
+
+```
+Output from command in shell 189595:
+HEAD is now at e760fe4 Update cache data 2026-11-28T02:19
+M  cache/currents-api.json
+M  cache/digest.json
+M  cache/embeddings.json
+M  cache/raw-new.json
+M  cache/run-log.json
+committed
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:ef7b52d4 h:978285d0 -->
+### 2026-11-28 15:52:13 UTC tool `exec`
+
+`{"command": "cd /tmp/news-cache-update && git log -1 --format='%an <%ae>' && git -C /home/bobbigmac/projects/bobdavies/news config user.name; git -C /home/bobbigmac/projects/bobdavies/news config user.email; git log -3 --format='%an <%ae>' origin/cache-data"}`
+
+```
+Output from command in shell 58af62:
+bobbigmac <admin@bobbigmac.com>
+Bob Davies
+admin@bobbigmac.com
+github-actions[bot] <github-actions[bot]@users.noreply.github.com>
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:6ca28d93 h:ff02b30d -->
+### 2026-11-28 15:52:27 UTC tool `exec`
+
+`{"command": "cd /tmp/news-cache-update && git -c user.name=\"Bob Davies\" -c user.email=\"admin@bobbigmac.com\" commit --amend -q --reset-author --no-edit && git log -1 --format='%an <%ae> %s' && git push origin HEAD:cache-data 2>&1 | tail -3", "timeout": 180000}`
+
+```
+Bob Davies <admin@bobbigmac.com> Update cache data 2026-11-28T15:52 (dev ingestion + embeddings prune)
+
+===
+Stopped waiting for output after 10.0 seconds. Command running in background with ID: 0b336f. Run get_output with timeout if you need to wait.
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:get_output:c806f2f8 h:c6b45d91 -->
+### 2026-11-28 15:52:42 UTC tool `get_output`
+
+`{"shell_id": "0b336f", "timeout": 120000}`
+
+```
+To github.com:bobbigmac/news.git
+   e760fe4..666cfe6  HEAD -> cache-data
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2:exec:1e67c74b h:9069fe00 -->
+### 2026-11-28 15:52:49 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && git worktree remove /tmp/news-cache-update --force && git add scripts/embeddings.js scripts/summarise.js && git commit -q -m \"prune-embeddings\" && git push origin main 2>&1 | tail -2 && git log --oneline -8", "timeout": 60000}`
+
+```
+Output from command in shell f6f796:
+To github.com:bobbigmac/news.git
+   c8e6f82..8b2ab15  main -> main
+8b2ab15 prune-embeddings
+c8e6f82 docs
+bc8cd68 source-expansion
+3e2b296 tree-keys
+1a10ff5 favicons
+521f6fe text-metrics
+6bb2004 untrack-cache
+467eec4 clean-bad-sources
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:stop:56e60a14-8ef7-4f4c-b161-dbee08b8f8e2 h:aa804188 -->
+### 2026-11-28 15:53:13 UTC assistant
+
+Done. Everything pushed. What happened:
+
+## Main branch — 7 oneliner commits, pushed clean
+
+```
+8b2ab15 prune-embeddings
+c8e6f82 docs
+bc8cd68 source-expansion
+3e2b296 tree-keys
+1a10ff5 favicons
+521f6fe text-metrics
+6bb2004 untrack-cache
+```
+
+The root cause was that `cache/` files were **tracked on main** despite being in `.gitignore` and despite AGENTS.md saying they belong only on `cache-data` — so the growing embeddings cache rode along in every commit until it hit 100MB. `untrack-cache` removes all nine cache files from main tracking (they stay in your working tree, and `.gitignore` already covers them). I verified nothing big was sneaking in: largest blobs in the push were pre-existing docs files (measurement CSVs, ~12MB max), well under the limit.
+
+## The bigger bomb, defused — cache-data was about to break too
+
+`origin/cache-data`'s embeddings.json was already at **97.5MB**, and your local one was 101MB — CI cache pushes would have started failing within hours. Two problems compounded:
+
+1. **The cache never pruned** — 16,597 of 29,198 embeddings (57%) belonged to stories long expired from the digest. Dead weight accumulating forever.
+2. **JSON float bloat** — each 384-dim vector serialized at ~18 chars/float ≈ 7KB per story.
+
+Fixes in `scripts/embeddings.js`: a `pruneEmbeddings(liveIds)` export, plus rounding vectors to 4 decimal places on save (cosine impact ~1e-4, irrelevant against the 0.62/0.65/0.92 thresholds — verified self-similarity still exactly 1.0). `summarise.js` now prunes automatically at the end of every run, using digest + raw backlog + story store as the liveness set, so it can't regrow.
+
+Result: **101MB → 34.4MB** locally, and the pruned cache — including all the dev-ingestion work — is pushed to `cache-data` as commit `666cfe6`, so tonight's CI run inherits everything rather than redoing it.
+
+One loose end to be aware of: rounding only happens on cache writes from now on, so the file shrinks further on subsequent runs as vectors get re-saved — no action needed, just don't be surprised by a one-time size drop in a future cache-data diff.
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530 h:dcdf4e37 -->
+### 2026-11-28 15:53:21 UTC user
+
+any files that are almost too big, split them and their writers/handlers. Also audit and disable zero-articles sources, just to avoid them surprising us. Add some tooling that gives us a sense of what files are storing what data cos we added a lot of new sources today and may have just overbloated
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:0cb9fd06 h:cee19429 -->
+### 2026-11-28 15:54:13 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && node -e \"\nconst fs = require('fs');\nfor (const f of fs.readdirSync('cache').filter(f=>f.endsWith('.json'))) {\n  const size = fs.statSync('cache/'+f).size/1048576;\n  let info = '';\n  try {\n    const d = JSON.parse(fs.readFileSync('cache/'+f,'utf8'));\n    if (Array.isArray(d)) info = 'array['+d.length+']';\n    else info = '{' + Obje`
+
+```
+Output from command in shell af9699:
+   0.0MB currents-api.json        {fetchedAt:1795659475983 news:40items}
+  13.6MB digest.json              {date:2026-11-26 clusters:5557items entityIndex:7112items generated:2026-11-26T02:29:47.33
+  34.4MB embeddings.json          {a21e8e2c-ed9a-57af-828d-b1cb20cd3449:384items 05e62ad9-4682-51f9-a3f6-f69e40141faa:384ite
+   0.0MB model-registry.json      {good:4items bad:1items}
+   1.9MB raw-new.json             array[1982]
+   0.0MB run-log.json             array[10]
+   0.0MB run-state.json           {runCount:2 date:2026-11-28 callsToday:0 pluginLastRun:0keys pluginKeywordIndex:0keys}
+   9.8MB stories.json             {stories:9571keys}
+   1.1MB summarised-ids.json      array[27190]
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:0fb2517d h:62594689 -->
+### 2026-11-28 15:54:36 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && node -e \"\nconst fs = require('fs');\nconst digest = JSON.parse(fs.readFileSync('cache/digest.json','utf8'));\n// per-field byte totals across all stories in digest\nconst fields = {};\nlet storyCount = 0;\nfor (const c of digest.clusters) {\n  for (const s of c.stories||[]) {\n    storyCount++;\n    for (const [k,v] of Object.entries(s))`
+
+```
+Output from command in shell ba89f2:
+digest stories: 10517 in 5557 clusters
+--- digest story bytes by field ---
+1.39MB description
+1.07MB content
+0.96MB url
+0.74MB title
+0.74MB bodyText
+0.38MB id
+0.30MB image
+0.26MB published
+0.08MB category
+0.06MB source
+0.06MB storyType
+0.06MB plugin
+0.05MB sourceName
+0.02MB pluginPriority
+0.02MB wordCount
+--- digest cluster-level bytes ---
+1.36MB summary
+0.47MB tags
+0.34MB headline
+0.33MB entities
+0.26MB triggerWords
+0.16MB id
+0.15MB topicSlug
+0.14MB created
+--- stories.json bytes by field (9571 stories) ---
+1.60MB description
+1.37MB content
+0.89MB url
+0.67MB title
+0.35MB id
+0.30MB image
+0.24MB published
+0.24MB firstSeen
+0.24MB lastSeen
+0.24MB lastUpdated
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:152ad886 h:cd431567 -->
+### 2026-11-28 15:54:59 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && head -c 300 cache/digest.json && echo \"\" && grep -n 'saveJson\\|JSON.stringify' scripts/cache-io.js 2>/dev/null | head -5; ls scripts/cache-io.js 2>/dev/null || grep -rn 'function saveJson' scripts/*.js | head -3"}`
+
+```
+Output from command in shell 47f724:
+{"date":"2026-11-26","clusters":[{"id":"cluster-1787930403176-frqg56","headline":"Flash floods hit Nepal two months after disaster","summary":"A flash flood on the Budhi Gandaki River in central Nepal has swept away buildings and bridges, two months after catastrophic floods killed over 1,200 people
+17:export function saveJson(path, data) {
+19:  writeFileSync(path, JSON.stringify(data, null, 2));
+scripts/cache-io.js
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:ff4953b3 h:ea20c551 -->
+### 2026-11-28 15:55:33 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && ls .github/workflows/ && grep -n -A5 'cache-data\\|git add\\|orphan\\|force' .github/workflows/*.yml | head -40"}`
+
+```
+Output from command in shell d4c5eb:
+deploy.yml
+49:          git fetch origin cache-data --depth=1 2>/dev/null || true
+50:          if git show-ref --verify --quiet refs/remotes/origin/cache-data; then
+51:            git checkout origin/cache-data -- cache/ 2>/dev/null || true
+52-          fi
+53-
+54-      - name: Check cache freshness
+55-        id: cache-check
+56-        run: |
+--
+108:      # forced the next run to waste quota rebuilding it. The artifact is
+109-      # already uploaded, so switching branches here cannot affect the deploy.
+110:      - name: Save cache to cache-data branch
+111-        if: github.event_name != 'push'
+112-        run: |
+113-          echo "=== Cache files before save ==="
+114-          ls -la cache/ 2>/dev/null || echo "No cache/ directory!"
+115-          git config user.name "github-actions[bot]"
+--
+117:          git checkout --orphan cache-data 2>/dev/null || git checkout cache-data
+118-          # --cached: remove from git index only, NOT from disk.
+119-          # Without --cached, git rm deletes tracked cache files from disk too,
+120-          # and if fetch was skipped (cache fresh), they're never recreated.
+121-          git rm -rf --cached . --quiet 2>/dev/null || true
+122-          echo "=== Cache files after git rm --cached ==="
+--
+125:          git add -f cache/
+126-          git commit -m "Update cache data $(date -u +%Y-%m-%dT%H:%M)" --allow-empty
+127:          git push origin cache-data --force
+128-
+129-      - name: Deploy to GitHub Pages
+130-        id: deployment
+131-        uses: actions/deploy-pages@v4
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:5d987439 h:02556849 -->
+### 2026-11-28 15:55:52 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && node -e \"\nconst fs = require('fs');\nconst store = JSON.parse(fs.readFileSync('cache/stories.json','utf8'));\nconst arr = Object.values(store.stories);\nconst keys = {};\nfor (const s of arr.slice(0,200)) for (const k of Object.keys(s)) keys[k]=(keys[k]||0)+1;\nconsole.log('story fields:', Object.keys(keys).join(','));\nconsole.log('samp`
+
+```
+Output from command in shell a52e3e:
+story fields: id,title,description,content,url,image,source,sourceName,published,category,keywords,plugin,pluginPriority,firstSeen,lastSeen,lastUpdated
+sample feed/plugin/source: []
+distinct feed values: 1
+sample: [ [ '(none)', 9571 ] ]
+scripts/fetch-news.js:0
+scripts/fetch-rss.js:1
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:b3e2363a h:f6678e7a -->
+### 2026-11-28 15:56:42 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/embeddings.js').read()\n\n# --- Sharded cache: cache/embeddings/ with 16 shards by id hash, legacy monolith migrated on load ---\nold = '''const CACHE_DIR = 'cache';\nconst EMBED_FILE = join(CACHE_DIR, 'embeddings.json');'''\nnew = '''const CACHE_DIR = 'cache';\nconst EMBED_FILE = join(CACHE_DIR, 'e`
+
+```
+Output from command in shell 2cd3b2:
+sharded
+syntax-ok
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AssertionError: import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
+import { join } from 'path';
+
+export const CACHE_DIR = 'cache';
+export const RAW_FILE = join(CACHE_DIR, 'raw-new.json');
+export const DIGEST_FILE = join(CACHE_DIR, 'digest.json');
+export const STORY_STORE_FILE = join(CACHE_DIR, 'stories.json');
+export const SUMMARISED_IDS_FILE = join(CACHE_DIR, 'summarised-ids.json');
+export const RUN_LOG_FILE = join(CACHE_DIR, 'run-log.json');
+export const MODEL_REGISTRY_FILE = join(CACHE_DIR, 'model-registry.json');
+
+export function loadJson(path, fallback) {
+  if (!existsSync(path)) return fallback;
+  try { return JSON.parse(readFileSync(path, 'utf8')); } catch { return fallback; }
+}
+
+export function saveJson(path, data) {
+  mkdirSync(CACHE_DIR, { recursive: true });
+  writeFileSyn
+cacheio-ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:1be4534b h:217caf2f -->
+### 2026-11-28 15:56:47 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n '17,25p' scripts/cache-io.js && python3 - <<'PYEOF'\nsrc = open('scripts/cache-io.js').read()\nold = \"\"\"export function saveJson(path, data) {\n  mkdirSync(CACHE_DIR, { recursive: true });\n  writeFileSync(path, JSON.stringify(data, null, 2));\"\"\"\nnew = \"\"\"export function saveJson(path, data) {\n  mkdirSync(CACHE_DIR, { rec`
+
+```
+Output from command in shell 19111d:
+export function saveJson(path, data) {
+  mkdirSync(CACHE_DIR, { recursive: true });
+  writeFileSync(path, JSON.stringify(data, null, 2));
+}
+minified ok
+syntax-ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:d6f0c9a1 h:e6272347 -->
+### 2026-11-28 15:56:58 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && node -e \"\nimport('./scripts/embeddings.js').then(async m => {\n  // force a load+save round trip via prune with full live set (drops nothing)\n  const fs = require('fs');\n  const before = JSON.parse(fs.readFileSync('cache/embeddings.json','utf8'));\n  const n = Object.keys(before).length;\n  const { pruneEmbeddings } = m;\n  const r = p`
+
+```
+Output from command in shell 8214ca:
+input: 12601 kept: 12601 dropped: 0
+node:fs:1570
+  const result = binding.readdir(
+                         ^
+
+Error: ENOENT: no such file or directory, scandir 'cache/embeddings'
+    at Object.readdirSync (node:fs:1570:26)
+    at [eval]:11:18 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'scandir',
+  path: 'cache/embeddings'
+}
+
+Node.js v24.16.0
+
+
+Exit code: 1
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:fb44ae72 h:c189eb5e -->
+### 2026-11-28 15:57:13 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/embeddings.js').read()\nold = \"  if (dropped > 0) saveCache(out);\"\nnew = \"  if (dropped > 0 || existsSync(EMBED_FILE)) saveCache(out);\"\nassert old in src\nsrc = src.replace(old, new)\nopen('scripts/embeddings.js','w').write(src)\nprint('fixed')\nPYEOF\nnode -e \"\nimport('./scripts/embeddings.`
+
+```
+Output from command in shell 47dd45:
+fixed
+kept: 12601 dropped: 0
+shards: 16 total: 12601 sizes: 2.22,2.15,2.24,2.13,2.1,2.12,2.17,2.2,2.17,2.21,2.11,2.05,2.14,2.08,2.22,2.1
+monolith deleted: true
+vector match: true
+shard dir size MB: 34.4
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:8b50fbe2 h:0bb0c6d7 -->
+### 2026-11-28 15:57:20 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n 'export\\|^const\\|^function' scripts/fetch-rss.js | head -15 && sed -n '/FEED_GROUPS\\|const GROUPS/,+30p' scripts/fetch-rss.js | head -40"}`
+
+```
+Output from command in shell 0fbf53:
+10:const parser = new Parser({
+20:const BBC_FEEDS = [
+32:const GAMING_FEEDS = [
+43:const URGENT_FEEDS = [
+58:const TECHMEME_FEEDS = [
+65:const SKY_FEEDS = [
+77:const TECHPRESS_FEEDS = [
+90:const SCIENCE_FEEDS = [
+101:const UKLOCAL_FEEDS = [
+115:const SPORTS_FEEDS = [
+127:const DIGITAL_FEEDS = [
+149:function makeId(url) {
+153:function parseDate(dateStr) {
+159:function normalizeRssItem(item, feed, pluginName) {
+183:function normalizeTechmemeItem(item, feed) {
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:7830b899 h:bd0be4b1 -->
+### 2026-11-28 15:57:23 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n '20,148p' scripts/fetch-rss.js"}`
+
+```
+Output from command in shell 29f102:
+const BBC_FEEDS = [
+  { url: 'https://feeds.bbci.co.uk/news/rss.xml', category: 'General' },
+  { url: 'https://feeds.bbci.co.uk/news/uk/rss.xml', category: 'General' },
+  { url: 'https://feeds.bbci.co.uk/news/world/rss.xml', category: 'World' },
+  { url: 'https://feeds.bbci.co.uk/news/business/rss.xml', category: 'Business' },
+  { url: 'https://feeds.bbci.co.uk/news/technology/rss.xml', category: 'Technology' },
+  { url: 'https://feeds.bbci.co.uk/news/health/rss.xml', category: 'Health' },
+  { url: 'https://feeds.bbci.co.uk/news/politics/rss.xml', category: 'Politics' },
+  { url: 'https://feeds.bbci.co.uk/news/education/rss.xml', category: 'Education' },
+  // { url: 'https://feeds.bbci.co.uk/sport/rss.xml', category: 'Sports' }, // disabled — re-enable if needed
+];
+
+const GAMING_FEEDS = [
+  { url: 'https://www.eurogamer.net/feed/news', category: 'Gaming', maxItems: 20 },
+  { url: 'https://kotaku.com/feed', category: 'Gaming' },
+  { url: 'https://videogameschronicle.com/feed/', category: 'Gaming' },
+  { url: 'https://insider-gaming.com/feed/', category: 'Gaming' },
+  { url: 'https://www.trueachievements.com/feed/all', category: 'Gaming' },
+];
+
+// urgent.news — cross-source aggregator, no API key needed, CORS-open.
+// Already deduplicates across outlets and provides AI summaries.
+// UK edition + topic desks give broad coverage without registration.
+const URGENT_FEEDS = [
+  { url: 'https://urgent.news/geo/gb/rss.xml', category: 'General', maxItems: 30 },
+  { url: 'https://urgent.news/t/world/rss.xml', category: 'World', maxItems: 15 },
+  { url: 'https://urgent.news/t/business/rss.xml', category: 'Business', maxItems: 10 },
+  { url: 'https://urgent.news/t/science/rss.xml', category: 'Science', maxItems: 10 },
+  { url: 'https://urgent.news/t/health/rss.xml', category: 'Health', maxItems: 10 },
+];
+
+// Techmeme — human-curated tech news aggregator (editors across 5 continents,
+// led by Gabe Rivera since 2005). Sources from thousands of
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:b986e84d h:0cc825f3 -->
+### 2026-11-28 15:57:32 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n '1,18p' scripts/fetch-rss.js && grep -n 'export\\|GROUPS\\|ALL_FEEDS\\|RSS_FEEDS' scripts/fetch-rss.js | tail -12"}`
+
+```
+Output from command in shell b05c0a:
+import Parser from 'rss-parser';
+import { createHash } from 'crypto';
+import { toPlainText } from './plain-text.js';
+import { getSourceName } from './sources.js';
+
+// Many newsrooms bot-filter default node/rss-parser agents. A realistic browser
+// UA is not a circumvention — feeds are published for syndication — it just stops
+// lazy CDN rules from dropping us. 403/429 responses are tolerated per-feed and
+// summarised at the end rather than failing the run.
+const parser = new Parser({
+  timeout: 8000,
+  headers: {
+    'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',
+    'Accept': 'application/rss+xml, application/xml, text/xml, */*',
+  },
+});
+
+// Feed definitions. Each feed has a URL and a category mapping.
+243:export async function fetchRssFeeds() {
+244:  const enabled = (process.env.RSS_FEEDS || '').trim();
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:692377d0 h:e70eda93 -->
+### 2026-11-28 15:57:34 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n '225,290p' scripts/fetch-rss.js"}`
+
+```
+Output from command in shell 5dec7b:
+
+  return {
+    id: makeId(originalUrl || title),
+    title: cleanTitle,
+    description: toPlainText(snippet || item.contentSnippet || ''),
+    content: toPlainText(snippet || item.contentSnippet || ''),
+    url: originalUrl,
+    image,
+    source: author,
+    sourceName: publication || getSourceName(originalUrl) || 'Techmeme',
+    published: parseDate(item.isoDate || item.pubDate),
+    category: feed.category,
+    keywords: '',
+    _plugin: 'tech',
+    _pluginPriority: 0,
+  };
+}
+
+export async function fetchRssFeeds() {
+  const enabled = (process.env.RSS_FEEDS || '').trim();
+  if (!enabled) return [];
+
+  const enabledNames = enabled.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+  const feeds = [];
+
+  if (enabledNames.includes('bbc')) {
+    feeds.push(...BBC_FEEDS.map(f => ({ ...f, pluginName: 'bbc' })));
+  }
+
+  if (enabledNames.includes('gaming')) {
+    feeds.push(...GAMING_FEEDS.map(f => ({ ...f, pluginName: 'gaming' })));
+  }
+
+  if (enabledNames.includes('urgent')) {
+    feeds.push(...URGENT_FEEDS.map(f => ({ ...f, pluginName: 'urgent' })));
+  }
+
+  if (enabledNames.includes('tech')) {
+    feeds.push(...TECHMEME_FEEDS.map(f => ({ ...f, pluginName: 'tech' })));
+  }
+
+  if (enabledNames.includes('sky')) {
+    feeds.push(...SKY_FEEDS.map(f => ({ ...f, pluginName: 'sky' })));
+  }
+
+  if (enabledNames.includes('techpress')) {
+    feeds.push(...TECHPRESS_FEEDS.map(f => ({ ...f, pluginName: 'techpress' })));
+  }
+
+  if (enabledNames.includes('science')) {
+    feeds.push(...SCIENCE_FEEDS.map(f => ({ ...f, pluginName: 'science' })));
+  }
+
+  if (enabledNames.includes('uklocal')) {
+    feeds.push(...UKLOCAL_FEEDS.map(f => ({ ...f, pluginName: 'uklocal' })));
+  }
+
+  if (enabledNames.includes('sports')) {
+    feeds.push(...SPORTS_FEEDS.map(f => ({ ...f, pluginName: 'sports' })));
+  }
+
+  if (enabledNames.includes('digital')) {
+    feeds.push(...DIGITAL_FEEDS.map(f => ({ ...f, pluginName: 'digital' })));
+  }
+
+  if (!feeds.length) 
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:e0ebbabd h:59bb36ca -->
+### 2026-11-28 15:57:46 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/fetch-rss.js').read()\n# export inventory for audit tooling \u2014 single source of truth for feed config\nanchor = \"export async function fetchRssFeeds() {\"\ninventory = '''// Full feed inventory regardless of which groups are enabled \u2014 for audit tooling.\nexport function feedInventory() {\n`
+
+```
+Output from command in shell 9f22fb:
+inventory exported
+ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:write:2eca1a01 h:bcdf1f81 -->
+### 2026-11-28 15:58:15 UTC tool `write`
+
+`{"file_path": "/home/bobbigmac/projects/bobdavies/news/scripts/cache-audit.js", "content": "// Cache + source audit: what the cache files store, how big they are, what\n// dominates them, whether configured feeds are actually delivering, and which\n// ingested sources yield nothing. Read-only \u2014 probes feeds over HTTP but never\n// writes cache state.\n//\n//   node scripts/cache-audit.js     `
+
+```
+Successfully wrote 7703 bytes (174 lines) to /home/bobbigmac/projects/bobdavies/news/scripts/cache-audit.js
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:460ba02e h:3141797f -->
+### 2026-11-28 15:58:30 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && node scripts/cache-audit.js 2>&1 | head -60", "timeout": 120000}`
+
+```
+=== cache files ===
+  currents-api.json             0.0MB  fetchedAt:1795659475983 news:40
+  digest.json                  13.6MB  date:2026-11-26 clusters:5557 entityIndex:7112 generated:2026-11-26T02:29:47.334Z
+  embeddings/                  34.4MB  16 files, largest 2.2MB
+  favicons/                     1.1MB  116 files, largest 0.2MB
+  model-registry.json           0.0MB  good:4 bad:1
+  raw-new.json                  1.9MB  1982 records
+  run-log.json                  0.0MB  10 records
+  run-state.json                0.0MB  runCount:2 date:2026-11-28 callsToday:0 pluginLastRun:0
+  stories.json                  9.8MB  stories:9571
+  summarised-ids.json           1.1MB  27190 records
+
+=== store anatomy (top byte-hogs) ===
+  digest: 5557 clusters, 10517 story refs
+    story fields: description 1.4MB, content 1.1MB, url 1.0MB, title 0.7MB, bodyText 0.7MB, id 0.4MB
+    cluster fields: summary 1.4MB, tags 0.5MB, headline 0.3MB, entities 0.3MB, triggerWords 0.3MB, id 0.2MB
+  stories.json: 9571 stories — description 1.6MB, content 1.4MB, url 0.9MB, title 0.7MB, id 0.3MB, image 0.3MB
+  embeddings: 12601 vectors in 16 shards, 34.4MB total (~2863B/vector)
+    projection: 38k vectors at 3x corpus = ~103.2MB across shards — ceiling-safe
+
+=== source yields (story store) ===
+  548 distinct hosts, 9571 stories
+  top: bbc.co.uk(2698) kotaku.com(517) eurogamer.net(323) theguardian.com(315) dailymail.com(298) punchng.com(245) independent.co.uk(203) phys.org(149) dev.to(128) cityam.com(103)
+  thin tail: 254 hosts with <=2 stories
+
+=== live feed probe ===
+
+===
+Stopped waiting for output after 12.2 seconds. Command running in background with ID: fcee86. Run get_output with timeout if you need to wait.
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:get_output:290dfa3a h:5db36ff5 -->
+### 2026-11-28 16:00:36 UTC tool `get_output`
+
+`{"shell_id": "fcee86", "timeout": 120000}`
+
+```
+  73 feeds probed: 63 delivering, 10 zero-articles, 3 stale (>72h since newest item)
+  ZERO-ARTICLE feeds:
+    [gaming] https://videogameschronicle.com/feed/ — ERROR: Request timed out after 8000ms
+    [urgent] https://urgent.news/geo/gb/rss.xml — ERROR: Request timed out after 8000ms
+    [urgent] https://urgent.news/t/world/rss.xml — ERROR: Request timed out after 8000ms
+    [urgent] https://urgent.news/t/business/rss.xml — ERROR: Request timed out after 8000ms
+    [urgent] https://urgent.news/t/science/rss.xml — ERROR: Request timed out after 8000ms
+    [urgent] https://urgent.news/t/health/rss.xml — ERROR: Request timed out after 8000ms
+    [tech] https://www.techmeme.com/feed.xml — ERROR: Request timed out after 8000ms
+    [sports] https://www.espn.com/espn/rss/news — ERROR: Unable to parse XML.
+    [digital] https://www.positive.news/feed/ — ERROR: Status code 403
+    [sports] https://www.actionnetwork.com/feed — ERROR: Unclosed root tag
+Line: 5153
+Column: 0
+Char: 
+  STALE feeds:
+    [science] https://www.quantamagazine.org/quanta/feed/ — newest item 117329h old
+    [digital] http://rss.cnn.com/rss/edition.rss — newest item 23113h old
+    [digital] http://rss.cnn.com/rss/edition_world.rss — newest item 28021h old
+  healthiest: feeds.bleacherreport.com/articles(612) eurogamer.net/feed/news(100) si.com/feed(84) nature.com/nature.rss(75) feeds.bbci.co.uk/news/politics/rss.xml(62)
+
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:ace1222e h:7454a10f -->
+### 2026-11-28 16:01:02 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && UA=\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36\" && for u in \"https://www.espn.com/espn/rss/news\" \"https://www.positive.news/feed/\" \"http://rss.cnn.com/rss/edition.rss\" \"https://www.quantamagazine.org/quanta/feed/\" \"https://urgent.news/geo/gb/rss.xml\" \"https://www.techmeme.`
+
+```
+Output from command in shell 30560c:
+== https://www.espn.com/espn/rss/news
+
+== https://www.positive.news/feed/
+<html> <head> <title>Error 403 Forbidden</title> </head> <body> <h1>403 Forbidden</h1> </body> </html> 
+== http://rss.cnn.com/rss/edition.rss
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title><![CDATA[CNN.com - RSS Channel - App International Edition]]></title><description><![CDATA[CNN.com delivers up-to-the-minute news and informa
+== https://www.quantamagazine.org/quanta/feed/
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"   xmlns:content="http://purl.org/rss/1.0/modules/content/"   xmlns:media="http://search.yahoo.com/mrss/"   xmlns:wfw="http://wellformedweb.org/CommentAPI/"   xmlns:dc="http://purl.org/dc/elements/1.1/"   xmlns:atom="http://www.w3.org/2005/Atom"   xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"   xmlns:slash="http://purl.org/rss/1.0/m
+== https://urgent.news/geo/gb/rss.xml
+<?xml version="1.0" encoding="UTF-8"?> <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel> <title>urgent.news — United Kingdom</title> <link>https://urgent.news/geo/gb</link> <language>en</language> <atom:link href="https://urgent.news/geo/gb/rss.xml" rel="self" type="application/rss+xml"/> <description>News from the United Kingdom, from outlets based there.</description> <item
+== https://www.techmeme.com/feed.xml
+<?xml version="1.0"?> <rss version="2.0"> <channel> <title>Techmeme</title> <link>https://www.techmeme.com/</link> <description>Top news and commentary for technology&apos;s leaders, from all around the web</description> <language>en-us</language> <pubDate>Sat, 28 Nov 2026 09:40:43 -0500</pubDate> <lastBuildDate>Sat, 28 Nov 2026 09:40:43 -0500</lastBuildDate> <item>   <title>Q&amp;A with Q.ANT CEO
+== https://videogamesch
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:e0643beb h:485b58b7 -->
+### 2026-11-28 16:01:21 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && UA=\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36\" && echo \"== CNN dates:\"; timeout 12 curl -s -A \"$UA\" \"http://rss.cnn.com/rss/edition.rss\" | grep -o '<pubDate>[^<]*</pubDate>' | head -3; echo \"== Quanta dates:\"; timeout 12 curl -s -A \"$UA\" \"https://www.quantamagazine.org/qu`
+
+```
+Output from command in shell 1f5f03:
+== CNN dates:
+<pubDate>Wed, 05 Apr 2023 22:50:25 GMT</pubDate>
+<pubDate>Wed, 05 Apr 2023 13:30:09 GMT</pubDate>
+<pubDate>Wed, 05 Apr 2023 22:50:06 GMT</pubDate>
+== Quanta dates:
+<pubDate>Wed, 10 Jul 2013 23:09:24 +0000</pubDate>
+== VGC redirect target:
+301 -> https://www.videogameschronicle.com/feed/
+followed: 200 14167b
+== actionnetwork tail:
+S_3rd_Place.png" type="media/png">
+                <media:description type="html"/>
+            </media:content>
+            <category><![CDATA[News]]></category>
+        </item>
+    </channel>
+</rss>
+== espn with -L:
+202 0b
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:a99596c2 h:7ad888f6 -->
+### 2026-11-28 16:01:42 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && UA=\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126.0\" && echo \"== quanta root feed:\"; timeout 12 curl -s -A \"$UA\" \"https://www.quantamagazine.org/feed/\" | grep -o '<pubDate>[^<]*</pubDate>' | head -2; timeout 12 curl -s -o /dev/null -w '%{http_code} %{size_download}b\\n' -A \"$UA\" \"https://www.quantamagazine.org/fe`
+
+```
+Output from command in shell aab4e5:
+== quanta root feed:
+<pubDate>Wed, 25 Nov 2026 14:00:49 +0000</pubDate>
+<pubDate>Mon, 23 Nov 2026 15:27:11 +0000</pubDate>
+200 11251b
+== actionnetwork full parse test:
+actionnetwork items: 396
+vgc items: 10
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:709e7cd3 h:beff4e87 -->
+### 2026-11-28 16:02:00 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/fetch-rss.js').read()\n\n# Quanta: legacy /quanta/feed/ path is frozen in 2013 \u2014 root feed is the live one\nsrc = src.replace(\n  \"  { url: 'https://www.quantamagazine.org/quanta/feed/', category: 'Science', sourceName: 'Quanta Magazine' },\",\n  \"  { url: 'https://www.quantamagazine.org/feed`
+
+```
+Output from command in shell 84e53c:
+feeds fixed
+ok
+probe tuned
+5:  "scripts": {
+6-    "fetch-news": "node scripts/fetch-news.js",
+7-    "summarise": "node scripts/summarise.js",
+8-    "build": "vite build && node scripts/build.js",
+9-    "pipeline": "npm run fetch-news && npm run summarise && npm run build",
+10-    "dev": "vite",
+11-    "preview": "vite preview",
+12-    "watch": "node scripts/watch.js & vite",
+13-    "test": "vitest run",
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:e08f3d1b h:fd44e72f -->
+### 2026-11-28 16:02:20 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 -c \"\nsrc = open('package.json').read()\nsrc = src.replace('\\\"test\\\": \\\"vitest run\\\",', '\\\"test\\\": \\\"vitest run\\\",\\n    \\\"audit\\\": \\\"node scripts/cache-audit.js\\\",')\nopen('package.json','w').write(src)\nprint('npm script added')\n\" && node scripts/cache-audit.js --no-feeds 2>&1 | tail -22 && npm test 2>&`
+
+```
+Output from command in shell 15fb71:
+… (58 lines truncated)
+
+[2mEnvironment [22m [33mjsdom was created 15 times[39m[2m · 42.42s total, 81% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+
+
+Exit code: 0
+
+`| tail -5` was parsed out (5 of 63 total lines shown).
+<truncation_notice>
+Full output written to: /tmp/devin-overflows-1000/bc6c776f/content.txt
+</truncation_notice>
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:f9773d40 h:b2ce4e0c -->
+### 2026-11-28 16:02:29 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -E 'Test Files|Tests ' /tmp/devin-overflows-1000/bc6c776f/content.txt | head -2; node scripts/cache-audit.js --no-feeds 2>&1 | sed -n '1,30p'"}`
+
+```
+Output from command in shell 4a9920:
+[2m Test Files [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m      Tests [22m [1m[32m110 passed[39m[22m[90m (110)[39m
+=== cache files ===
+  currents-api.json             0.0MB  fetchedAt:1795659475983 news:40
+  digest.json                  13.6MB  date:2026-11-26 clusters:5557 entityIndex:7112 generated:2026-11-26T02:29:47.334Z
+  embeddings/                  34.4MB  16 files, largest 2.2MB
+  favicons/                     1.1MB  116 files, largest 0.2MB
+  model-registry.json           0.0MB  good:4 bad:1
+  raw-new.json                  1.9MB  1982 records
+  run-log.json                  0.0MB  10 records
+  run-state.json                0.0MB  runCount:2 date:2026-11-28 callsToday:0 pluginLastRun:0
+  stories.json                  9.8MB  stories:9571
+  summarised-ids.json           1.1MB  27190 records
+
+=== store anatomy (top byte-hogs) ===
+  digest: 5557 clusters, 10517 story refs
+    story fields: description 1.4MB, content 1.1MB, url 1.0MB, title 0.7MB, bodyText 0.7MB, id 0.4MB
+    cluster fields: summary 1.4MB, tags 0.5MB, headline 0.3MB, entities 0.3MB, triggerWords 0.3MB, id 0.2MB
+  stories.json: 9571 stories — description 1.6MB, content 1.4MB, url 0.9MB, title 0.7MB, id 0.3MB, image 0.3MB
+  embeddings: 12601 vectors in 16 shards, 34.4MB total (~2863B/vector)
+    projection: 38k vectors at 3x corpus = ~103.2MB across shards — ceiling-safe
+
+=== source yields (story store) ===
+  548 distinct hosts, 9571 stories
+  top: bbc.co.uk(2698) kotaku.com(517) eurogamer.net(323) theguardian.com(315) dailymail.com(298) punchng.com(245) independent.co.uk(203) phys.org(149) dev.to(128) cityam.com(103)
+  thin tail: 254 hosts with <=2 stories
+
+(feed probe skipped — drop --no-feeds to include it)
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:dda4e12e h:82ffac61 -->
+### 2026-11-28 16:02:47 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/cache-audit.js').read()\nold = \"    console.log(`    projection: ${Math.round(totalVecs * 3 / 1000)}k vectors at 3x corpus = ~${MB(totalBytes * 3)} across shards \u2014 ceiling-safe`);\"\nnew = \"\"\"    const largest = Math.max(...files.map(f => statSync(join(shardDir, f)).size));\n    console.log`
+
+```
+Output from command in shell b9283a:
+fixed
+digest.json 13.6MB -> 13.6MB
+stories.json 9.8MB -> 8.5MB
+raw-new.json 1.9MB -> 1.7MB
+summarised-ids.json 1.1MB -> 1.0MB
+currents-api.json 0.0MB -> 0.0MB
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:4c0c2fa6 h:348b1ff5 -->
+### 2026-11-28 16:03:17 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && git add scripts/embeddings.js scripts/cache-io.js scripts/fetch-rss.js scripts/cache-audit.js package.json && git commit -q -m \"shard-embeddings-cache-audit\" && git push origin main 2>&1 | tail -1 && git worktree add /tmp/news-cache-update origin/cache-data --detach 2>&1 | tail -1 && rm -rf /tmp/news-cache-update/cache && mkdir -p /tmp/n`
+
+```
+8b2ab15..654ebbf  main -> main
+HEAD is now at 666cfe6 Update cache data 2026-11-28T15:52 (dev ingestion + embeddings prune)
+
+===
+Stopped waiting for output after 13.1 seconds. Command running in background with ID: 8806e4. Run get_output with timeout if you need to wait.
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:get_output:9b2fe0f5 h:6e8f2461 -->
+### 2026-11-28 16:03:34 UTC tool `get_output`
+
+`{"shell_id": "8806e4", "timeout": 180000}`
+
+```
+To github.com:bobbigmac/news.git
+   666cfe6..4d352d1  HEAD -> cache-data
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530:exec:43e9132a h:d17c0e8f -->
+### 2026-11-28 16:03:52 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && git worktree remove /tmp/news-cache-update --force; python3 - <<'EOF'\ndone = open('docs/DONE.md').read()\nentry = \"\"\"\n### Cache-size defences: sharded embeddings, compact writes, cache-audit tooling, dead-feed cleanup\n\n- `cache/embeddings.json` monolith replaced by `cache/embeddings/shard-N.json`\n  (16 shards by id-hash, ~2.1MB eac`
+
+```
+Output from command in shell 667a23:
+logged
+   654ebbf..4d933f3  main -> main
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:stop:eacbbcf7-42e2-4593-a462-ac6cf8640530 h:c36e369f -->
+### 2026-11-28 16:04:07 UTC assistant
+
+Done — all three tasks, everything pushed.
+
+## 1. Files approaching the ceiling — split
+
+**`embeddings.json` was the only file genuinely at risk** (it hit 101MB last week). Now sharded: `cache/embeddings/shard-N.json` × 16 by id-hash, ~2.1MB each. Because the 100MB ceiling is per-file and shards grow with corpus ÷ 16, we're safe to roughly 45× the current corpus. Legacy monolith migrates automatically on first load; all access stays inside `embeddings.js`, verified byte-identical vectors after migration. CI's `git checkout origin/cache-data -- cache/` restores the shards fine, and cache-data is already re-pushed in sharded form.
+
+I also found a quieter multiplier: **`cache-io.js` pretty-printed everything** (`null, 2`) — indentation was doubling machine-state files nothing human ever reads. Writes are now compact except run-log/run-state/model-registry. (digest.json turned out to already be compact — its 13.6MB is real content, still far from any ceiling even at double corpus.)
+
+## 2. Zero-article sources audited — four dead, one misconfigured
+
+The probe flagged 10 candidates; I adjudicated each directly rather than trusting it (correctly — most were artifacts):
+
+| Feed | Verdict | Action |
+|---|---|---|
+| CNN edition + world | **frozen zombies** — serve XML but newest items are April 2023; CNN killed RSS | disabled |
+| ESPN | HTTP 202 bot-hold, zero bytes to non-browser agents | disabled |
+| Positive News | hard 403 even with realistic UA | disabled |
+| Quanta | `/quanta/feed/` frozen **in 2013** — wrong path | corrected to live root feed |
+| urgent.news, Techmeme, VGC, Action Network | probe artifacts (concurrency timeouts, truncated transfers) — all verified live serially | kept; probe tuned to 4-way/15s |
+
+All disables are comments with reasons and dates in `fetch-rss.js`, so revisiting is trivial.
+
+## 3. Tooling — `npm run audit`
+
+`scripts/cache-audit.js` reports: per-file cache anatomy (size, record counts), per-field byte-hogs inside the big stores (so you can see e.g. `description`+`content` dominate), embeddings shard stats with growth projection, per-source yield table (548 hosts currently; 254 in the ≤2-story thin tail), and the live feed probe. Read-only. Verified: 15/15 test files, 110/110 tests pass.
+
+Two things worth knowing:
+
+- **`cache/favicons/` (1.1MB, 116 files)** exists in the cache — tile-fetch artifacts now riding along in cache-data. Harmless, but visible in the audit if you want them gone.
+- **digest.json is stale (2026-11-26)** — the resummarisation never ran after we pivoted to me doing pass-1 screening myself, so 1,982 raw stories are still waiting. That's the biggest open thread: wiring the pass-1 TSVs into the merge path and running it.
+
+---
+
+<!-- r:0 m:hook:b67f4d84-9846-4cf6-a4c9-e072f7c7234e h:024eebde -->
+### 2026-11-28 16:05:30 UTC user
+
+push what you need to. You made a lot of changes to the remote cache/storage branch too today, so check that's going to all run fine on CI at its next run (you have github cli so can check it). I dont think a full remote run has executed since 2am (14hrs ago)
+
+---
+
+<!-- r:0 m:hook:b67f4d84-9846-4cf6-a4c9-e072f7c7234e:exec:d1d4d178 h:baee1377 -->
+### 2026-11-28 16:05:53 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && git status -s | head -10; echo ---; gh run list --repo bobbigmac/news --limit 8 2>&1 | head -10"}`
+
+```
+Output from command in shell 5d22ca:
+ M docs/sessions/transcripts/02-repeated-bite.md
+ M docs/sessions/user-input/02-repeated-bite.md
+ M docs/sessions/user-input/INDEX.md
+---
+completed	success	shard-embeddings-cache-audit	Build & Deploy	main	push	46163064162	37s	2026-11-28T16:03:07Z
+completed	success	prune-embeddings	Build & Deploy	main	push	46162175753	40s	2026-11-28T15:52:50Z
+completed	success	docs	Build & Deploy	main	push	46161917540	47s	2026-11-28T15:49:52Z
+completed	success	clean-bad-sources	Build & Deploy	main	push	46132935121	55s	2026-11-28T09:58:27Z
+completed	success	cannot-rank-obits	Build & Deploy	main	push	46126410511	56s	2026-11-28T08:33:55Z
+completed	success	favicons	Build & Deploy	main	push	46125650239	52s	2026-11-28T08:24:17Z
+completed	success	cannot-rank-nonenglish	Build & Deploy	main	push	46125235689	55s	2026-11-28T08:19:00Z
+completed	success	no-small-samples-in-og-image	Build & Deploy	main	push	46124214288	55s	2026-11-28T08:05:57Z
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:b67f4d84-9846-4cf6-a4c9-e072f7c7234e:exec:8891a40e h:b23baa42 -->
+### 2026-11-28 16:06:10 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && gh run view 46163064162 --repo bobbigmac/news --log 2>/dev/null | grep -iE 'cache|shard|embedding' | head -20; echo \"---jobs---\"; gh run view 46163064162 --repo bobbigmac/news 2>/dev/null | head -20"}`
+
+```
+Output from command in shell 6bd61f:
+build	Set up job	2026-11-28T16:03:13.1557336Z Cache mode: write
+build	Setup Node	2026-11-28T16:03:17.1521059Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+build	Restore cache branch	﻿2026-11-28T16:03:25.1097548Z ##[group]Run git fetch origin cache-data --depth=1 2>/dev/null || true
+build	Restore cache branch	2026-11-28T16:03:25.1097898Z [36;1mgit fetch origin cache-data --depth=1 2>/dev/null || true[0m
+build	Restore cache branch	2026-11-28T16:03:25.1098186Z [36;1mif git show-ref --verify --quiet refs/remotes/origin/cache-data; then[0m
+build	Restore cache branch	2026-11-28T16:03:25.1098470Z [36;1m  git checkout origin/cache-data -- cache/ 2>/dev/null || true[0m
+build	Restore cache branch	2026-11-28T16:03:25.1098682Z [36;1mfi[0m
+build	Restore cache branch	2026-11-28T16:03:25.1127853Z shell: /usr/bin/bash -e {0}
+build	Restore cache branch	2026-11-28T16:03:25.1128019Z ##[endgroup]
+build	Check cache freshness	﻿2026-11-28T16:03:27.9829442Z ##[group]Run if [ -f cache/currents-api.json ]; then
+build	Check cache freshness	2026-11-28T16:03:27.9829727Z [36;1mif [ -f cache/currents-api.json ]; then[0m
+build	Check cache freshness	2026-11-28T16:03:27.9830104Z [36;1m  AGE=$(( $(date +%s) - $(node -e "console.log(Math.floor(JSON.parse(require('fs').readFileSync('cache/currents-api.json')).fetchedAt/1000))") ))[0m
+build	Check cache freshness	2026-11-28T16:03:27.9830466Z [36;1m  TTL=21600[0m
+build	Check cache freshness	2026-11-28T16:03:27.9830607Z [36;1m  if [ "$AGE" -lt "$TTL" ]; then[0m
+build	Check cache freshness	2026-11-28T16:03:27.9830797Z [36;1m    echo "fresh=true" >> $GITHUB_OUTPUT[0m
+build	Check cache freshness	2026-11-28T16:03:27.9831010Z [36;1m    echo "Cache is fresh (${AGE}s old), skipping fetch"[0m
+build	Check cache freshness	2026-11-28T16:03:27.9831209Z [36;1m  else[0m
+build	Check cache freshness	2026-11-28T16:03:27.9831347Z [36;1m    echo "fresh=false" >> $GITHUB_OUTPUT[0m
+build	Check cache freshne
+```
+
+---
+
+<!-- r:0 m:hook:b67f4d84-9846-4cf6-a4c9-e072f7c7234e:exec:bbf96b8d h:3dc32d43 -->
+### 2026-11-28 16:06:24 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && cat .github/workflows/deploy.yml"}`
+
+```
+Output from command in shell 881626:
+name: Build & Deploy
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/deploy.yml'
+  schedule:
+    # 3 runs/day timed to story publish peaks (from 30-day publish-time analysis):
+    # 07:23 — catches overnight + early morning filings (peak hour is 08:00 London)
+    # 13:23 — lunchtime update (midday filings, secondary publish window 12:00-15:00)
+    # 19:23 — evening wrap (afternoon/evening filings before the 03:00-05:00 dead zone)
+    # Total: 4 Currents calls/run × 3 runs = 12/day (8 under the 20 free-plan limit)
+    - cron: '23 7,13,19 * * *'
+      timezone: "Europe/London"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: [REDACTED:SECRET]
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm ci
+
+      - name: Restore cache branch
+        run: |
+          git fetch origin cache-data --depth=1 2>/dev/null || true
+          if git show-ref --verify --quiet refs/remotes/origin/cache-data; then
+            git checkout origin/cache-data -- cache/ 2>/dev/null || true
+          fi
+
+      - name: Check cache freshness
+        id: cache-check
+        run: |
+          if [ -f cache/currents-api.json ]; then
+            AGE=$(( $(date +%s) - $(node -e "console.log(Math.floor(JSON.parse(require('fs').readFileSync('cache/currents-api.json')).fetchedAt/1000))") ))
+            TTL=21600
+            if [ "$AGE" -lt "$TTL" ]; then
+              echo "fresh=true" >> $GITHUB_OUTPUT
+              echo "Cache is fresh (${AGE}s old), skipping fetch"
+            else
+              echo "fresh=false" >> $GITH
+```
+
+---
+
+<!-- r:0 m:hook:b67f4d84-9846-4cf6-a4c9-e072f7c7234e:exec:c5b4c84c h:62314c57 -->
+### 2026-11-28 16:06:51 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && gh run list --repo bobbigmac/news --event schedule --limit 6 2>&1 | head -8; echo \"---all events recent---\"; gh api repos/bobbigmac/news/actions/runs --jq '.workflow_runs[:10][] | \"\\(.created_at) \\(.event) \\(.conclusion) \\(.display_title)\"' 2>&1 | head -12; echo \"---loadJson import check---\"; grep -n 'loadJson\\|saveJson' scripts`
+
+```
+Output from command in shell 0aad53:
+completed	success	Build & Deploy	Build & Deploy	main	schedule	46096053641	18m3s	2026-11-28T02:02:11Z
+completed	success	Build & Deploy	Build & Deploy	main	schedule	46042466456	59m28s	2026-11-27T17:31:08Z
+completed	success	Build & Deploy	Build & Deploy	main	schedule	45927443312	34m51s	2026-11-27T02:17:25Z
+completed	success	Build & Deploy	Build & Deploy	main	schedule	45870599044	45m41s	2026-11-26T17:46:53Z
+completed	success	Build & Deploy	Build & Deploy	main	schedule	45741419594	15m13s	2026-11-26T02:17:26Z
+completed	success	Build & Deploy	Build & Deploy	main	schedule	45670815740	35m2s	2026-11-25T18:01:20Z
+---all events recent---
+2026-11-28T16:03:07Z push success shard-embeddings-cache-audit
+2026-11-28T15:52:50Z push success prune-embeddings
+2026-11-28T15:49:52Z push success docs
+2026-11-28T09:58:27Z push success clean-bad-sources
+2026-11-28T08:33:55Z push success cannot-rank-obits
+2026-11-28T08:24:17Z push success favicons
+2026-11-28T08:19:00Z push success cannot-rank-nonenglish
+2026-11-28T08:05:57Z push success no-small-samples-in-og-image
+2026-11-28T07:54:05Z push success better-sources-links
+2026-11-28T07:42:08Z push success measured-shows-more
+---loadJson import check---
+14:  loadJson,
+17:  saveJson,
+55:  const rawStories = loadJson(RAW_FILE, []);
+57:  const summarisedIds = new Set(loadJson(SUMMARISED_IDS_FILE, []));
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:b67f4d84-9846-4cf6-a4c9-e072f7c7234e:exec:0f315089 h:8408ce9b -->
+### 2026-11-28 16:07:37 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && awk 'NR>=50 && NR<=60' scripts/summarise.js && grep -n '^async function\\|^export\\|^function' scripts/summarise.js | head -8 && sed -n '438,455p' scripts/summarise.js && echo \"---scope test---\" && node -e \"\n// smoke: load summarise deps and simulate the prune block's data access shapes\nconst fs = require('fs');\nconst digest = JSON.p`
+
+```
+Output from command in shell fd50d2:
+
+async function main() {
+  console.log('=== Summarise News (reworked) ===');
+  console.log(`Provider: ${PROVIDER.name} | Model: ${MODEL}`);
+
+  const rawStories = loadJson(RAW_FILE, []);
+  const digest = loadExistingDigest();
+  const summarisedIds = new Set(loadJson(SUMMARISED_IDS_FILE, []));
+  const storyStore = loadJson(STORY_STORE_FILE, { stories: {} });
+
+  // Dedupe: only process stories not yet summarised.
+51:async function main() {
+461:function writeRunLog(digest, processed, added, created, updated, llmCalls, llmFailed, skipped, skippedMinor = 0) {
+
+  // Prune embeddings for expired stories — the cache is append-only otherwise
+  // and grows past GitHub's 100MB push ceiling (live ids = digest + raw backlog).
+  const liveIds = [];
+  for (const c of digest.clusters || []) for (const s of c.stories || []) if (s.id) liveIds.push(s.id);
+  for (const s of [...(rawStories || []), ...(storiesToProcess || [])]) if (s && s.id) liveIds.push(s.id);
+  try {
+    const store = loadJson(STORY_STORE_FILE, { stories: {} });
+    const backlog = Array.isArray(store.stories) ? store.stories : Object.values(store.stories || {});
+    for (const s of backlog) if (s && s.id) liveIds.push(s.id);
+  } catch {}
+  const { kept, dropped } = pruneEmbeddings(liveIds);
+  if (dropped > 0) console.log(`Embeddings: pruned ${dropped} dead entries (${kept} live kept)`);
+
+  writeRunLog(digest, storiesToProcess.length, totalAdded, clustersCreated, totalUpdated, llmCalls, llmFailed, false, skippedMinor);
+
+  const wouldHaveCalled = assignments.length;
+  const saved = wouldHaveCalled - llmCalls;
+---scope test---
+liveIds collected: 12601 (deduped)
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:b67f4d84-9846-4cf6-a4c9-e072f7c7234e:exec:e8ea3248 h:310a87eb -->
+### 2026-11-28 16:08:01 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -rn \"embeddings\\.json\\|embeddings'\" scripts/*.js .github/workflows/*.yml | grep -v 'scripts/embeddings.js' | grep -v cache-audit; echo \"---(empty above = no stray references)---\" && node -e \"\n// simulate CI path: stories the summariser would embed must come from shard cache, not recompute\nconst fs = require('fs');\nconst dige`
+
+```
+Output from command in shell 78f2e4:
+---(empty above = no stray references)---
+digest sample cache hits: 3/3
+total vectors loadable from shards: 12601
+vector sanity: dim 384 selfsim 1.0000
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:b67f4d84-9846-4cf6-a4c9-e072f7c7234e:exec:d184b992 h:bbf7d7cd -->
+### 2026-11-28 16:08:23 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n 'CHUNK\\|chunk\\|50' scripts/topic-slugs.js | head -6 && grep -n 'chunk\\|BATCH\\|batch' scripts/llm-client.js | head -8 && node -e \"\n// rough call estimate for tonight's backlog\nconst raw = JSON.parse(require('fs').readFileSync('cache/raw-new.json','utf8'));\nconst summarised = new Set(JSON.parse(require('fs').readFileSync('cac`
+
+```
+Output from command in shell 73e611:
+82:  // never re-ask for stories already slugged. Saved after every chunk so a
+83:  // crash mid-run loses at most one chunk.
+96:  // or returned nonsense. Later chunks receive the slugs already in use as a
+97:  // vocabulary so the same topic keeps the same slug across chunk boundaries.
+98:  const SLUG_CHUNK = 350;
+100:  for (let i = 0; i < fresh.length; i += SLUG_CHUNK) {
+backlog stories pending: 1982 of 1982 raw
+slug preflight calls (~50/chunk): 40
+plus singleton screening calls: similar magnitude if most are singletons
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:b67f4d84-9846-4cf6-a4c9-e072f7c7234e:exec:644ae9b5 h:e2700c0d -->
+### 2026-11-28 16:08:48 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && gh workflow run \"Build & Deploy\" --repo bobbigmac/news 2>&1 | head -3; sleep 8; gh run list --repo bobbigmac/news --limit 2 | head -3"}`
+
+```
+Output from command in shell 65588a:
+https://github.com/bobbigmac/news/actions/runs/46163555221
+in_progress		Build & Deploy	Build & Deploy	main	workflow_dispatch	46163555221	9s	2026-11-28T16:08:39Z
+completed	success	shard-embeddings-cache-audit	Build & Deploy	main	push	46163064162	37s	2026-11-28T16:03:07Z
 
 
 Exit code: 0

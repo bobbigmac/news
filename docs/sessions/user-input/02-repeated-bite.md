@@ -3,8 +3,8 @@ devin-sessionlog: user-input
 session_id: repeated-bite
 session_title: "repeated-bite"
 created: 2026-11-27 03:14:55 UTC
-last_activity: 2026-11-28 15:46:49 UTC
-entries: 110
+last_activity: 2026-11-28 16:05:30 UTC
+entries: 112
 ---
 
 # repeated-bite
@@ -863,6 +863,20 @@ yeah, do it
 ### 2026-11-28 15:46:49 UTC
 
 shit, large files detected. Make commits with oneliners like the history, but make sure no big files are sneaking in
+
+---
+
+<!-- r:0 m:hook:eacbbcf7-42e2-4593-a462-ac6cf8640530 h:dcdf4e37 -->
+### 2026-11-28 15:53:21 UTC
+
+any files that are almost too big, split them and their writers/handlers. Also audit and disable zero-articles sources, just to avoid them surprising us. Add some tooling that gives us a sense of what files are storing what data cos we added a lot of new sources today and may have just overbloated
+
+---
+
+<!-- r:0 m:hook:b67f4d84-9846-4cf6-a4c9-e072f7c7234e h:024eebde -->
+### 2026-11-28 16:05:30 UTC
+
+push what you need to. You made a lot of changes to the remote cache/storage branch too today, so check that's going to all run fine on CI at its next run (you have github cli so can check it). I dont think a full remote run has executed since 2am (14hrs ago)
 
 ---
 
