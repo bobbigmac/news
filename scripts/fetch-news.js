@@ -278,11 +278,15 @@ async function main() {
   // Currents API quota or plugin budget. Used to seed new feeds locally so CI
   // doesn't inherit a backlog of unsummarised stories.
   const rssOnly = process.env.RSS_ONLY === '1';
+  const phaseT0 = Date.now();
+  const phase = (label) => console.log(`[fetch phase] ${label} (t+${((Date.now() - phaseT0) / 1000).toFixed(1)}s)`);
   let newsItems = rssOnly ? [] : await fetchLatestNews(runState);
+  phase('currents latest-news done');
   if (!newsItems.length && !rssOnly) { console.error('No news fetched. Aborting.'); return; }
 
   // Run search plugins (budget-aware)
   const pluginResults = rssOnly ? [] : await runSearchPlugins(runState);
+  phase('plugin searches done');
   if (pluginResults.length) {
     newsItems.push(...pluginResults);
     console.log(`Plugins contributed ${pluginResults.length} stories`);
@@ -290,6 +294,7 @@ async function main() {
 
   // Fetch from optional RSS feeds (BBC, urgent.news, etc.) — no API quota impact
   const rssItems = await fetchRssFeeds();
+  phase('rss feeds done');
   if (rssItems.length) {
     newsItems.push(...rssItems);
     console.log(`RSS feeds contributed ${rssItems.length} stories`);
@@ -297,6 +302,7 @@ async function main() {
 
   // Fetch from Guardian API (optional, separate quota)
   const guardianItems = await fetchGuardianNews();
+  phase('guardian done');
   if (guardianItems.length) {
     newsItems.push(...guardianItems);
     console.log(`Guardian contributed ${guardianItems.length} stories`);

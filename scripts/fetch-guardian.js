@@ -58,7 +58,7 @@ export async function fetchGuardianNews() {
     });
 
     try {
-      const res = await fetch(`${GUARDIAN_API}?${params}`);
+      const res = await fetch(`${GUARDIAN_API}?${params}`, { signal: AbortSignal.timeout(15000) });
       if (!res.ok) {
         console.error(`  Guardian ${sectionInfo.section}: HTTP ${res.status}`);
         continue;
