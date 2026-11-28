@@ -175,6 +175,7 @@ export async function callLLM(prompt, { systemPrompt = SYSTEM_PROMPT, temperatur
 
     try {
       const res = await fetch(`${LLM_BASE}/chat/completions`, {
+        signal: AbortSignal.timeout(300_000), // hung free models must not stall the pipeline forever
         method: 'POST',
         headers: { ...PROVIDER.headers(API_KEY), 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -248,7 +249,7 @@ export async function callLLM(prompt, { systemPrompt = SYSTEM_PROMPT, temperatur
       return stripMarkdownFences(text);
     } catch (err) {
       lastError = err;
-      const isNetwork = err.cause?.code || err.name === 'TypeError' || /fetch|network|connection|ECONNREFUSED|ENOTFOUND|ETIMEDOUT|aborted/i.test(err.message);
+      const isNetwork = err.cause?.code || err.name === 'TypeError' || err.name === 'TimeoutError' || err.name === 'AbortError' || /fetch|network|connection|ECONNREFUSED|ENOTFOUND|ETIMEDOUT|timed out|aborted/i.test(err.message);
       if (isNetwork && attempt < MAX_RETRIES - 1) {
         console.log(`  Network error (${err.cause?.code || err.message}) — retrying`);
         continue;

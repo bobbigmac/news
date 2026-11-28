@@ -28,10 +28,13 @@ Rules:
 
 You will receive a list of stories with IDs and headlines. Return a JSON object mapping each story ID to its topic slug.`;
 
-export function buildTopicPrompt(stories) {
+export function buildTopicPrompt(stories, existingSlugs = []) {
   const lines = stories.map(s => `${s.id}: ${s.title}`);
+  const vocab = existingSlugs.length > 0
+    ? `\nSlugs already in use for other stories in this run — reuse them wherever they fit, so the same topic keeps the same slug across batches:\n${existingSlugs.join(', ')}\n`
+    : '';
   return `Assign a topic slug to each of these ${stories.length} stories. Return JSON mapping story IDs to slugs.
-
+${vocab}
 ${lines.join('\n')}
 
 Respond with JSON:

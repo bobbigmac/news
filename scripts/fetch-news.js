@@ -274,11 +274,15 @@ async function main() {
   runState.runCount++;
   console.log(`Run #${runState.runCount} today, ${runState.callsToday}/${DAILY_QUOTA} API calls used so far`);
 
-  let newsItems = await fetchLatestNews(runState);
-  if (!newsItems.length) { console.error('No news fetched. Aborting.'); return; }
+  // RSS_ONLY=1 — dev/manual ingestion of RSS feeds only, without touching the
+  // Currents API quota or plugin budget. Used to seed new feeds locally so CI
+  // doesn't inherit a backlog of unsummarised stories.
+  const rssOnly = process.env.RSS_ONLY === '1';
+  let newsItems = rssOnly ? [] : await fetchLatestNews(runState);
+  if (!newsItems.length && !rssOnly) { console.error('No news fetched. Aborting.'); return; }
 
   // Run search plugins (budget-aware)
-  const pluginResults = await runSearchPlugins(runState);
+  const pluginResults = rssOnly ? [] : await runSearchPlugins(runState);
   if (pluginResults.length) {
     newsItems.push(...pluginResults);
     console.log(`Plugins contributed ${pluginResults.length} stories`);

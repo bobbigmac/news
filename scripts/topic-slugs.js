@@ -1,5 +1,8 @@
 import { TOPIC_SYSTEM_PROMPT, buildTopicPrompt } from './topic-prompt.js';
-import { callLLM, stripMarkdownFences } from './llm-client.js';
+import { callLLM, stripMarkdownFences, INTER_CALL_DELAY_MS } from './llm-client.js';
+import { loadJson, saveJson } from './cache-io.js';
+
+const SLUG_CACHE_FILE = 'cache/topic-slugs.json';
 
 // Merge embedding clusters that share a topic slug. Stories with the same
 // slug are about the same topic (per the LLM), so their clusters should be
@@ -74,31 +77,64 @@ export function mergeGroupsBySlug(groups, topicSlugs) {
 // (no slugs = embedding-only clustering, same as before).
 export async function assignTopicSlugs(stories) {
   if (stories.length < 2) return {};
-  try {
-    const compact = stories.map(s => ({ id: s.id, title: s.title || s.originalTitle || '' }));
-    const prompt = buildTopicPrompt(compact);
-    const responseText = await callLLM(prompt, { systemPrompt: TOPIC_SYSTEM_PROMPT, temperature: 0.2 });
-    const cleaned = stripMarkdownFences(responseText).trim();
-    const parsed = JSON.parse(cleaned);
-    // Validate: must be an object mapping string -> string
-    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-      const slugs = {};
-      let multiSlugCount = 0;
-      const slugCounts = {};
-      for (const [id, slug] of Object.entries(parsed)) {
-        if (typeof slug === 'string' && slug.length > 0) {
-          slugs[id] = slug;
-          slugCounts[slug] = (slugCounts[slug] || 0) + 1;
-        }
-      }
-      for (const count of Object.values(slugCounts)) {
-        if (count > 1) multiSlugCount++;
-      }
-      console.log(`Topic slugs: ${Object.keys(slugCounts).length} unique slugs, ${multiSlugCount} multi-story groups`);
-      return slugs;
-    }
-  } catch (e) {
-    console.log(`Topic slug assignment failed (${e.message?.slice(0, 80)}) — falling back to embedding-only clustering`);
+
+  // Cache by story id — slugs are a stable per-story judgement, so repeat runs
+  // never re-ask for stories already slugged. Saved after every chunk so a
+  // crash mid-run loses at most one chunk.
+  const cache = loadJson(SLUG_CACHE_FILE, {});
+  const result = {};
+  const fresh = [];
+  for (const s of stories) {
+    if (cache[s.id]) result[s.id] = cache[s.id];
+    else fresh.push(s);
   }
-  return {};
+  if (Object.keys(result).length > 0) {
+    console.log(`Topic slugs: ${Object.keys(result).length} cached, ${fresh.length} to assign`);
+  }
+
+  // Chunked: one giant call is beyond free-model context and routinely died
+  // or returned nonsense. Later chunks receive the slugs already in use as a
+  // vocabulary so the same topic keeps the same slug across chunk boundaries.
+  const SLUG_CHUNK = 350;
+  let failed = 0;
+  for (let i = 0; i < fresh.length; i += SLUG_CHUNK) {
+    const chunk = fresh.slice(i, i + SLUG_CHUNK);
+    // Vocabulary: multi-story slugs first (they matter most for merging),
+    // capped so the prompt stays compact.
+    const counts = {};
+    for (const slug of Object.values(result)) counts[slug] = (counts[slug] || 0) + 1;
+    const vocab = Object.entries(counts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 150)
+      .map(([slug]) => slug);
+    try {
+      const compact = chunk.map(s => ({ id: s.id, title: s.title || s.originalTitle || '' }));
+      const prompt = buildTopicPrompt(compact, vocab);
+      const responseText = await callLLM(prompt, { systemPrompt: TOPIC_SYSTEM_PROMPT, temperature: 0.2 });
+      const cleaned = stripMarkdownFences(responseText).trim();
+      const parsed = JSON.parse(cleaned);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        let assigned = 0;
+        for (const [id, slug] of Object.entries(parsed)) {
+          if (typeof slug === 'string' && slug.length > 0) {
+            result[id] = slug;
+            cache[id] = slug;
+            assigned++;
+          }
+        }
+        console.log(`  Slug chunk ${Math.floor(i / SLUG_CHUNK) + 1}/${Math.ceil(fresh.length / SLUG_CHUNK)}: ${assigned}/${chunk.length} assigned`);
+        saveJson(SLUG_CACHE_FILE, cache);
+      }
+    } catch (e) {
+      failed += chunk.length;
+      console.log(`  Slug chunk ${Math.floor(i / SLUG_CHUNK) + 1} failed (${e.message?.slice(0, 80)}) — those stories fall back to embedding-only clustering`);
+    }
+    if (i + SLUG_CHUNK < fresh.length) await new Promise(r => setTimeout(r, INTER_CALL_DELAY_MS));
+  }
+
+  const slugCounts = {};
+  for (const slug of Object.values(result)) slugCounts[slug] = (slugCounts[slug] || 0) + 1;
+  const multiSlugCount = Object.values(slugCounts).filter(c => c > 1).length;
+  console.log(`Topic slugs: ${Object.keys(slugCounts).length} unique slugs, ${multiSlugCount} multi-story groups${failed ? `, ${failed} unassigned` : ''}`);
+  return result;
 }

@@ -138,7 +138,26 @@ Default age window is 7 days for new readers (`DEFAULT_SETTINGS.ageLimit`).
 - **Guardian API** — available but disabled (requires registration). urgent.news already
   aggregates Guardian content.
 - `RSS_FEEDS` secret is in the `github-pages` environment (not repo-level).
-  Current value: `bbc,gaming,urgent,tech,sky,techpress,science`.
+  Current value: `bbc,gaming,urgent,tech,sky,techpress,science,uklocal,sports,digital`.
+- **uklocal** (10 feeds) — STV News + Newsquest UK locals (Daily Echo, York Press,
+  Telegraph & Argus, Dorset/Bournemouth Echo, EDP24, The Argus, Derbyshire Times)
+  + Isle of Man Today. Newsquest titles share one feed pattern: `host/news/rss/`.
+- **sports** (7 feeds) — Sports Illustrated, Bleacher Report, ESPN, MLB Trade Rumors,
+  The Race, Crash.net, Action Network. NOTE: `REJECT_CATEGORIES=Sports` in env
+  currently discards sports stories at ingestion — see TODO backlog decision.
+- **digital** (19 feeds) — CNN RSS (edition + world), OCCRP, Bulwark, Asia Times,
+  Positive News, Digital Spy, TVLine, TMZ, Hello!, Visual Capitalist, Construction
+  Enquirer, plus US locals (PhillyVoice, Westword, KSTP, KXAN, Bangor Daily News)
+  and motoring (CarScoops, Auto Express).
+- Feeds in the uklocal/sports/digital groups carry no `maxItems` cap by design:
+  retention is date-based downstream, so caps only discard published work. When
+  adding feeds, cap only where cross-feed overlap or volume genuinely demands it.
+- `RSS_ONLY=1 node scripts/fetch-news.js` — dev ingestion of RSS feeds without
+  touching Currents quota or plugin budget. Use when seeding new feeds locally
+  so CI doesn't inherit an unsummarised backlog.
+- Bot-block awareness: the RSS parser sends a realistic browser UA (feeds are
+  published for syndication; this is not circumvention). Per-feed 403/429/timeout
+  failures are tolerated and summarised with the feed URL named — never fail the run.
 
 ### Cross-Source URL Deduplication (`scripts/url-dedup.js`)
 

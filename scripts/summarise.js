@@ -110,7 +110,10 @@ async function main() {
   // that share a slug. This catches same-topic-different-angle stories
   // (e.g. GTA 6 frame rate + GTA 6 first person + GTA 6 console comparison)
   // that embedding similarity alone would leave as separate clusters.
-  const topicSlugs = await assignTopicSlugs(storiesToProcess);
+  // Dump mode skips the slug preflight: without slug merging the singleton
+  // set is a superset of the real run's, which is safe for external screening
+  // (extra entries are ignored, covered ones are keyed by stable story id).
+  const topicSlugs = process.env.DUMP_SINGLETONS ? {} : await assignTopicSlugs(storiesToProcess);
   const mergedGroups = mergeGroupsBySlug(expandedGroups, topicSlugs);
 
   // --- Match to existing clusters ---
@@ -238,24 +241,60 @@ async function main() {
   // clickbait/sensationalism and get clean replacements where needed.
   if (singletonTier.length > 0) {
     singletonCount = singletonTier.length;
-    console.log(`\n=== Singleton screening: ${singletonTier.length} single-story clusters in 1 LLM call ===`);
+    console.log(`\n=== Singleton screening: ${singletonTier.length} single-story clusters ===`);
 
-    // Build the headlines list for the clickbait prompt
+    // Build the headlines list for the clickbait prompt. storyId is the stable
+    // key — cluster ids are random per run, story ids are not.
     const headlines = singletonTier.map(s => ({
       id: s.cluster.id,
+      storyId: s.prepared[0].id,
       headline: s.prepared[0].originalTitle || s.prepared[0].title || 'Untitled',
       source: s.prepared[0].sourceName || 'Unknown',
       description: (s.prepared[0].description || '').slice(0, 300),
     }));
+
+    // Dev-tool escape hatch: dump the singleton list and exit before any LLM
+    // use or disk writes, so the screening can be done externally (e.g. by an
+    // LLM agent reading the file directly) and supplied back via
+    // cache/singleton-screening.json keyed by story id.
+    if (process.env.DUMP_SINGLETONS) {
+      const { writeFileSync } = await import('fs');
+      writeFileSync(process.env.DUMP_SINGLETONS, JSON.stringify(headlines, null, 1));
+      console.log(`Dumped ${headlines.length} singletons to ${process.env.DUMP_SINGLETONS} — exiting before LLM work`);
+      process.exit(0);
+    }
+
+    // External screening results keyed by story id: { category, cleanHeadline? }.
+    // Covered singletons skip the LLM entirely; uncovered ones (new increments
+    // since the file was written) fall through to the LLM batches below.
+    const externalScreening = loadJson('cache/singleton-screening.json', {});
+    const externalByCluster = new Map();
+    const uncovered = [];
+    for (const h of headlines) {
+      const ext = externalScreening[h.storyId];
+      if (ext && ext.category) externalByCluster.set(h.id, ext);
+      else uncovered.push(h);
+    }
+    if (externalByCluster.size > 0) {
+      console.log(`  External screening covers ${externalByCluster.size}/${headlines.length} singletons — LLM screens ${uncovered.length}`);
+    }
 
     // Call LLM to screen headlines (batched in chunks of 50 to stay within context)
     const CLICKBAIT_BATCH = 50;
     const cleanHeadlines = new Map(); // cluster.id -> clean headline
     const llmCategories = new Map();  // cluster.id -> editorial category
 
-    for (let bi = 0; bi < headlines.length; bi += CLICKBAIT_BATCH) {
-      const chunk = headlines.slice(bi, bi + CLICKBAIT_BATCH);
+    // Pre-seed from external screening results (keyed by stable story id).
+    for (const [clusterId, ext] of externalByCluster) {
+      llmCategories.set(clusterId, ext.category);
+      if (ext.cleanHeadline) cleanHeadlines.set(clusterId, ext.cleanHeadline);
+    }
+
+    const totalChunks = Math.ceil(uncovered.length / CLICKBAIT_BATCH);
+    for (let bi = 0; bi < uncovered.length; bi += CLICKBAIT_BATCH) {
+      const chunk = uncovered.slice(bi, bi + CLICKBAIT_BATCH);
       llmCalls++;
+      console.log(`  Screening chunk ${Math.floor(bi / CLICKBAIT_BATCH) + 1}/${totalChunks} (${chunk.length} headlines)`);
       try {
         const prompt = buildClickbaitPrompt(chunk);
         const responseText = await callLLM(prompt);
@@ -281,7 +320,7 @@ async function main() {
         console.error(`  Clickbait screening failed: ${err.message}. Using source headlines as-is.`);
         llmFailed++;
       }
-      if (bi + CLICKBAIT_BATCH < headlines.length) await new Promise(r => setTimeout(r, INTER_CALL_DELAY_MS));
+      if (bi + CLICKBAIT_BATCH < uncovered.length) await new Promise(r => setTimeout(r, INTER_CALL_DELAY_MS));
     }
 
     // Apply fallback copy to all singletons, using clean headline where available.

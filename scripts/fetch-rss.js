@@ -3,7 +3,17 @@ import { createHash } from 'crypto';
 import { toPlainText } from './plain-text.js';
 import { getSourceName } from './sources.js';
 
-const parser = new Parser({ timeout: 5000 });
+// Many newsrooms bot-filter default node/rss-parser agents. A realistic browser
+// UA is not a circumvention — feeds are published for syndication — it just stops
+// lazy CDN rules from dropping us. 403/429 responses are tolerated per-feed and
+// summarised at the end rather than failing the run.
+const parser = new Parser({
+  timeout: 8000,
+  headers: {
+    'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',
+    'Accept': 'application/rss+xml, application/xml, text/xml, */*',
+  },
+});
 
 // Feed definitions. Each feed has a URL and a category mapping.
 // Add more feeds here as needed.
@@ -22,6 +32,9 @@ const BBC_FEEDS = [
 const GAMING_FEEDS = [
   { url: 'https://www.eurogamer.net/feed/news', category: 'Gaming', maxItems: 20 },
   { url: 'https://kotaku.com/feed', category: 'Gaming' },
+  { url: 'https://videogameschronicle.com/feed/', category: 'Gaming' },
+  { url: 'https://insider-gaming.com/feed/', category: 'Gaming' },
+  { url: 'https://www.trueachievements.com/feed/all', category: 'Gaming' },
 ];
 
 // urgent.news — cross-source aggregator, no API key needed, CORS-open.
@@ -65,6 +78,10 @@ const TECHPRESS_FEEDS = [
   { url: 'https://feeds.arstechnica.com/arstechnica/index', category: 'Technology', maxItems: 10, sourceName: 'Ars Technica' },
   { url: 'https://www.theverge.com/rss/index.xml', category: 'Technology', maxItems: 10, sourceName: 'The Verge' },
   { url: 'https://www.wired.com/feed/rss', category: 'Technology', maxItems: 10, sourceName: 'Wired' },
+  { url: 'https://www.gsmarena.com/rss-news-reviews.php3', category: 'Technology', sourceName: 'GSMArena' },
+  { url: 'https://www.windowslatest.com/feed/', category: 'Technology', sourceName: 'Windows Latest' },
+  { url: 'https://hackaday.com/feed/', category: 'Technology', sourceName: 'Hackaday' },
+  { url: 'https://thenextweb.com/feed/', category: 'Technology', sourceName: 'The Next Web' },
 ];
 
 // Small, high-signal science additions. Nature's feed includes journal items
@@ -73,6 +90,60 @@ const TECHPRESS_FEEDS = [
 const SCIENCE_FEEDS = [
   { url: 'https://www.nature.com/nature.rss', category: 'Science', maxItems: 8, sourceName: 'Nature' },
   { url: 'https://phys.org/rss-feed/', category: 'Science', maxItems: 12, sourceName: 'Phys.org' },
+  { url: 'https://www.quantamagazine.org/quanta/feed/', category: 'Science', sourceName: 'Quanta Magazine' },
+  { url: 'https://scitechdaily.com/feed/', category: 'Science', sourceName: 'SciTechDaily' },
+  { url: 'https://www.news-medical.net/syndication.axd?format=rss', category: 'Health', sourceName: 'News-Medical' },
+];
+
+// UK local/regional news. The Newsquest titles share one verified feed pattern
+// (/news/rss/) across the chain; STV is Scotland's commercial broadcaster.
+// Locals are high-volume but largely non-overlapping; URL dedup handles cross-posts.
+const UKLOCAL_FEEDS = [
+  { url: 'https://news.stv.tv/rss', category: 'General', sourceName: 'STV News' },
+  { url: 'https://www.dailyecho.co.uk/news/rss/', category: 'Local', sourceName: 'Daily Echo' },
+  { url: 'https://www.yorkpress.co.uk/news/rss/', category: 'Local', sourceName: 'The York Press' },
+  { url: 'https://www.thetelegraphandargus.co.uk/news/rss/', category: 'Local', sourceName: 'Telegraph and Argus' },
+  { url: 'https://www.dorsetecho.co.uk/news/rss/', category: 'Local', sourceName: 'Dorset Echo' },
+  { url: 'https://www.bournemouthecho.co.uk/news/rss/', category: 'Local', sourceName: 'Bournemouth Echo' },
+  { url: 'https://www.edp24.co.uk/news/rss/', category: 'Local', sourceName: 'EDP24' },
+  { url: 'https://www.theargus.co.uk/news/rss/', category: 'Local', sourceName: 'The Argus' },
+  { url: 'https://www.derbyshiretimes.co.uk/news/rss/', category: 'Local', sourceName: 'Derbyshire Times' },
+  { url: 'https://www.iomtoday.co.im/news/rss/', category: 'Local', sourceName: 'Isle of Man Today' },
+];
+
+// Sports media — the major US brands plus specialist motorsport/betting desks.
+const SPORTS_FEEDS = [
+  { url: 'https://www.si.com/feed', category: 'Sports', sourceName: 'Sports Illustrated' },
+  { url: 'https://feeds.bleacherreport.com/articles', category: 'Sports', sourceName: 'Bleacher Report' },
+  { url: 'https://www.espn.com/espn/rss/news', category: 'Sports', sourceName: 'ESPN' },
+  { url: 'https://www.mlbtraderumors.com/feed', category: 'Sports', sourceName: 'MLB Trade Rumors' },
+  { url: 'https://www.the-race.com/rss/', category: 'Sports', sourceName: 'The Race' },
+  { url: 'https://www.crash.net/rss', category: 'Sports', sourceName: 'Crash.net' },
+  { url: 'https://www.actionnetwork.com/feed', category: 'Sports', sourceName: 'Action Network' },
+];
+
+// General/news digital additions: CNN's still-live RSS, investigative and
+// digital-native outlets, entertainment/celebrity desks, and US local papers.
+const DIGITAL_FEEDS = [
+  { url: 'http://rss.cnn.com/rss/edition.rss', category: 'General', sourceName: 'CNN' },
+  { url: 'http://rss.cnn.com/rss/edition_world.rss', category: 'World', sourceName: 'CNN' },
+  { url: 'https://www.occrp.org/en/feed', category: 'World', sourceName: 'OCCRP' },
+  { url: 'https://www.thebulwark.com/feed', category: 'Politics', sourceName: 'The Bulwark' },
+  { url: 'https://asiatimes.com/feed/', category: 'World', sourceName: 'Asia Times' },
+  { url: 'https://www.positive.news/feed/', category: 'General', sourceName: 'Positive News' },
+  { url: 'https://www.digitalspy.com/rss/all.xml', category: 'Entertainment', sourceName: 'Digital Spy' },
+  { url: 'https://www.tvline.com/feed/', category: 'Entertainment', sourceName: 'TVLine' },
+  { url: 'https://www.tmz.com/rss.xml', category: 'Celebrity', sourceName: 'TMZ' },
+  { url: 'https://www.hellomagazine.com/rss.xml', category: 'Celebrity', sourceName: 'Hello! Magazine' },
+  { url: 'https://visualcapitalist.com/feed/', category: 'Business', sourceName: 'Visual Capitalist' },
+  { url: 'https://constructionenquirer.com/feed/', category: 'Business', sourceName: 'Construction Enquirer' },
+  { url: 'https://www.phillyvoice.com/feed/', category: 'Local', sourceName: 'PhillyVoice' },
+  { url: 'https://westword.com/feed', category: 'Local', sourceName: 'Westword' },
+  { url: 'https://www.kstp.com/rss/', category: 'Local', sourceName: 'KSTP' },
+  { url: 'https://www.kxan.com/feed/', category: 'Local', sourceName: 'KXAN' },
+  { url: 'https://bangordailynews.com/feed/', category: 'Local', sourceName: 'Bangor Daily News' },
+  { url: 'https://carscoops.com/feed/', category: 'Motoring', sourceName: 'CarScoops' },
+  { url: 'https://www.autoexpress.co.uk/rss', category: 'Motoring', sourceName: 'Auto Express' },
 ];
 
 function makeId(url) {
@@ -204,6 +275,18 @@ export async function fetchRssFeeds() {
     feeds.push(...SCIENCE_FEEDS.map(f => ({ ...f, pluginName: 'science' })));
   }
 
+  if (enabledNames.includes('uklocal')) {
+    feeds.push(...UKLOCAL_FEEDS.map(f => ({ ...f, pluginName: 'uklocal' })));
+  }
+
+  if (enabledNames.includes('sports')) {
+    feeds.push(...SPORTS_FEEDS.map(f => ({ ...f, pluginName: 'sports' })));
+  }
+
+  if (enabledNames.includes('digital')) {
+    feeds.push(...DIGITAL_FEEDS.map(f => ({ ...f, pluginName: 'digital' })));
+  }
+
   if (!feeds.length) return [];
 
   console.log(`RSS: Fetching ${feeds.length} feeds (enabled: ${enabledNames.join(', ')})`);
@@ -212,7 +295,10 @@ export async function fetchRssFeeds() {
   const seenIds = new Set();
 
   const results = await Promise.allSettled(feeds.map(async feed => {
-    const parsed = await parser.parseURL(feed.url);
+    const parsed = await parser.parseURL(feed.url).catch(err => {
+      err.message = `${feed.url} — ${err.message}`;
+      throw err;
+    });
     const items = parsed.items || [];
     const limited = feed.maxItems ? items.slice(0, feed.maxItems) : items;
     console.log(`  RSS ${feed.url}: ${items.length} items${feed.maxItems ? ` (using ${limited.length})` : ''}`);
@@ -223,9 +309,12 @@ export async function fetchRssFeeds() {
     return limited.map(normalize);
   }));
 
+  const failures = [];
   for (const result of results) {
     if (result.status !== 'fulfilled') {
-      console.error(`  RSS feed failed: ${result.reason?.message || result.reason}`);
+      const msg = String(result.reason?.message || result.reason);
+      const status = msg.match(/Status code (\d+)/)?.[1];
+      failures.push(`${status || 'err'} ${msg.slice(0, 80)}`);
       continue;
     }
     for (const item of result.value) {
@@ -236,6 +325,10 @@ export async function fetchRssFeeds() {
     }
   }
 
+  if (failures.length) {
+    console.log(`RSS: ${failures.length}/${feeds.length} feeds failed or bot-blocked:`);
+    for (const f of failures) console.log(`  ${f}`);
+  }
   console.log(`RSS: ${allItems.length} unique items from ${feeds.length} feeds`);
   return allItems;
 }
