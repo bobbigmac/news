@@ -313,8 +313,12 @@ export async function fetchRssFeeds() {
   const allItems = [];
   const seenIds = new Set();
 
+  const FEED_HARD_TIMEOUT_MS = 20000;
   const results = await Promise.allSettled(feeds.map(async feed => {
-    const parsed = await parser.parseURL(feed.url).catch(err => {
+    const parsed = await Promise.race([
+      parser.parseURL(feed.url),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('hard timeout')), FEED_HARD_TIMEOUT_MS)),
+    ]).catch(err => {
       err.message = `${feed.url} — ${err.message}`;
       throw err;
     });

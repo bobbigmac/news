@@ -56,7 +56,7 @@ function writeCache(news) {
 async function fetchFromApi(endpoint, label) {
   const url = `${API_BASE_URL}/${endpoint}&apiKey=${encodeURIComponent(API_KEY)}`;
   console.log(`Fetching ${label} from Currents API...`);
-  const res = await fetch(url);
+  const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
   if (!res.ok) throw new Error(`API error ${res.status} for ${label}`);
   const data = await res.json();
   const news = data.news || [];
