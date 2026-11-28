@@ -5,7 +5,7 @@
 // modules: cache-io, llm-client, topic-slugs, and cluster-copy.
 
 import { buildSummaryPrompt, buildBatchPrompt, buildClickbaitPrompt } from './prompts.js';
-import { embedStories } from './embeddings.js';
+import { embedStories, pruneEmbeddings } from './embeddings.js';
 import { dedupStories, clusterEvents, matchToExisting } from './cluster.js';
 import { annotateClusters, buildEntityIndex } from './entities.js';
 import { computeClusterTags } from './tags.js';
@@ -435,6 +435,19 @@ async function main() {
   digest.date = new Date().toISOString().split('T')[0];
   digest.generated = new Date().toISOString();
   saveJson(DIGEST_FILE, digest);
+
+  // Prune embeddings for expired stories — the cache is append-only otherwise
+  // and grows past GitHub's 100MB push ceiling (live ids = digest + raw backlog).
+  const liveIds = [];
+  for (const c of digest.clusters || []) for (const s of c.stories || []) if (s.id) liveIds.push(s.id);
+  for (const s of [...(rawStories || []), ...(storiesToProcess || [])]) if (s && s.id) liveIds.push(s.id);
+  try {
+    const store = loadJson(STORY_STORE_FILE, { stories: {} });
+    const backlog = Array.isArray(store.stories) ? store.stories : Object.values(store.stories || {});
+    for (const s of backlog) if (s && s.id) liveIds.push(s.id);
+  } catch {}
+  const { kept, dropped } = pruneEmbeddings(liveIds);
+  if (dropped > 0) console.log(`Embeddings: pruned ${dropped} dead entries (${kept} live kept)`);
 
   writeRunLog(digest, storiesToProcess.length, totalAdded, clustersCreated, totalUpdated, llmCalls, llmFailed, false, skippedMinor);
 

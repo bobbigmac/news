@@ -33,9 +33,31 @@ function loadCache() {
   try { return JSON.parse(readFileSync(EMBED_FILE, 'utf8')); } catch { return {}; }
 }
 
+function roundVec(v) {
+  return v.map(x => Math.round(x * 1e4) / 1e4);
+}
+
 function saveCache(cache) {
   mkdirSync(CACHE_DIR, { recursive: true });
-  writeFileSync(EMBED_FILE, JSON.stringify(cache));
+  const out = {};
+  for (const [id, vec] of Object.entries(cache)) out[id] = roundVec(vec);
+  writeFileSync(EMBED_FILE, JSON.stringify(out));
+}
+
+// Drop embeddings for story ids that are no longer live (expired from the
+// digest — embeddings never expire on their own, so without this the cache
+// grows past GitHub's 100MB push limit). Rounds surviving vectors on write.
+export function pruneEmbeddings(liveIds) {
+  if (!existsSync(EMBED_FILE)) return { kept: 0, dropped: 0 };
+  const cache = loadCache();
+  const live = new Set(liveIds);
+  let kept = 0, dropped = 0;
+  const out = {};
+  for (const [id, vec] of Object.entries(cache)) {
+    if (live.has(id)) { out[id] = vec; kept++; } else dropped++;
+  }
+  if (dropped > 0) saveCache(out);
+  return { kept, dropped };
 }
 
 function truncate(text, max) {
