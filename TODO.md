@@ -56,6 +56,33 @@ Ideas to evaluate together, not piecemeal:
   - **Cache save races.** Orphan force-push per run is fine while the concurrency
     group serializes runs, but revisit if that ever changes.
 
+- **Per-source publication clocks + affinity-aware fetch scheduling** (user
+    direction 2026-11-29): the post-predictor port (src/post-predictor/) now runs
+    verbatim on the corpus — but its civil cadence projection (daily/weekly/
+    monthly) is the wrong frame for news: sources publishing many times daily
+    autocorrelate at every multiple-of-days lag, producing artifact 'weekly'
+    projections (BBC: cadence 7 minutes, yet projected 'Friday 16:00'). The
+    valid machinery underneath: circular release-time statistics, cycle-phase
+    clustering, queue/tier infrastructure. Adaptation direction:
+    - Drive hour-of-day profiling directly (fold at DAY/WEEK cycles), discard
+      civil cadence projection for sub-daily sources.
+    - Precision-artifact detection first: date-only midnight stamping means no
+      time information exists at all; CMS hour-rounding smears shapes. Per-source
+      trust gating before any targeting conclusions.
+    - cache/source-history.json now records datetime+url+headline-stub for every
+      ingested story, NEVER culled (wired in fetch-news.js, backfilled 12,010
+      entries) — the long-horizon dataset clocks are learned from. Web-scraped
+      sources in future convert to the same standard shape at ingest.
+    - Co-cluster affinity extracted (.working/post-predictor-cache/news-affinity.json):
+      664 multi-source clusters, 7,044 source pairs. BBC×Guardian 109 shared
+      clusters, eurogamer×kotaku 78 — real structure to exploit.
+    - Scheduling design targets (user): tunable windowing balanced against CI run
+      frequency; per-source deferral (weekend-only, obits-only, never-clusters);
+      co-scanning groups — sources that regularly cluster together should be
+      ingested at the same time, especially when a common story is detected;
+      "how much do we care if each source is up to date" as an explicit per-source
+      weight. More days of accumulated source-history will sharpen all of this.
+
   - **Cluster-graph as the baseline model** (user direction 2026-11-28): model
     clustering as a graph — stories as nodes, typed weighted edges — rather than
     embedding blobs + centroid reintegration. Design notes:

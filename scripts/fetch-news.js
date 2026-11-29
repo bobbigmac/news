@@ -4,6 +4,7 @@ import { getSourceName } from './sources.js';
 import { fetchRssFeeds } from './fetch-rss.js';
 import { fetchGuardianNews } from './fetch-guardian.js';
 import { dedupStories } from './url-dedup.js';
+import { recordSourceHistory } from './source-history.js';
 
 const API_BASE_URL = 'https://api.currentsapi.services/v1';
 const CACHE_DIR = 'cache';
@@ -396,6 +397,11 @@ async function main() {
       }
     }
   }
+
+  // Permanent publication trace — recorded before any culling, survives the
+  // store's retention window. Feeds post-predictor per-source clock analysis.
+  const historyAdded = recordSourceHistory(newsItems);
+  if (historyAdded) console.log(`Source history: recorded ${historyAdded} new publication entries`);
 
   // Update story store
   const store = loadStoryStore();

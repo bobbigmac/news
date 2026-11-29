@@ -3,8 +3,8 @@ devin-sessionlog: user-input
 session_id: repeated-bite
 session_title: "repeated-bite"
 created: 2026-11-27 03:14:55 UTC
-last_activity: 2026-11-28 17:21:54 UTC
-entries: 120
+last_activity: 2026-11-29 03:21:48 UTC
+entries: 127
 ---
 
 # repeated-bite
@@ -933,6 +933,55 @@ okay, log this to TODO.md and I'll come back to re-adjust the process for maybe 
 ### 2026-11-28 17:21:54 UTC
 
 I think a cluster-graph gives us more of a solid baseline, AND lets us pre-signal clusters via our existing heuristics, and use multi-pass to pick-up strays, and include a small prompt addiiton to suggest the LLM recommendas misclustered items in its current graph. It leaves us more orphans, but we already essentially have the problem of very few, but very large clusters that DO catch the most connected stories, but leave a lot of similar ones separated
+
+---
+
+<!-- r:0 m:hook:90fed94b-1790-41e8-9630-9e80c7d54b12 h:70d932f2 -->
+### 2026-11-29 02:59:32 UTC
+
+do we get publication times for most content? and in the style of projects/gud-tools/post-predictor (copy it literally to news/src/post-predictor and customise+run it on our corpus, with a slightly different objective to figure out per-source publication days/times. In most cases it will be every day, but I want to understand which, if any, have typical publishing hours, which default to a set time (like only publish for the day so everything says it comes out at midnight, even tho it might have appeared on the feed to be ingested at a later time) and which give us any other information to go on, rathrr than just spread them evenly through the day, I suspect there are at least working-day in their region for their timezone, which gives some more sensible targeting times to target or non-target various sources, but we need to measure and fit them first
+
+---
+
+<!-- r:0 m:hook:ea18ad04-f430-43d5-b892-f54cb6adfae3 h:c77391a5 -->
+### 2026-11-29 03:01:58 UTC
+
+you're sure podcast-predictor has no hour of day? It SHOULD
+
+---
+
+<!-- r:0 m:hook:916e07e7-c45c-41a4-8c68-f10058813209 h:07c54361 -->
+### 2026-11-29 03:02:35 UTC
+
+read the fucking code i told you to read
+
+---
+
+<!-- r:0 m:hook:892aab56-4591-4e09-9d7c-4cac2a4ee103 h:1965daa9 -->
+### 2026-11-29 03:04:39 UTC
+
+pretty sure I told you to copy the post-predictor, literally. Then adapt it. Not make a shitty peer implementation
+
+---
+
+<!-- r:0 m:hook:0f6564c8-acd1-460f-92bc-ef87962f76d9 h:2b1b056a -->
+### 2026-11-29 03:05:16 UTC
+
+NO. Literally copy it. Then you can code split and adapt it
+
+---
+
+<!-- r:0 m:hook:40528864-cc83-4cad-98a2-82410689d35d h:4ddade3c -->
+### 2026-11-29 03:14:18 UTC
+
+yeah, weekly-projection is the wrong target for this, as many sources will be many times daily, and we will learn more as we gather more days of data (and need to track at least a datetime+url+headline-stub in the cache for every entry we ever see (even when we cull the full record over 60 days or whatever our cull timeline is), so we get a per-source dataset of published info (this might be complicated in future by web-scraping, instead of rss ingestion, but we can have that convert to our standard/shared/root format as we currently get from rss anyway). Our windowing essentially needs to be tunable to "how often do we want to run this CI task to ingest new news", balanced with "How much do we care if each source is up to date" and "how much news does this source publish that intersects with other news sources" which requires a pre-analysis based on clustered stories. If distinct sources regularly get clustered together (i.e. they write about the same news), that's a strong signal to ingest them at the same time, especially where a common story is detected. This gives us a much more complicated set of interactions to build into the post-predictor, but also lets us sometimes defer sources not just because we know they don't post on weekennds, or we know they only post obits, or they never cluster with anyone (so far) or they always cluster with x-y-z orgs so we can prefer to scan them together
+
+---
+
+<!-- r:0 m:hook:54b9df25-3994-4eb6-b032-fdbf51fd2f40 h:4014ba26 -->
+### 2026-11-29 03:21:48 UTC
+
+I'm not interested in small rounds. The goal is pretty clear... Build up a system that tells us for any given combo of sources, their history and target mass-update-calls-per-day (and a set-schedule of times for thos updates)... how to best optimise the pool to check everyone at least once per day while optimising based on known and future-discovered data which sources should be update 'this turn' for a target api-key-calls against our actual usage (even if we change usage, which we will need to do for reclustering after remeasuring by simulating over past data as if it is fresh, to qualify for historical data on changed plans). I.e. build the post predictor
 
 ---
 
