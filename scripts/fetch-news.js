@@ -265,7 +265,8 @@ function normalizeStory(item) {
     category: item.category || 'General',
     keywords: item.keywords || '',
     plugin: item._plugin || null,
-    pluginPriority: item._pluginPriority ?? null
+    pluginPriority: item._pluginPriority ?? null,
+    feed: item._feedUrl || null
   };
 }
 
@@ -361,6 +362,43 @@ async function main() {
       console.log(`Retroactive purge: removed ${purged} existing stories from store`);
       saveStoryStore(store);
 
+  // Append per-feed yield entries — ground truth for post-predictor scheduling.
+  if (feedYield.size) {
+    const yieldLogFile = join(CACHE_DIR, 'feed-yield-log.json');
+    let yieldLog = [];
+    try { yieldLog = JSON.parse(readFileSync(yieldLogFile, 'utf8')); } catch {}
+    for (const [feed, counts] of feedYield) {
+      yieldLog.push({ ts: now, feed, items: counts.items, newItems: counts.newItems });
+    }
+    writeFileSync(yieldLogFile, JSON.stringify(yieldLog));
+
+    // Scheduler state: actual fetch times + recent per-host yields (drives
+    // floor timing and big-event detection in schedule-fetch-pool)
+    const schedStateFile = join(CACHE_DIR, 'fetch-scheduler-state.json');
+    let schedState = { lastFetch: {}, recentYield: {} };
+    try { schedState = JSON.parse(readFileSync(schedStateFile, 'utf8')); } catch {}
+    if (!schedState.lastFetch) schedState.lastFetch = {};
+    if (!schedState.recentYield) schedState.recentYield = {};
+    const nowMs = Date.now();
+    for (const [feed, counts] of feedYield) {
+      schedState.lastFetch[feed] = nowMs;
+    }
+    // per-host yield events for big-event detection — keep a 7-day rolling tail
+    for (const item of newsItems) {
+      if (!item.url) continue;
+      let host = null;
+      try { host = new URL(item.url).hostname.replace(/^www\./, ''); } catch { continue; }
+      if (!schedState.recentYield[host]) schedState.recentYield[host] = [];
+      schedState.recentYield[host].push({ ts: nowMs, count: 1 });
+    }
+    const cutoff = nowMs - 7 * 86400000;
+    for (const host of Object.keys(schedState.recentYield)) {
+      schedState.recentYield[host] = schedState.recentYield[host].filter((y) => y.ts >= cutoff);
+      if (!schedState.recentYield[host].length) delete schedState.recentYield[host];
+    }
+    writeFileSync(schedStateFile, JSON.stringify(schedState));
+  }
+
       // Also remove from summarised-ids so they don't linger
       const summarisedIdsPath = join(CACHE_DIR, 'summarised-ids.json');
       if (existsSync(summarisedIdsPath)) {
@@ -410,11 +448,21 @@ async function main() {
 
   const now = new Date().toISOString();
   const newForSummariser = [];
+  const feedYield = new Map();
+  for (const item of newsItems) {
+    if (!item._feedUrl) continue;
+    if (!feedYield.has(item._feedUrl)) feedYield.set(item._feedUrl, { items: 0, newItems: 0 });
+    feedYield.get(item._feedUrl).items++;
+  }
 
   for (const item of newsItems) {
     if (!item.id) continue;
     const existing = store.stories[item.id];
     const normalized = normalizeStory(item);
+
+    if (!existing && item._feedUrl && feedYield.has(item._feedUrl)) {
+      feedYield.get(item._feedUrl).newItems++;
+    }
 
     if (existing) {
       // Check if content actually changed

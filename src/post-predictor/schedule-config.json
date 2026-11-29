@@ -1,0 +1,10 @@
+{
+  "slots": ["06:00", "09:00", "12:00", "15:00", "18:00", "21:00"],
+  "fetchBudgetPerDay": 150,
+  "minChecksPerDay": 1,
+  "coScanBonus": 0.35,
+  "bigEventBonus": 0.8,
+  "affinityTopPartners": 5,
+  "bigEventActiveLookbackHours": 36,
+  "notes": "slots are UTC run times; fetchBudgetPerDay is total feed-fetches across all slots; minChecksPerDay is the hard floor — every feed is force-selected as it approaches 24h unfetched."
+}

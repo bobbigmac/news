@@ -1,4 +1,6 @@
 import Parser from 'rss-parser';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import { createHash } from 'crypto';
 import { toPlainText } from './plain-text.js';
 import { getSourceName } from './sources.js';
@@ -178,6 +180,7 @@ function normalizeRssItem(item, feed, pluginName) {
     keywords: '',
     _plugin: pluginName,
     _pluginPriority: 0,
+    _feedUrl: feed.url,
   };
 }
 
@@ -242,6 +245,7 @@ function normalizeTechmemeItem(item, feed) {
     keywords: '',
     _plugin: 'tech',
     _pluginPriority: 0,
+    _feedUrl: feed.url,
   };
 }
 
@@ -308,7 +312,42 @@ export async function fetchRssFeeds() {
 
   if (!feeds.length) return [];
 
-  console.log(`RSS: Fetching ${feeds.length} feeds (enabled: ${enabledNames.join(', ')})`);
+  // FETCH_SCHEDULE=1 — post-predictor gated integration. When enabled, fetch
+  // only the feeds the scheduler assigned to the current slot (nearest slot
+  // time in cache/fetch-schedule.json). Everything else defers to its slot.
+  // Default (unset): all enabled groups, every run — unchanged behaviour.
+  let scheduleNote = '';
+  if (process.env.FETCH_SCHEDULE === '1') {
+    try {
+      const plan = JSON.parse(readFileSync(join('cache', 'fetch-schedule.json'), 'utf8'));
+      const now = Date.now();
+      let bestSlot = null;
+      let bestDist = Infinity;
+      for (const slot of plan.slots || []) {
+        const dist = Math.abs(Date.parse(slot.utc) - now);
+        if (dist < bestDist) { bestDist = dist; bestSlot = slot; }
+      }
+      if (bestSlot && bestDist <= 2 * 3600000) {
+        const assigned = new Set(bestSlot.selected.map((s) => s.url));
+        const before = feeds.length;
+        const kept = feeds.filter((f) => assigned.has(f.url));
+        scheduleNote = ` — schedule slot ${bestSlot.slot}: ${kept.length}/${before} feeds assigned this turn`;
+        feeds.length = 0;
+        feeds.push(...kept);
+      } else {
+        scheduleNote = ' — no current schedule slot within 2h, fetching all (failsafe)';
+      }
+    } catch (err) {
+      scheduleNote = ` — schedule unreadable (${err.message.slice(0, 40)}), fetching all (failsafe)`;
+    }
+  }
+
+  if (!feeds.length) {
+    console.log(`RSS: no feeds assigned this turn${scheduleNote}`);
+    return [];
+  }
+
+  console.log(`RSS: Fetching ${feeds.length} feeds (enabled: ${enabledNames.join(', ')})${scheduleNote}`);
 
   const allItems = [];
   const seenIds = new Set();

@@ -3,8 +3,8 @@ devin-sessionlog: user-input
 session_id: repeated-bite
 session_title: "repeated-bite"
 created: 2026-11-27 03:14:55 UTC
-last_activity: 2026-11-29 03:21:48 UTC
-entries: 127
+last_activity: 2026-11-29 03:34:21 UTC
+entries: 129
 ---
 
 # repeated-bite
@@ -982,6 +982,20 @@ yeah, weekly-projection is the wrong target for this, as many sources will be ma
 ### 2026-11-29 03:21:48 UTC
 
 I'm not interested in small rounds. The goal is pretty clear... Build up a system that tells us for any given combo of sources, their history and target mass-update-calls-per-day (and a set-schedule of times for thos updates)... how to best optimise the pool to check everyone at least once per day while optimising based on known and future-discovered data which sources should be update 'this turn' for a target api-key-calls against our actual usage (even if we change usage, which we will need to do for reclustering after remeasuring by simulating over past data as if it is fresh, to qualify for historical data on changed plans). I.e. build the post predictor
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de h:11d271e8 -->
+### 2026-11-29 03:23:34 UTC
+
+` the 229-story GTA blob alone creates artificial affinity among every gaming/tech source in it. Affinity will need re-deriving after the cluster-graph redesign, or weighting down by cluster siz` this is sensible. We EXPECT to need to backfil clusters but want to avoid those as it may incur extra steps, but we do need to know that BIG stories do happen
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f h:d6772813 -->
+### 2026-11-29 03:34:21 UTC
+
+we shouldn't have any never-fetched feeds, that's weird. Dead feeds are possible, but it's more likely we just haven't foudn their correct/live feeds yet, or their RSS feeds ahve been dead despite tem actually publishing news through their regular site (a lot of new sites got addded today from google news scanning, and many of those rss feeds might be assumed or legacy). It's worth those raising a shared warning, but do not need high priority check until we investigate them more thoroughly
 
 ---
 

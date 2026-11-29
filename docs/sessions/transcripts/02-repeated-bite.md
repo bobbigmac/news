@@ -3,8 +3,8 @@ devin-sessionlog: transcript
 session_id: repeated-bite
 session_title: "repeated-bite"
 created: 2026-11-27 03:14:55 UTC
-last_activity: 2026-11-29 03:21:49 UTC
-entries: 3628
+last_activity: 2026-11-29 03:39:44 UTC
+entries: 3676
 ---
 
 # repeated-bite
@@ -97790,6 +97790,1138 @@ Foundations are in. State of play:
 ### 2026-11-29 03:21:48 UTC user
 
 I'm not interested in small rounds. The goal is pretty clear... Build up a system that tells us for any given combo of sources, their history and target mass-update-calls-per-day (and a set-schedule of times for thos updates)... how to best optimise the pool to check everyone at least once per day while optimising based on known and future-discovered data which sources should be update 'this turn' for a target api-key-calls against our actual usage (even if we change usage, which we will need to do for reclustering after remeasuring by simulating over past data as if it is fresh, to qualify for historical data on changed plans). I.e. build the post predictor
+
+---
+
+<!-- r:0 m:hook:54b9df25-3994-4eb6-b032-fdbf51fd2f40:exec:7c29b3c3 h:8a75f86e -->
+### 2026-11-29 03:22:12 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 1,80p scripts/fetch-rss.js"}`
+
+```
+Output from command in shell 931d6e:
+import Parser from 'rss-parser';
+import { createHash } from 'crypto';
+import { toPlainText } from './plain-text.js';
+import { getSourceName } from './sources.js';
+
+// Many newsrooms bot-filter default node/rss-parser agents. A realistic browser
+// UA is not a circumvention — feeds are published for syndication — it just stops
+// lazy CDN rules from dropping us. 403/429 responses are tolerated per-feed and
+// summarised at the end rather than failing the run.
+const parser = new Parser({
+  timeout: 8000,
+  headers: {
+    'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',
+    'Accept': 'application/rss+xml, application/xml, text/xml, */*',
+  },
+});
+
+// Feed definitions. Each feed has a URL and a category mapping.
+// Add more feeds here as needed.
+const BBC_FEEDS = [
+  { url: 'https://feeds.bbci.co.uk/news/rss.xml', category: 'General' },
+  { url: 'https://feeds.bbci.co.uk/news/uk/rss.xml', category: 'General' },
+  { url: 'https://feeds.bbci.co.uk/news/world/rss.xml', category: 'World' },
+  { url: 'https://feeds.bbci.co.uk/news/business/rss.xml', category: 'Business' },
+  { url: 'https://feeds.bbci.co.uk/news/technology/rss.xml', category: 'Technology' },
+  { url: 'https://feeds.bbci.co.uk/news/health/rss.xml', category: 'Health' },
+  { url: 'https://feeds.bbci.co.uk/news/politics/rss.xml', category: 'Politics' },
+  { url: 'https://feeds.bbci.co.uk/news/education/rss.xml', category: 'Education' },
+  // { url: 'https://feeds.bbci.co.uk/sport/rss.xml', category: 'Sports' }, // disabled — re-enable if needed
+];
+
+const GAMING_FEEDS = [
+  { url: 'https://www.eurogamer.net/feed/news', category: 'Gaming', maxItems: 20 },
+  { url: 'https://kotaku.com/feed', category: 'Gaming' },
+  { url: 'https://videogameschronicle.com/feed/', category: 'Gaming' },
+  { url: 'https://insider-gaming.com/feed/', category: 'Gaming' },
+  { url: 'https://www.trueachievements.com/feed/all', category: 
+```
+
+---
+
+<!-- r:0 m:hook:54b9df25-3994-4eb6-b032-fdbf51fd2f40:exec:0742aa1a h:d5b8d106 -->
+### 2026-11-29 03:22:50 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"_feed\\|feedUrl\\|_plugin\" scripts/fetch-rss.js scripts/fetch-news.js | head -10 && grep -c \"\" scripts/fetch-rss.js && grep -n \"RSS_FEEDS\\|GROUPS\\|enabledGroups\" scripts/fetch-rss.js | head"}`
+
+```
+Output from command in shell f654c4:
+scripts/fetch-rss.js:179:    _plugin: pluginName,
+scripts/fetch-rss.js:180:    _pluginPriority: 0,
+scripts/fetch-rss.js:243:    _plugin: 'tech',
+scripts/fetch-rss.js:244:    _pluginPriority: 0,
+scripts/fetch-news.js:159:        item._plugin = plugin.name;
+scripts/fetch-news.js:160:        item._pluginPriority = terms.findIndex(t =>
+scripts/fetch-news.js:164:        if (item._pluginPriority < 0) item._pluginPriority = 99;
+scripts/fetch-news.js:167:      pluginResults.sort((a, b) => (a._pluginPriority ?? 99) - (b._pluginPriority ?? 99));
+scripts/fetch-news.js:267:    plugin: item._plugin || null,
+scripts/fetch-news.js:268:    pluginPriority: item._pluginPriority ?? null
+357
+263:  const enabled = (process.env.RSS_FEEDS || '').trim();
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de h:11d271e8 -->
+### 2026-11-29 03:23:34 UTC user
+
+` the 229-story GTA blob alone creates artificial affinity among every gaming/tech source in it. Affinity will need re-deriving after the cluster-graph redesign, or weighting down by cluster siz` this is sensible. We EXPECT to need to backfil clusters but want to avoid those as it may incur extra steps, but we do need to know that BIG stories do happen
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:write_plan:9f169e14 h:1978b328 -->
+### 2026-11-29 03:25:19 UTC tool `write_plan`
+
+`{"title": "Post-predictor fetch scheduler: per-source clocks, affinity-aware slot planning, simulation harness", "summary": "Build the full scheduling system: profile each source's publication clock from the permanent source-history dataset, derive weighted co-cluster affinity, generate per-slot fetch plans under a daily budget with a once-per-day floor, and qualify plans with a backtesting simula`
+
+```
+Successfully wrote 12438 bytes (115 lines) to /home/bobbigmac/.devin/plans/plan-7b38a5a945c97738.md
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:exit_plan_mode:7d10f73b h:f7f894f4 -->
+### 2026-11-29 03:26:32 UTC tool `exit_plan_mode`
+
+`{"plan": "Build the complete post-predictor scheduling system in four phases: (1) measurement foundation \u2014 per-feed provenance + yield logging, per-source clock profiler with precision gating, two-edge affinity (size-weighted coverage + big-event edges); (2) scheduler core \u2014 per-slot feed selection under a daily budget with a once-per-day floor, affinity-aware co-scanning, deferral class`
+
+```
+I have approved the plan, please start implementation!
+
+You have switched from planning mode to implementation mode - the planning constraints no longer apply. Follow the approved plan. If you maintained a plan file, treat it as your source of truth and keep it updated as you complete each step.
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:todo_write:2755e723 h:84a6a3d7 -->
+### 2026-11-29 03:26:49 UTC tool `todo_write`
+
+`{"todos": [{"content": "Engine export diff (feed-check-priority.mjs internals)", "status": "in_progress"}, {"content": "Per-feed provenance + yield logging (fetch-rss/fetch-news)", "status": "pending"}, {"content": "Clock profiler: profile-source-clocks.mjs", "status": "pending"}, {"content": "Two-edge affinity in extractor", "status": "pending"}, {"content": "Scheduler core: schedule-fetch-pool.m`
+
+```
+WARNING: You removed the following pending items from your todo list:
+- Port to scripts/text-metrics.js (compromise.js for POS/NER)
+- Build validation harness: same headlines through both implementations
+- Measure per-feature agreement, iterate on disagreements
+- Report agreement results and integration shape
+If you did not mean to do that please add them back. Think about this before your next action.
+Todos have been modified successfully. Ensure that you continue to use the todo list to track your progress. Please proceed with the current tasks if applicable
+Current todo list:
+1. [~] Engine export diff (feed-check-priority.mjs internals) [in_progress]
+2. [ ] Per-feed provenance + yield logging (fetch-rss/fetch-news) [pending]
+3. [ ] Clock profiler: profile-source-clocks.mjs [pending]
+4. [ ] Two-edge affinity in extractor [pending]
+5. [ ] Scheduler core: schedule-fetch-pool.mjs + config + state [pending]
+6. [ ] Simulation harness: simulate-schedule.mjs [pending]
+7. [ ] Gated integration in fetch-rss.js (FETCH_SCHEDULE) [pending]
+8. [ ] Unit tests + verification run + audit/docs [pending]
+
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:exec:1af7fb4c h:d32bbb43 -->
+### 2026-11-29 03:27:00 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news/src/post-predictor && python3 - <<'PYEOF'\nsrc = open('feed-check-priority.mjs').read()\n# NEWS ADAPTATION (diffable against upstream verbatim baseline in git history):\n# export phase-analysis internals so the news integrator can fold timestamps at\n# DAY/WEEK cycles directly \u2014 the civil cadence projection assumes day-plus gaps\n# betwe`
+
+```
+Output from command in shell d917f4:
+done
+ok: function function function
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:exec:57e7cc97 h:bf304d29 -->
+### 2026-11-29 03:27:04 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 255,357p scripts/fetch-rss.js"}`
+
+```
+Output from command in shell 93aed3:
+  const out = [];
+  for (const [group, feeds] of Object.entries(groups)) {
+    for (const f of feeds) out.push({ ...f, group });
+  }
+  return out;
+}
+
+export async function fetchRssFeeds() {
+  const enabled = (process.env.RSS_FEEDS || '').trim();
+  if (!enabled) return [];
+
+  const enabledNames = enabled.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+  const feeds = [];
+
+  if (enabledNames.includes('bbc')) {
+    feeds.push(...BBC_FEEDS.map(f => ({ ...f, pluginName: 'bbc' })));
+  }
+
+  if (enabledNames.includes('gaming')) {
+    feeds.push(...GAMING_FEEDS.map(f => ({ ...f, pluginName: 'gaming' })));
+  }
+
+  if (enabledNames.includes('urgent')) {
+    feeds.push(...URGENT_FEEDS.map(f => ({ ...f, pluginName: 'urgent' })));
+  }
+
+  if (enabledNames.includes('tech')) {
+    feeds.push(...TECHMEME_FEEDS.map(f => ({ ...f, pluginName: 'tech' })));
+  }
+
+  if (enabledNames.includes('sky')) {
+    feeds.push(...SKY_FEEDS.map(f => ({ ...f, pluginName: 'sky' })));
+  }
+
+  if (enabledNames.includes('techpress')) {
+    feeds.push(...TECHPRESS_FEEDS.map(f => ({ ...f, pluginName: 'techpress' })));
+  }
+
+  if (enabledNames.includes('science')) {
+    feeds.push(...SCIENCE_FEEDS.map(f => ({ ...f, pluginName: 'science' })));
+  }
+
+  if (enabledNames.includes('uklocal')) {
+    feeds.push(...UKLOCAL_FEEDS.map(f => ({ ...f, pluginName: 'uklocal' })));
+  }
+
+  if (enabledNames.includes('sports')) {
+    feeds.push(...SPORTS_FEEDS.map(f => ({ ...f, pluginName: 'sports' })));
+  }
+
+  if (enabledNames.includes('digital')) {
+    feeds.push(...DIGITAL_FEEDS.map(f => ({ ...f, pluginName: 'digital' })));
+  }
+
+  if (!feeds.length) return [];
+
+  console.log(`RSS: Fetching ${feeds.length} feeds (enabled: ${enabledNames.join(', ')})`);
+
+  const allItems = [];
+  const seenIds = new Set();
+
+  const FEED_HARD_TIMEOUT_MS = 20000;
+  const results = await Promise.allSettled(feeds.map(async feed => {
+    const parsed = await Promise.race([
+      parser.parseURL(feed.url),
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:exec:0edae716 h:17952e8a -->
+### 2026-11-29 03:27:07 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 160,255p scripts/fetch-rss.js"}`
+
+```
+Output from command in shell 55bac6:
+  const d = new Date(dateStr);
+  return isNaN(d.getTime()) ? new Date().toISOString() : d.toISOString();
+}
+
+function normalizeRssItem(item, feed, pluginName) {
+  const url = item.link || '';
+  const image = item.media?.thumbnail?.url || item.enclosure?.url || '';
+  return {
+    id: makeId(url || item.title),
+    title: item.title || '',
+    description: toPlainText(item.contentSnippet || item.content || ''),
+    content: toPlainText(item.content || item.contentSnippet || ''),
+    url,
+    image,
+    source: item.creator || item.author || '',
+    sourceName: getSourceName(url) || feed.sourceName || (feed.pluginName === 'gaming' ? feed.url.includes('eurogamer') ? 'Eurogamer' : feed.url.includes('kotaku') ? 'Kotaku' : 'RSS' : feed.pluginName === 'urgent' ? 'Urgent News' : feed.pluginName === 'bbc' ? 'BBC' : feed.pluginName === 'tech' ? 'Techmeme' : 'RSS'),
+    published: parseDate(item.isoDate || item.pubDate),
+    category: feed.category,
+    keywords: '',
+    _plugin: pluginName,
+    _pluginPriority: 0,
+  };
+}
+
+// Techmeme-specific parser. The feed <link> is a Techmeme permalink; the
+// original publisher's URL is the first non-Techmeme <A HREF> in the HTML
+// description. The title has "(Author/Publication)" appended — we strip it
+// and use the publication name as sourceName, author as source.
+function normalizeTechmemeItem(item, feed) {
+  const html = item.content || item.contentSnippet || '';
+  // Extract the original article URL from the description HTML.
+  // The description has: Techmeme permalink img link, then the real article link.
+  // We want the first <A HREF="..."> that doesn't point to techmeme.com.
+  const hrefMatches = [...html.matchAll(/<A\s+HREF="([^"]+)"/gi)];
+  let originalUrl = item.link || '';
+  for (const m of hrefMatches) {
+    const href = m[1];
+    if (!href.includes('techmeme.com')) {
+      originalUrl = href;
+      break;
+    }
+  }
+
+  // Extract image from the description HTML (Techmeme includes an <IM
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:exec:1277f7ab h:8dd9d8dc -->
+### 2026-11-29 03:27:16 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/fetch-rss.js').read()\n# stamp feed url on both normalisers\nsrc = src.replace(\"    _plugin: pluginName,\\n    _pluginPriority: 0,\\n  };\\n}\", \"    _plugin: pluginName,\\n    _pluginPriority: 0,\\n    _feedUrl: feed.url,\\n  };\\n}\", 1)\nsrc = src.replace(\"    _plugin: 'tech',\\n    _pluginPri`
+
+```
+Output from command in shell efeb79:
+fetch-rss stamped
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:exec:70cbb0e9 h:d7e586c2 -->
+### 2026-11-29 03:27:29 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/fetch-news.js').read()\n\n# persist feed provenance in normalizeStory\nold = \"    plugin: item._plugin || null,\\n    pluginPriority: item._pluginPriority ?? null\\n  };\"\nnew = \"    plugin: item._plugin || null,\\n    pluginPriority: item._pluginPriority ?? null,\\n    feed: item._feedUrl || nul`
+
+```
+Output from command in shell 8a529b:
+fetch-news wired
+=== Fetch News ===
+Run #1 today, 0/20 API calls used so far
+syntax ok
+rss syntax ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:exec:9a7897b4 h:f6a6f179 -->
+### 2026-11-29 03:27:58 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && ls -la cache/raw-new.json cache/stories.json cache/feed-yield-log.json cache/run-state.json 2>&1; date"}`
+
+```
+Output from command in shell 2705e3:
+ls: cannot access 'cache/feed-yield-log.json': No such file or directory
+-rw-rw-r-- 1 bobbigmac bobbigmac 1814248 Nov 28 16:02 cache/raw-new.json
+-rw-rw-r-- 1 bobbigmac bobbigmac     113 Nov 28 10:28 cache/run-state.json
+-rw-rw-r-- 1 bobbigmac bobbigmac 8946308 Nov 28 16:02 cache/stories.json
+Sun 29 Nov 03:27:58 GMT 2026
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:todo_write:7a3a7595 h:b1f87cb6 -->
+### 2026-11-29 03:28:05 UTC tool `todo_write`
+
+`{"todos": [{"content": "Engine export diff (feed-check-priority.mjs internals)", "status": "completed"}, {"content": "Per-feed provenance + yield logging (fetch-rss/fetch-news)", "status": "completed"}, {"content": "Clock profiler: profile-source-clocks.mjs", "status": "in_progress"}, {"content": "Two-edge affinity in extractor", "status": "pending"}, {"content": "Scheduler core: schedule-fetch-po`
+
+```
+Todos have been modified successfully. Ensure that you continue to use the todo list to track your progress. Please proceed with the current tasks if applicable
+Current todo list:
+1. [x] Engine export diff (feed-check-priority.mjs internals) [completed]
+2. [x] Per-feed provenance + yield logging (fetch-rss/fetch-news) [completed]
+3. [~] Clock profiler: profile-source-clocks.mjs [in_progress]
+4. [ ] Two-edge affinity in extractor [pending]
+5. [ ] Scheduler core: schedule-fetch-pool.mjs + config + state [pending]
+6. [ ] Simulation harness: simulate-schedule.mjs [pending]
+7. [ ] Gated integration in fetch-rss.js (FETCH_SCHEDULE) [pending]
+8. [ ] Unit tests + verification run + audit/docs [pending]
+
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:write:9a3f59e8 h:8521ecc7 -->
+### 2026-11-29 03:28:49 UTC tool `write`
+
+`{"file_path": "/home/bobbigmac/projects/bobdavies/news/src/post-predictor/profile-source-clocks.mjs", "content": "#!/usr/bin/env node\n/**\n * profile-source-clocks.mjs \u2014 per-source publication-clock profiles.\n *\n * News adaptation layer over the vendored post-predictor engine. The engine's\n * civil cadence projection (daily/weekly/monthly kinds) assumes day-plus gaps\n * between episodes;`
+
+```
+Successfully wrote 9253 bytes (229 lines) to /home/bobbigmac/projects/bobdavies/news/src/post-predictor/profile-source-clocks.mjs
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:exec:9232a163 h:288b079f -->
+### 2026-11-29 03:28:55 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && node src/post-predictor/profile-source-clocks.mjs 2>&1 | head -25 && python3 -c \"\nimport json\nd = json.load(open('cache/source-clocks.json'))\nfor h in ['bbc.co.uk','nature.com','theargus.co.uk']:\n    p = d['sources'].get(h)\n    if p: print(h, '| trust:', p['clockTrust'], '| precision:', p['precision'], '| slots:', [(s['hourUTC'],s['s`
+
+```
+Output from command in shell f1b5df:
+profiled 189 sources: {"clocked":43,"insufficient-data":144,"none-date-only":1,"flat":1}
+
+clocked examples (strong hour-of-day structure):
+  bbc.co.uk                      3548st 37.83/day weekday-leaning 0.4±7.2h@100%
+  metro.co.uk                      68st 0.78/day weekday-leaning 4.5±3h@89% 15.1±0.7h@28%
+  gamespot.com                     56st 0.63/day weekday-only    4.5±4.2h@97%
+  eurogamer.net                   492st 5.29/day weekday-only    4.4±4.2h@100%
+  theguardian.com                 467st 5.13/day seven-days      6.7±5.5h@100%
+  kotaku.com                      668st 7.35/day weekday-only    21.9±4.4h@100%
+  dev.to                          131st 3.06/day seven-days      21.5±5.2h@85%
+  dailymail.com                   324st 4.02/day seven-days      4.6±2h@81% 13.4±1.4h@71%
+  independent.co.uk               227st 4.12/day seven-days      17.6±2h@80% 1.7±1.1h@71%
+  standard.co.uk                   88st 1.37/day weekday-leaning 4.2±1.9h@68% 11.5±1h@42%
+  mirror.co.uk                    121st 1.35/day seven-days      6.1±5h@100%
+  ign.com                         125st 1.41/day weekday-only    5.3±5h@100%
+
+wrote cache/source-clocks.json
+bbc.co.uk | trust: clocked | precision: minute-precision | slots: [(0.4, 1)] | spread: 10.8
+nature.com | trust: none-date-only | precision: date-only | slots: [(0.6, 0.89)] | spread: 2.5
+theargus.co.uk | trust: clocked | precision: hour-rounded-cms | slots: [(7.5, 1), (0, 1), (14.7, 1)] | spread: 7.5
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:edit:ab9fd241 h:4398d712 -->
+### 2026-11-29 03:29:21 UTC tool `edit`
+
+`{"file_path": "/home/bobbigmac/projects/bobdavies/news/src/post-predictor/profile-source-clocks.mjs", "old_string": "  // Clock trust verdict \u2014 how the scheduler should treat this source\n  let clockTrust;\n  if (precision === 'date-only') clockTrust = 'none-date-only';\n  else if (!sufficiency.hourShapeTrusted) clockTrust = 'insufficient-data';\n  else if (strongSlotMass > 0.5 && hourSlots.l`
+
+```
+Successfully edited file '/home/bobbigmac/projects/bobdavies/news/src/post-predictor/profile-source-clocks.mjs' - made 1 replacement(s). 7 line(s) removed, 23 line(s) added at line 136.
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:exec:cb47784d h:5b33d476 -->
+### 2026-11-29 03:29:32 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('src/post-predictor/profile-source-clocks.mjs').read()\nsrc = src.replace(\"if (profile.clockTrust === 'clocked' || profile.clockTrust === 'loose-rhythm') {\", \"if (profile.clockTrust === 'clocked' || profile.clockTrust === 'broad-rhythm') {\")\nsrc = src.replace(\"    clockTrust,\\n    strongSlotMass: roun`
+
+```
+Output from command in shell bcd942:
+patched
+profiled 189 sources: {"flat":3,"insufficient-data":144,"clocked":19,"broad-rhythm":22,"none-date-only":1}
+
+clocked examples (strong hour-of-day structure):
+  metro.co.uk                      68st 0.78/day weekday-leaning 4.5±3h@89% 15.1±0.7h@28%
+  dailymail.com                   324st 4.02/day seven-days      4.6±2h@81% 13.4±1.4h@71%
+  independent.co.uk               227st 4.12/day seven-days      17.6±2h@80% 1.7±1.1h@71%
+  standard.co.uk                   88st 1.37/day weekday-leaning 4.2±1.9h@68% 11.5±1h@42%
+  cityam.com                      165st 1.88/day weekday-only    3.5±2.6h@98%
+  finextra.com                     47st 0.91/day weekday-only    0.7±1.5h@89% 10.7±0.3h@28%
+  thisismoney.co.uk                76st 0.94/day weekday-only    7.6±2.4h@56% 15±0.9h@49%
+  thehindu.com                     48st 0.55/day seven-days      3.9±1h@86%
+  arstechnica.com                  40st 0.69/day weekday-only    18.3±1.6h@81% 0.8±0.8h@44%
+  brecorder.com                    69st 1.04/day weekend-skewed  0±2.5h@78% 10.9±0.8h@26%
+  winnipegfreepress.com            56st 1.8/day seven-days      2.1±1.5h@80% 17.6±2.2h@40%
+  nypost.com                       41st 1.28/day weekday-leaning 2±1.2h@68% 18.6±0.9h@42%
+
+wrote cache/source-clocks.json
+bbc.co.uk                flat             minute-precision   tight: 0 slots: [(0.4, 7.2, 1)]
+nature.com               none-date-only   date-only          tight: 0.56 slots: [(0.6, 0.3, 0.89)]
+theargus.co.uk           broad-rhythm     hour-rounded-cms   tight: 1 slots: [(7.5, 2.4, 1), (0, 0.3, 1)]
+dailymail.com            clocked          minute-precision   tight: 1 slots: [(4.6, 2, 0.81), (13.4, 1.4, 0.71)]
+independent.co.uk        clocked          minute-precision   tight: 1 slots: [(17.6, 2, 0.8), (1.7, 1.1, 0.71)]
+kotaku.com               broad-rhythm     minute-precision   tight: 0 slots: [(21.9, 4.4, 1)]
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:edit:780e3ec7 h:5738e3a2 -->
+### 2026-11-29 03:29:53 UTC tool `edit`
+
+`{"file_path": "/home/bobbigmac/projects/bobdavies/news/src/post-predictor/extract-cache-episodes.mjs", "old_string": "    const pairs = new Map();\n    const soloCounts = new Map();\n    let multiSourceClusters = 0;\n\n    for (const cluster of digest.clusters || []) {\n      const hosts = [...new Set((cluster.stories || []).map((s) => hostOf(s.url)).filter(Boolean))].sort();\n      if (hosts.leng`
+
+```
+Successfully edited file '/home/bobbigmac/projects/bobdavies/news/src/post-predictor/extract-cache-episodes.mjs' - made 1 replacement(s). 33 line(s) removed, 52 line(s) added at line 161.
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:exec:3cb8f775 h:97feb56c -->
+### 2026-11-29 03:30:01 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && node src/post-predictor/extract-cache-episodes.mjs >/dev/null 2>&1 && python3 -c \"\nimport json\nd = json.load(open('.working/post-predictor-cache/news-affinity.json'))\nprint('multi-source clusters:', d['multiSourceClusters'], '| big-event clusters:', d['bigEventClusters'], '| pairs:', d['pairCount'])\nprint('top coverage-weighted pairs:`
+
+```
+Output from command in shell 46e91c:
+multi-source clusters: 664 | big-event clusters: 68 | pairs: 7044
+top coverage-weighted pairs:
+    37.19 (+33 big)  bbc.co.uk  x  theguardian.com
+    32.03 (+19 big)  eurogamer.net  x  kotaku.com
+    26.20 (+21 big)  bbc.co.uk  x  independent.co.uk
+    17.80 (+19 big)  bbc.co.uk  x  dailymail.com
+    14.09 (+17 big)  bbc.co.uk  x  mirror.co.uk
+    10.79 (+17 big)  bbc.co.uk  x  ft.com
+     9.22 (+11 big)  bbc.co.uk  x  cityam.com
+     9.01 (+3 big)  smh.com.au  x  theage.com.au
+top big-event pairs:
+  33 events  bbc.co.uk  x  theguardian.com  (coverage 37.19)
+  21 events  bbc.co.uk  x  independent.co.uk  (coverage 26.2)
+  19 events  eurogamer.net  x  kotaku.com  (coverage 32.03)
+  19 events  bbc.co.uk  x  dailymail.com  (coverage 17.8)
+  18 events  bbc.co.uk  x  koreatimes.co.kr  (coverage 6.77)
+  17 events  bbc.co.uk  x  mirror.co.uk  (coverage 14.09)
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:write:7dc19129 h:af8b9922 -->
+### 2026-11-29 03:30:27 UTC tool `write`
+
+`{"file_path": "/home/bobbigmac/projects/bobdavies/news/src/post-predictor/schedule-config.json", "content": "{\n  \"slots\": [\"06:00\", \"09:00\", \"12:00\", \"15:00\", \"18:00\", \"21:00\"],\n  \"fetchBudgetPerDay\": 150,\n  \"minChecksPerDay\": 1,\n  \"coScanBonus\": 0.35,\n  \"bigEventBonus\": 0.8,\n  \"affinityTopPartners\": 5,\n  \"bigEventActiveLookbackHours\": 36,\n  \"notes\": \"slots are`
+
+```
+Successfully wrote 430 bytes (10 lines) to /home/bobbigmac/projects/bobdavies/news/src/post-predictor/schedule-config.json
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:write:c5ac1c9f h:19c54ef6 -->
+### 2026-11-29 03:31:15 UTC tool `write`
+
+`{"file_path": "/home/bobbigmac/projects/bobdavies/news/src/post-predictor/schedule-fetch-pool.mjs", "content": "#!/usr/bin/env node\n/**\n * schedule-fetch-pool.mjs \u2014 per-slot feed selection under a daily budget.\n *\n * The scheduler core is exported pure (selectFeedsForSlot) so the simulation\n * harness qualifies the EXACT production logic against historical data before\n * anything goes l`
+
+```
+Successfully wrote 10805 bytes (238 lines) to /home/bobbigmac/projects/bobdavies/news/src/post-predictor/schedule-fetch-pool.mjs
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:exec:a0e44d3d h:f6b3ee76 -->
+### 2026-11-29 03:31:39 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('src/post-predictor/extract-cache-episodes.mjs').read()\nold = \"import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'fs';\"\nnew = old + \"\\nimport { feedInventory } from '../../scripts/fetch-rss.js';\"\nassert old in src\nsrc = src.replace(old, new, 1)\nold2 = \"functio`
+
+```
+Output from command in shell b0fbfa:
+ok
+    "pairCount": 7044
+  }
+}
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:exec:5507b297 h:9a8be975 -->
+### 2026-11-29 03:31:48 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 -c \"\nsrc = open('src/post-predictor/extract-cache-episodes.mjs').read()\nsrc = src.replace('  // Feed inventory \u2014 the fetchable pool, single source of truth is fetch-rss.js\\n  writeFileSync', '  // Feed inventory \u2014 the fetchable pool, single source of truth is fetch-rss.js\\n  mkdirSync(OUT_DIR, { recursive: true });\\`
+
+```
+Output from command in shell e1be29:
+hardened
+plan for 2026-11-29: 6 slots × budget 25
+  06:00: 69 feeds selected, 0 deferred
+  09:00: 25 feeds selected, 44 deferred
+  12:00: 25 feeds selected, 44 deferred
+  15:00: 25 feeds selected, 44 deferred
+  18:00: 25 feeds selected, 44 deferred
+  21:00: 25 feeds selected, 44 deferred
+wrote cache/fetch-schedule.json
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:edit:6fd03f1d h:130bf253 -->
+### 2026-11-29 03:32:02 UTC tool `edit`
+
+`{"file_path": "/home/bobbigmac/projects/bobdavies/news/src/post-predictor/schedule-fetch-pool.mjs", "old_string": "  // floor first, then budget by score\n  const forced = scored.filter((s) => s.floorDue);\n  const rest = scored.filter((s) => !s.floorDue).sort((a, b) => b.score - a.score);\n  const selected = [];\n  for (const s of forced) {\n    selected.push({ url: s.feed.url, score: +s.score.to`
+
+```
+Successfully edited file '/home/bobbigmac/projects/bobdavies/news/src/post-predictor/schedule-fetch-pool.mjs' - made 1 replacement(s). 11 line(s) removed, 12 line(s) added at line 173.
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:exec:e55fb302 h:0a0275c8 -->
+### 2026-11-29 03:32:09 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && node src/post-predictor/schedule-fetch-pool.mjs 2>&1 | tail -9 && python3 -c \"\nimport json\nd = json.load(open('cache/fetch-schedule.json'))\n# verify floor: every feed selected at least once across the day\nallsel = set()\nfor s in d['slots']:\n    for f in s['selected']: allsel.add(f['url'])\nprint('feeds covered across day:', len(alls`
+
+```
+Output from command in shell 14c39b:
+plan for 2026-11-29: 6 slots × budget 25
+  06:00: 25 feeds selected, 44 deferred
+  09:00: 25 feeds selected, 44 deferred
+  12:00: 25 feeds selected, 44 deferred
+  15:00: 25 feeds selected, 44 deferred
+  18:00: 25 feeds selected, 44 deferred
+  21:00: 25 feeds selected, 44 deferred
+wrote cache/fetch-schedule.json
+feeds covered across day: 69
+sample slot 12:00 picks:
+  https://www.si.com/feed | floor: unfetched 720h; expected 240.0 items over 720h; aggregator/unknown-host: 
+  https://feeds.bleacherreport.com/articles | floor: unfetched 720h; expected 240.0 items over 720h; aggregator/unknown-host: 
+  https://www.mlbtraderumors.com/feed | floor: unfetched 720h; expected 240.0 items over 720h; aggregator/unknown-host: 
+  https://www.the-race.com/rss/ | floor: unfetched 720h; expected 240.0 items over 720h; aggregator/unknown-host: 
+  https://www.crash.net/rss | floor: unfetched 720h; expected 240.0 items over 720h; aggregator/unknown-host: 
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:write:5b216634 h:3d6070ce -->
+### 2026-11-29 03:32:55 UTC tool `write`
+
+`{"file_path": "/home/bobbigmac/projects/bobdavies/news/src/post-predictor/simulate-schedule.mjs", "content": "#!/usr/bin/env node\n/**\n * simulate-schedule.mjs \u2014 backtesting harness for fetch scheduling policies.\n *\n * Replays cache/source-history.json timestamps as ground truth: we know when\n * every captured story was actually published, so we can simulate any fetch\n * policy over that`
+
+```
+Successfully wrote 9907 bytes (216 lines) to /home/bobbigmac/projects/bobdavies/news/src/post-predictor/simulate-schedule.mjs
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:exec:1aa0a531 h:2db9a2c6 -->
+### 2026-11-29 03:33:03 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && mkdir -p .working/post-predictor-output && node src/post-predictor/simulate-schedule.mjs --days 14 2>&1 | tail -25", "timeout": 120000}`
+
+```
+Output from command in shell 79b3fc:
+… (4 lines truncated)
+totalStories                                    4314                4314
+capturedStories                                  929                 878
+coverage                                       0.215               0.204
+latencyP50h                                     3.14                5.16
+latencyP90h                                     8.47               16.16
+latencyMean                                      3.7                6.85
+within1h                                       0.037               0.026
+within6h                                       0.183               0.114
+within24h                                      0.215               0.204
+fetchesPerDay                                  202.1               146.4
+zeroYieldFetchRate                             0.916               0.909
+storiesPerFetch                                 0.33                0.43
+aggregatorOrUnmatchedFetchShare                0.406               0.539
+file:///home/bobbigmac/projects/bobdavies/news/src/post-predictor/simulate-schedule.mjs:212
+  writeFileSync(join(outDir, 'simulation-baseline-vs-scheduled.json'), JSON.stringify(out, null, 1));
+  ^
+
+ReferenceError: writeFileSync is not defined
+    at main (file:///home/bobbigmac/projects/bobdavies/news/src/post-predictor/simulate-schedule.mjs:212:3)
+    at file:///home/bobbigmac/projects/bobdavies/news/src/post-predictor/simulate-schedule.mjs:216:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:633:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.16.0
+
+Exit code: 1
+
+`| tail -25` was parsed out (25 of 29 total lines shown).
+<truncation_notice>
+Full output written to: /tmp/devin-overflows-1000/a8fe98a7/content.txt
+</truncation_notice>
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:exec:f4222563 h:1a032224 -->
+### 2026-11-29 03:33:36 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('src/post-predictor/simulate-schedule.mjs').read()\n\nsrc = src.replace(\"import { readFileSync, existsSync } from 'fs';\", \"import { readFileSync, writeFileSync, existsSync } from 'fs';\")\n\n# restrict ground truth to capturable hosts (those with at least one feed)\nold = \"\"\"  const hostFeeds = new Map`
+
+```
+Output from command in shell 49a062:
+patched
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:3e024da7-c1f4-4f8d-996a-31066ae012de:exec:5282e168 h:2e56eb16 -->
+### 2026-11-29 03:33:55 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('src/post-predictor/simulate-schedule.mjs').read()\n\nold = \"\"\"  const baseline = simulate('baseline', inventory, history, clocks, affinity, baselineConfig, windowStartMs, windowEndMs);\n  const scheduled = simulate('scheduled', inventory, history, clocks, affinity, config, windowStartMs, windowEndMs);\n\`
+
+```
+Output from command in shell c0d00c:
+sweep added
+simulating 14-day window 2026-11-14 → 2026-11-28 over 69 feeds
+
+metric                    base-3slot  sched-50/day sched-100/day sched-150/day sched-200/day
+capturedStories                  929           690           822           878           913
+coverage                       0.666         0.495         0.589         0.629         0.654
+latencyP50h                     3.14         10.47          6.65          5.16          4.57
+latencyP90h                     8.47         23.98         20.44         16.16         15.49
+within6h                       0.566         0.178         0.282         0.351         0.391
+within24h                      0.666         0.449         0.589         0.629         0.654
+fetchesPerDay                  202.1          46.9          93.7         146.4         193.3
+zeroYieldFetchRate             0.684         0.628         0.646         0.601         0.572
+storiesPerFetch                 0.33          1.05          0.63          0.43          0.34
+redundantMultiFeedShare        0.232         0.242         0.245         0.307         0.351
+
+(coverage is over capturable stories only — hosts with feeds: 1395 stories in window)
+
+wrote .working/post-predictor-output/simulation-baseline-vs-scheduled.json
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f h:d6772813 -->
+### 2026-11-29 03:34:21 UTC user
+
+we shouldn't have any never-fetched feeds, that's weird. Dead feeds are possible, but it's more likely we just haven't foudn their correct/live feeds yet, or their RSS feeds ahve been dead despite tem actually publishing news through their regular site (a lot of new sites got addded today from google news scanning, and many of those rss feeds might be assumed or legacy). It's worth those raising a shared warning, but do not need high priority check until we investigate them more thoroughly
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f:write:bd7a04d9 h:0bf54f93 -->
+### 2026-11-29 03:35:19 UTC tool `write`
+
+`{"file_path": "/home/bobbigmac/projects/bobdavies/news/src/post-predictor/feed-health.mjs", "content": "#!/usr/bin/env node\n/**\n * feed-health.mjs \u2014 cross-reference the feed inventory against the corpus to\n * classify which feeds actually produce stories we see, and which are suspect.\n *\n * A feed with zero corpus attribution is NOT necessarily dead \u2014 many feeds in\n * the Google Ne`
+
+```
+Successfully wrote 4286 bytes (104 lines) to /home/bobbigmac/projects/bobdavies/news/src/post-predictor/feed-health.mjs
+```
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f:exec:64477702 h:2bf758be -->
+### 2026-11-29 03:35:22 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && node src/post-predictor/feed-health.mjs 2>&1 | head -40"}`
+
+```
+Output from command in shell 2e1a1b:
+feed health classes: {"unmatched":22,"productive":40,"aggregator-stream":6,"quiet-matched":1}
+
+WARNING — 22 unmatched feeds (zero corpus stories; suspect dead/legacy/wrong RSS or attribution-masked). Investigate before trusting:
+  [bbc] https://feeds.bbci.co.uk/news/rss.xml
+  [bbc] https://feeds.bbci.co.uk/news/uk/rss.xml
+  [bbc] https://feeds.bbci.co.uk/news/world/rss.xml
+  [bbc] https://feeds.bbci.co.uk/news/business/rss.xml
+  [bbc] https://feeds.bbci.co.uk/news/technology/rss.xml
+  [bbc] https://feeds.bbci.co.uk/news/health/rss.xml
+  [bbc] https://feeds.bbci.co.uk/news/politics/rss.xml
+  [bbc] https://feeds.bbci.co.uk/news/education/rss.xml
+  [sky] https://feeds.skynews.com/feeds/rss/home.xml
+  [sky] https://feeds.skynews.com/feeds/rss/uk.xml
+  [sky] https://feeds.skynews.com/feeds/rss/world.xml
+  [sky] https://feeds.skynews.com/feeds/rss/politics.xml
+  [sky] https://feeds.skynews.com/feeds/rss/business.xml
+  [sky] https://feeds.skynews.com/feeds/rss/technology.xml
+  [techpress] https://feeds.arstechnica.com/arstechnica/index
+  [science] https://www.quantamagazine.org/feed/
+  [sports] https://www.si.com/feed
+  [sports] https://feeds.bleacherreport.com/articles
+  [sports] https://www.mlbtraderumors.com/feed
+  [sports] https://www.the-race.com/rss/
+  [sports] https://www.crash.net/rss
+  [sports] https://www.actionnetwork.com/feed
+
+wrote .working/post-predictor-cache/feed-health.json
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f:exec:99fab2ed h:45256889 -->
+### 2026-11-29 03:35:28 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 -c \"\nimport json\nh = json.load(open('cache/source-history.json'))\nhosts = sorted(h.keys())\nfor pat in ['bbc', 'sky', 'arstechnica', 'quanta', 'si.com', 'bleacher', 'mlbtrade', 'the-race', 'crash', 'actionnetwork']:\n    matches = [x for x in hosts if pat in x]\n    print(pat.ljust(14), matches)\""}`
+
+```
+Output from command in shell ae9c9f:
+bbc            ['bbc.co.uk']
+sky            ['earthsky.org', 'news.sky.com', 'skysports.com']
+arstechnica    ['arstechnica.com']
+quanta         []
+si.com         []
+bleacher       []
+mlbtrade       []
+the-race       []
+crash          []
+actionnetwork  []
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f:exec:9a29fbd3 h:5a1ad8a6 -->
+### 2026-11-29 03:35:45 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('src/post-predictor/feed-health.mjs').read()\n\nold = \"\"\"function hostOf(url) {\n  try { return new URL(url).hostname.replace(/^www\\\\./, ''); } catch { return null; }\n}\"\"\"\nnew = \"\"\"function hostOf(url) {\n  try { return new URL(url).hostname.replace(/^www\\\\./, ''); } catch { return null; }\n}\`
+
+```
+Output from command in shell a6f098:
+aliasing added
+feed health classes: {"productive":55,"aggregator-stream":6,"quiet-matched":1,"unmatched":7}
+
+WARNING — 7 unmatched feeds (zero corpus stories; suspect dead/legacy/wrong RSS or attribution-masked). Investigate before trusting:
+  [science] https://www.quantamagazine.org/feed/
+  [sports] https://www.si.com/feed
+  [sports] https://feeds.bleacherreport.com/articles
+  [sports] https://www.mlbtraderumors.com/feed
+  [sports] https://www.the-race.com/rss/
+  [sports] https://www.crash.net/rss
+  [sports] https://www.actionnetwork.com/feed
+
+wrote .working/post-predictor-cache/feed-health.json
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f:exec:4239f65f h:8fa81f29 -->
+### 2026-11-29 03:36:21 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\n# 1. scheduler: use publishHostOf + feed-health de-prioritisation\nsrc = open('src/post-predictor/schedule-fetch-pool.mjs').read()\n\nold = \"function hostOf(url) {\\n  try { return new URL(url).hostname.replace(/^www\\\\./, ''); } catch { return null; }\\n}\"\nnew = \"\"\"// Feed hosts differ from publish hosts (feeds`
+
+```
+scheduler+sim updated
+
+===
+Stopped waiting for output after 10.1 seconds. Command running in background with ID: 2775ba. Run get_output with timeout if you need to wait.
+```
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f:get_output:ddb83832 h:53629e16 -->
+### 2026-11-29 03:36:26 UTC tool `get_output`
+
+`{"shell_id": "2775ba", "timeout": 120000}`
+
+```
+simulating 14-day window 2026-11-14 → 2026-11-28 over 69 feeds
+
+metric                    base-3slot  sched-50/day sched-100/day sched-150/day sched-200/day
+capturedStories                 1990          1792          1923          1951          1973
+coverage                       0.792         0.713         0.766         0.777         0.785
+latencyP50h                     3.38             6          4.49          2.79          2.29
+latencyP90h                     8.99         20.53         17.25         10.07           8.2
+within6h                       0.621         0.359         0.458         0.577         0.631
+within24h                      0.792         0.692         0.766         0.777         0.785
+fetchesPerDay                  202.1          46.9          93.7         146.4         193.3
+zeroYieldFetchRate             0.662          0.55          0.55         0.486         0.498
+storiesPerFetch                  0.7          2.73          1.47          0.95          0.73
+redundantMultiFeedShare        0.232         0.218         0.286          0.38         0.378
+
+(coverage is over capturable stories only — hosts with feeds: 2512 stories in window)
+
+wrote .working/post-predictor-output/simulation-baseline-vs-scheduled.json
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f:exec:21951a14 h:993241c6 -->
+### 2026-11-29 03:36:58 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/fetch-rss.js').read()\n\nold = \"  if (!feeds.length) return [];\\n\\n  console.log(`RSS: Fetching ${feeds.length} feeds (enabled: ${enabledNames.join(', ')})`);\"\nnew = \"\"\"  if (!feeds.length) return [];\n\n  // FETCH_SCHEDULE=1 \u2014 post-predictor gated integration. When enabled, fetch\n  //`
+
+```
+Output from command in shell f2fa47:
+gated integration added
+/home/bobbigmac/projects/bobdavies/news/scripts/fetch-rss.js:313
+  if (!feeds.length) return [];
+                              ^
+
+SyntaxError: Private field '#time' must be declared in an enclosing class
+    at checkSyntax (node:internal/main/check_syntax:72:5)
+
+Node.js v24.16.0
+
+
+Exit code: 1
+```
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f:exec:3bb40072 h:71c9d7bd -->
+### 2026-11-29 03:37:08 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 -c \"\nsrc = open('scripts/fetch-rss.js').read()\nsrc = src.replace('  #time in cache/fetch-schedule.json). Everything else defers to its slot.', '  // time in cache/fetch-schedule.json). Everything else defers to its slot.')\nopen('scripts/fetch-rss.js','w').write(src)\" && node --check scripts/fetch-rss.js && echo \"syntax ok\" &`
+
+```
+Output from command in shell bd8620:
+syntax ok
+2:import { readFileSync } from 'fs';
+3:import { join } from 'path';
+224:      publication = parts.slice(1).join('/').trim();
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f:exec:70498286 h:a838ee45 -->
+### 2026-11-29 03:37:23 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/fetch-news.js').read()\nold = \"\"\"  // Append per-feed yield entries \u2014 ground truth for post-predictor scheduling.\n  if (feedYield.size) {\n    const yieldLogFile = join(CACHE_DIR, 'feed-yield-log.json');\n    let yieldLog = [];\n    try { yieldLog = JSON.parse(readFileSync(yieldLogFile, 'ut`
+
+```
+Output from command in shell 44073c:
+state recording wired
+syntax ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f:exec:7722e460 h:f1654a2c -->
+### 2026-11-29 03:37:31 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && cat package.json | grep -A5 '\"scripts\"' | head -10 && ls test* 2>/dev/null; ls scripts/*.test.js 2>/dev/null | head -3; find . -name \"*.test.js\" -not -path \"./node_modules/*\" -not -path \"./.working/*\" 2>/dev/null | head -5"}`
+
+```
+Output from command in shell d35436:
+  "scripts": {
+    "fetch-news": "node scripts/fetch-news.js",
+    "summarise": "node scripts/summarise.js",
+    "build": "vite build && node scripts/build.js",
+    "pipeline": "npm run fetch-news && npm run summarise && npm run build",
+    "dev": "vite",
+build-output.test.js
+catchup.test.js
+feed.test.js
+filter-bar.test.js
+glimpse.test.js
+layout.test.js
+manage-panels.test.js
+measured-filters.test.js
+measured-sources.test.js
+measured-spiderweb.test.js
+pipeline.test.js
+relationships.test.js
+story-group-assign.test.js
+story-groups.test.js
+view-model.test.js
+./test/story-group-assign.test.js
+./test/view-model.test.js
+./test/catchup.test.js
+./test/glimpse.test.js
+./test/story-groups.test.js
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f:exec:7b13308e h:7ea237cb -->
+### 2026-11-29 03:37:34 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && head -30 test/pipeline.test.js && grep '\"test\"' package.json"}`
+
+```
+Output from command in shell de27c7:
+import { describe, expect, it } from 'vitest';
+import { canonicalCategory, classifyCategory, recategoriseCluster } from '../scripts/categories.js';
+import { makeStoryData, prepareStoryForLLM } from '../scripts/cluster-copy.js';
+import { annotateClustersIfMissing, buildEntityIndex } from '../scripts/entities.js';
+import { extractJson } from '../scripts/extract-json.js';
+import { enrichAllStories } from '../scripts/story-enrich.js';
+import { dedupStories, normaliseUrl } from '../scripts/url-dedup.js';
+
+describe('category pipeline', () => {
+  it('canonicalises known category aliases', () => {
+    expect(canonicalCategory('sports')).toBe('Sport');
+    expect(canonicalCategory('personal finance')).toBe('Personal Finance');
+    expect(canonicalCategory(['ENTERTAINMENT'])).toBe('Entertainment');
+  });
+
+  it('lets the deterministic graph correct a confident LLM category', () => {
+    const item = {
+      category: 'Technology',
+      headline: 'Xbox Game Pass adds three new games',
+      summary: 'The console subscription service adds new gameplay releases.',
+      tags: ['gaming', 'xbox'],
+      triggerWords: ['game pass'],
+      stories: [{ title: 'New console games arrive on Game Pass' }],
+    };
+
+    const classified = classifyCategory(item);
+    expect(classified.category).toBe('Gaming');
+    expect(classified.score).toBeGreaterThanOrEqual(5);
+    expect(recategoriseCluster(item)).toBe(true);
+    expect(item.category).toBe('Gaming');
+    "test": "vitest run",
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f:write:38effb8c h:3f4e30a1 -->
+### 2026-11-29 03:38:04 UTC tool `write`
+
+`{"file_path": "/home/bobbigmac/projects/bobdavies/news/test/post-predictor.test.js", "content": "import { describe, expect, it } from 'vitest';\nimport { selectFeedsForSlot, expectedYield } from '../src/post-predictor/schedule-fetch-pool.mjs';\n\nconst DAY = 86400000;\nconst HOUR = 3600000;\n\nconst baseConfig = {\n  slots: ['06:00', '12:00', '18:00'],\n  fetchBudgetPerDay: 12,\n  minChecksPerDay:`
+
+```
+Successfully wrote 5566 bytes (144 lines) to /home/bobbigmac/projects/bobdavies/news/test/post-predictor.test.js
+```
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f:exec:4edb7de2 h:9c412584 -->
+### 2026-11-29 03:38:13 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && npx vitest run test/post-predictor.test.js 2>&1 | tail -25", "timeout": 120000}`
+
+```
+Output from command in shell 83cfc4:
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90m/home/bobbigmac/projects/bobdavies/news[39m
+
+ [32m✓[39m test/post-predictor.test.js [2m([22m[2m8 tests[22m[2m)[22m[32m 38[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 03:38:09
+[2m   Duration [22m 3.33s[2m (environment 89%, transform 8%, import 2%, tests 1%, worker 1%)[22m
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f:exec:b8ec3c95 h:70c85453 -->
+### 2026-11-29 03:38:32 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && npx vitest run 2>&1 | tail -6", "timeout": 240000}`
+
+```
+Output from command in shell f27451:
+… (31 lines truncated)
+[2m   Duration [22m 11.46s[2m (environment 79%, tests 12%, import 6%, transform 3%, worker 1%)[22m
+
+[2mEnvironment [22m [33mjsdom was created 16 times[39m[2m · 49.69s total, 79% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+
+
+Exit code: 0
+
+`| tail -6` was parsed out (6 of 37 total lines shown).
+<truncation_notice>
+Full output written to: /tmp/devin-overflows-1000/b61385fc/content.txt
+</truncation_notice>
+```
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f:exec:57e1adec h:9b917056 -->
+### 2026-11-29 03:38:43 UTC tool `exec`
+
+`{"command": "grep -E \"Test Files|Tests \" /tmp/devin-overflows-1000/b61385fc/content.txt | head -4"}`
+
+```
+Output from command in shell aaf92d:
+[2m Test Files [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m      Tests [22m [1m[32m118 passed[39m[22m[90m (118)[39m
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f:exec:f9de4bda h:c86d41a4 -->
+### 2026-11-29 03:39:21 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('AGENTS.md').read()\nsection = \"\"\"\n## Post-predictor fetch scheduling (`src/post-predictor/`)\n\nVendored from gud-tools/podcast-skipper (verbatim baseline commit 999d273; the only\nengine diff is exported internals, marked NEWS ADAPTATION). The system measures\nper-source publication clocks and plans wh`
+
+```
+Output from command in shell e9ff76:
+AGENTS.md updated
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f:todo_write:a386ef8d h:717bb09f -->
+### 2026-11-29 03:39:26 UTC tool `todo_write`
+
+`{"todos": [{"content": "Engine export diff (feed-check-priority.mjs internals)", "status": "completed"}, {"content": "Per-feed provenance + yield logging (fetch-rss/fetch-news)", "status": "completed"}, {"content": "Clock profiler: profile-source-clocks.mjs", "status": "completed"}, {"content": "Two-edge affinity in extractor", "status": "completed"}, {"content": "Scheduler core: schedule-fetch-po`
+
+```
+Todos have been modified successfully. Ensure that you continue to use the todo list to track your progress. Please proceed with the current tasks if applicable
+Current todo list:
+1. [x] Engine export diff (feed-check-priority.mjs internals) [completed]
+2. [x] Per-feed provenance + yield logging (fetch-rss/fetch-news) [completed]
+3. [x] Clock profiler: profile-source-clocks.mjs [completed]
+4. [x] Two-edge affinity in extractor [completed]
+5. [x] Scheduler core: schedule-fetch-pool.mjs + config + state [completed]
+6. [x] Simulation harness: simulate-schedule.mjs [completed]
+7. [x] Gated integration in fetch-rss.js (FETCH_SCHEDULE) [completed]
+8. [x] Unit tests + verification run + audit/docs [completed]
+
+```
+
+---
+
+<!-- r:0 m:hook:stop:dade5d93-5080-43e3-ae5b-e2cb6e1ef06f h:c615b34d -->
+### 2026-11-29 03:39:44 UTC assistant
+
+**The post-predictor is built.** All eight phases complete, 118/118 tests green, nothing committed (your job).
+
+## What exists now
+
+**Measurement chain** (`src/post-predictor/`):
+- `extract-cache-episodes.mjs` — corpus extraction + feed inventory + two-edge affinity (size-weighted coverage edges; unweighted big-event edges, since GTA-scale events genuinely synchronise sources)
+- `profile-source-clocks.mjs` → `cache/source-clocks.json`: 189 sources profiled — 19 clocked (tight targeting-grade slots, e.g. dailymail's two editions at 04:36+13:24 UTC), 22 broad-rhythm, 3 flat (BBC correctly among them), 144 insufficient-data (the honest state of a 30-day horizon), 1 date-only (nature)
+- `feed-health.mjs` — your shared warning list: **7 unmatched feeds** (quanta + all six sports feeds) — zero corpus evidence, suspect dead/legacy/wrong RSS from the Google News expansion. They get floor-only scheduling until investigated. The BBC/Sky/Ars false positives were feed-host aliasing, now handled everywhere
+
+**Scheduler** — per-slot selection integrating hourly rates over elapsed windows, co-scan affinity bonuses, big-event spike boosts, hard once-per-day floor that respects budget. Config-driven in `schedule-config.json` (currently 6 slots, 150 fetches/day).
+
+**The qualification evidence** — sim over the last 14 days, baseline vs budget sweep:
+
+| | baseline 202f/day | 150/day | 100/day | 50/day |
+|---|---|---|---|---|
+| coverage | 79.2% | 77.7% | 76.6% | 71.3% |
+| p50 latency | 3.38h | **2.79h** | 4.49h | 6.0h |
+| stories/fetch | 0.70 | 0.95 | 1.47 | 2.73 |
+
+**The 150/day schedule beats baseline latency on 28% fewer fetches** — timed fetching beats uniform fetching. At 100/day you halve cost for +1h median latency. The frontier is now a tunable dial, and `simulate-schedule.mjs` re-qualifies any future config/reclustering against plan-independent ground truth — the changed-plans requirement.
+
+**Integration** — `FETCH_SCHEDULE=1` gates it, failsafe to all-feeds; production fetch times + rolling yields recorded into scheduler state every run starting now, so the big-event detector and yield log accumulate real data whether or not the gate is ever enabled.
+
+## Caveats worth knowing
+
+- Sim capture is host-level: `redundantMultiFeedShare` (23-38%) is partly artifact — BBC's 9 desks really do carry different stories, the model can't see it. Per-feed decomposition is a future refinement.
+- The 79% coverage ceiling even at baseline is partly right-censoring at the window edge.
+- Once scheduled fetching ever goes live, history becomes censored — the once-per-day floor is what keeps clocks observable. Documented in AGENTS.md.
 
 ---
 

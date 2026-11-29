@@ -115,6 +115,56 @@ Default age window is 7 days for new readers (`DEFAULT_SETTINGS.ageLimit`).
 - `dist/` is the disposable build artifact uploaded to GitHub Pages; `docs/` is for
   checked-in documentation and session logs.
 
+## Post-predictor fetch scheduling (`src/post-predictor/`)
+
+Vendored from gud-tools/podcast-skipper (verbatim baseline commit 999d273; the only
+engine diff is exported internals, marked NEWS ADAPTATION). The system measures
+per-source publication clocks and plans which feeds to fetch in each run slot.
+
+**Pipeline order (re-run after fresh ingestion to refresh):**
+1. `node src/post-predictor/extract-cache-episodes.mjs` — corpus extraction + feed
+   inventory + two-edge affinity (size-weighted coverage edges; unweighted
+   big-event edges for clusters >= 15 stories — big events genuinely synchronise
+   sources and are when co-scanning pays most)
+2. `node src/post-predictor/profile-source-clocks.mjs` — writes `cache/source-clocks.json`.
+   Precision gating first (date-only/hour-rounded CMS artifacts), then DAY/WEEK
+   cycle phase folding. clockTrust: clocked / broad-rhythm / flat /
+   insufficient-data / none-date-only. Wide-spread slots ARE flatness — trust
+   classes are spread-gated.
+3. `node src/post-predictor/feed-health.mjs` — cross-references feed inventory vs
+   corpus. **unmatched feeds** (zero corpus stories) are a shared investigation
+   list: dead/legacy/wrong RSS, bot-blocking, or too-new-to-judge. They get
+   floor-rate-only scheduling, never priority. Feed hosts alias to publish hosts
+   (feeds.bbci.co.uk→bbc.co.uk etc) — use publishHostOf logic everywhere.
+4. `node src/post-predictor/schedule-fetch-pool.mjs` — writes `cache/fetch-schedule.json`,
+   per-slot assignments from `schedule-config.json` (slots, fetchBudgetPerDay,
+   minChecksPerDay floor).
+5. `node src/post-predictor/simulate-schedule.mjs [--days 14]` — THE QUALIFICATION
+   TOOL. Replays source-history timestamps as ground truth, sweeps budgets,
+   compares baseline vs scheduled on coverage/latency/efficiency. Re-run it after
+   ANY reclustering, remeasurement, or schedule-config change — ground truth is
+   plan-independent so history stays valid across changed plans.
+
+**Key artifacts:** cache/source-history.json (never culled, datetime+url+headline
+per story ever seen), cache/feed-yield-log.json (per-fetch per-feed yields, ground
+truth going forward), cache/fetch-scheduler-state.json (actual fetch times +
+rolling per-host yields for big-event detection).
+
+**Going live:** FETCH_SCHEDULE=1 makes fetch-rss.js fetch only the current slot's
+assigned feeds (2h failsafe window). Default unset = all feeds every run (unchanged).
+Do NOT enable until simulation qualifies the target config.
+
+**Censoring caveat:** source-history is unbiased ground truth ONLY while the live
+policy fetches all feeds — once scheduled fetching is live, unobserved stories at
+unfetched times are invisible. The once-per-day floor is load-bearing: it keeps
+every feed's clock observable. Sim windows should prefer pre-scheduling-era data.
+
+**Known model limits:** capture is host-level (per-feed topic decomposition within
+multi-feed hosts like BBC's 9 desks is not modelled — redundantMultiFeedShare in
+sim output is partly artifact, partly real). Aggregator yield can't be backtested
+from history (URLs rewritten to original publishers) — feed-yield-log makes it
+measurable going forward.
+
 ## News Sources
 
 - **Currents API** — 4 calls/run × 3 runs = 12/day (under 20 free quota). General + GB +

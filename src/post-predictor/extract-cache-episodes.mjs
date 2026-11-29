@@ -13,6 +13,7 @@
 // recovered from cache/stories.json plus the digest's cluster story refs.
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'fs';
+import { feedInventory } from '../../scripts/fetch-rss.js';
 import { basename, dirname, join, relative } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -158,9 +159,21 @@ function extractNews() {
 function extractAffinity() {
   try {
     const digest = JSON.parse(readFileSync(join(CACHE, 'digest.json'), 'utf8'));
-    const pairs = new Map();
+    // Two edge types (user direction): big stories genuinely happen — a
+    // GTA-scale event synchronises every gaming/tech source, and that's exactly
+    // when co-scanning pays. So:
+    //   coverage edge — size-weighted shared-cluster mass: a shared 2-3-story
+    //     cluster is strong routine-overlap evidence; each pair inside a
+    //     200-story mega-cluster is weak evidence (they may be transitively
+    //     chained rather than editorially aligned). Weight 1/log2(size+1).
+    //   big-event edge — unweighted co-occurrence inside genuinely large
+    //     clusters (>= BIG_EVENT_MIN stories): rare but real synchronisation.
+    const BIG_EVENT_MIN = 15;
+    const coveragePairs = new Map();
+    const bigEventPairs = new Map();
     const soloCounts = new Map();
     let multiSourceClusters = 0;
+    let bigEventClusters = 0;
 
     for (const cluster of digest.clusters || []) {
       const hosts = [...new Set((cluster.stories || []).map((s) => hostOf(s.url)).filter(Boolean))].sort();
@@ -169,24 +182,31 @@ function extractAffinity() {
         continue;
       }
       multiSourceClusters++;
+      const size = (cluster.stories || []).length;
+      const weight = 1 / Math.log2(size + 1);
+      const isBigEvent = size >= BIG_EVENT_MIN;
+      if (isBigEvent) bigEventClusters++;
       for (let i = 0; i < hosts.length; i++) {
         for (let j = i + 1; j < hosts.length; j++) {
           const key = `${hosts[i]}|${hosts[j]}`;
-          pairs.set(key, (pairs.get(key) || 0) + 1);
+          coveragePairs.set(key, (coveragePairs.get(key) || 0) + weight);
+          if (isBigEvent) bigEventPairs.set(key, (bigEventPairs.get(key) || 0) + 1);
         }
       }
     }
 
-    const entries = [...pairs.entries()]
-      .map(([key, count]) => {
+    const entries = [...coveragePairs.entries()]
+      .map(([key, weighted]) => {
         const [a, b] = key.split('|');
-        return { a, b, sharedClusters: count };
+        return { a, b, coverageWeight: +weighted.toFixed(2), bigEventCooccurrence: bigEventPairs.get(key) || 0 };
       })
-      .sort((x, y) => y.sharedClusters - x.sharedClusters);
+      .sort((x, y) => y.coverageWeight - x.coverageWeight);
 
     const payload = {
       generatedAt: formatUtc(new Date()),
       multiSourceClusters,
+      bigEventClusters,
+      bigEventMinStories: BIG_EVENT_MIN,
       pairCount: entries.length,
       pairs: entries,
       soloClusterCounts: Object.fromEntries(soloCounts),
@@ -201,6 +221,10 @@ function extractAffinity() {
 
 function main() {
   rmSync(join(OUT_DIR, 'news'), { recursive: true, force: true });
+
+  // Feed inventory — the fetchable pool, single source of truth is fetch-rss.js
+  mkdirSync(OUT_DIR, { recursive: true });
+  writeFileSync(join(OUT_DIR, 'feed-inventory.json'), JSON.stringify(feedInventory(), null, 1));
 
   const news = extractNews();
   const affinity = extractAffinity();

@@ -36,6 +36,9 @@
  *   selectFeedsToCheck(feeds, options?)   // budget-aware queue slice
  *
  * Node 18+. ESM: import { scoreFeedCheckPriority } from './feed-check-priority.mjs'
+ *
+ * NEWS ADAPTATION: internal phase-analysis functions additionally exported
+ * (see git diff vs upstream verbatim copy) for sub-daily publication-clock profiling.
  */
 
 import { fileURLToPath } from 'url';
@@ -132,7 +135,7 @@ export function parseDate(value) {
   return parseInstant(value);
 }
 
-function normalizeEpisodes(episodes) {
+export function normalizeEpisodes(episodes) {
   const seen = new Set();
   const items = [];
   for (const ep of episodes || []) {
@@ -159,7 +162,7 @@ function episodeGapsMs(items) {
 }
 
 
-function trendWindowItems(items, {
+export function trendWindowItems(items, {
   minItems = 18,
   maxItems = 180,
   maxSpanDays = 365 * 3,
@@ -252,7 +255,7 @@ function resample(values, size) {
   return out;
 }
 
-function secondsOfDay(date) {
+export function secondsOfDay(date) {
   return date.getUTCHours() * 3600 + date.getUTCMinutes() * 60 + date.getUTCSeconds();
 }
 
@@ -260,12 +263,12 @@ function weekdayName(index) {
   return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][index];
 }
 
-function circularDistance(a, b, period) {
+export function circularDistance(a, b, period) {
   const raw = Math.abs(a - b) % period;
   return Math.min(raw, period - raw);
 }
 
-function circularMean(values, period) {
+export function circularMean(values, period) {
   if (!values.length || period <= 0) return 0;
   let x = 0;
   let y = 0;
@@ -821,7 +824,7 @@ function inactiveThresholdDays(gapStats) {
 }
 
 
-function activeGapDistribution(items) {
+export function activeGapDistribution(items) {
   const recent = trendWindowItems(items, { minItems: 18, maxItems: 180, maxSpanDays: 365 * 3 });
   const latestTrendDate = recent[recent.length - 1]?.date || items[items.length - 1]?.date;
   const gaps = [];
@@ -895,7 +898,7 @@ function activeGapDistribution(items) {
   };
 }
 
-function releaseTimeDistribution(items, cadenceMs) {
+export function releaseTimeDistribution(items, cadenceMs) {
   const recent = trendWindowItems(items, { minItems: 18, maxItems: 180, maxSpanDays: 365 * 3 });
   const seconds = recent.map((item) => secondsOfDay(item.date));
   if (!seconds.length) return { secondOfDay: 0, spreadSeconds: 12 * 3600, confidence: 0 };
@@ -967,7 +970,7 @@ function chooseEventCycleMs({ model, distribution }) {
   return 0;
 }
 
-function cyclePhaseClusters(events, cycleMs, anchorMs, asOfMs) {
+export function cyclePhaseClusters(events, cycleMs, anchorMs, asOfMs) {
   if (!events.length || cycleMs <= 0) return { clusters: [], completedCycleCount: 0, expectedEventsPerCycle: 1 };
 
   const byCycle = new Map();
