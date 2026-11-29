@@ -1,0 +1,2353 @@
+# International newspaper section tree
+
+Taxonomy version: **1.0.0**  
+Research snapshot: **2026-11-29**  
+Nodes: **366** (34 primary section roots, 3 overlay-only roots; 3 levels maximum).
+
+## Structure and classification semantics
+
+- Root sections `01`–`34` are primary editorial destinations, ordered as a newspaper-style reading sequence.
+- `00` is a front-page/prominence overlay. It does not replace the subject section.
+- `35` is a digital/multimedia distribution overlay; `36` is commercial-status metadata; `37` is article-form metadata. These are non-exclusive.
+- Every node has a watchlist divided into publisher section labels, distinctive phrases, supporting keywords and foreign-language labels.
+- The hierarchy is a normalised synthesis of the international broadsheet, online-edition and tabloid survey supplied in the conversation. It is not claimed to be the exact sequence of any one title.
+
+## Matching semantics
+
+| Watchlist tier | Intended use | Relative strength |
+|---|---|---:|
+| Section labels | Source-provided section/category metadata and menu/RSS labels | Highest |
+| Phrases | Distinctive multiword phrases in headline, standfirst, tags or text | High |
+| Keywords | Supporting terms; broad words require context or multiple matches | Low |
+| Foreign labels | Common translated/non-English section labels | High when source metadata matches |
+
+A primary story assignment is one most-specific leaf (or deepest available node). Secondary subjects are retained as cross-tags. Geography, article form, prominence, temporal status, distribution format, source type and commercial status are separate dimensions.
+
+## Ordered tree and node watchlists
+
+- **00 · Front page & news agenda** `[OVERLAY ONLY]`
+  - Scope: Editorial prominence overlay: lead stories, headlines and selected stories drawn from any subject section. Not a mutually exclusive primary subject.
+  - Section labels: `Front Page`, `Top Stories`, `Lead Stories`, `Headlines`, `Breaking News`, `Editor's Picks`, `Most Read`, `The Big Story`, `A la une`, `The Big Read`
+  - Phrases: `story of the day`, `developing story`, `latest headlines`, `top headlines`, `lead story`, `main story`, `breaking news`, `editor's choice`, `special coverage`, `live updates`
+  - Keywords: `headline`, `lead`, `top story`, `breaking`, `exclusive`, `developing`, `urgent`, `live`
+  - Foreign labels: `À la une`, `La Une`, `Titelseite`, `Capa`, `Sobrecapa`, `Aftonbladet Direkt`
+- **01 · National & domestic news** `[PRIMARY]`
+  - Scope: Domestic affairs of a country: government, politics, elections, national institutions and public policy.
+  - Section labels: `National News`, `Domestic News`, `Home News`, `Country News`, `Politics`, `Inland`, `Bansa`, `España`, `India News`
+  - Phrases: `national news`, `domestic affairs`, `home affairs`, `government policy`, `national politics`, `public administration`
+  - Keywords: `national`, `domestic`, `government`, `politics`, `parliament`, `election`, `public policy`, `state affairs`
+  - Foreign labels: `Inland`, `Politik`, `Politique`, `Política`, `Politica`, `España`, `India`, `Bansa`
+  - Related section IDs: 02, 03, 04, 05, 07, 15, 16
+  - Routing: Use for domestic political actors, government action and national public policy. When the story is principally about a court case, crime, company, school, hospital or military operation, use that specialist desk and retain politics as a topic tag.
+  - **01.01 · Politics & government** `[PRIMARY]`
+    - Scope: National political institutions, parties, leaders and government activity.
+    - Section labels: `Politics`, `Political News`, `Government`, `National Politics`, `Inland`, `Politik`, `Politica`, `Política`, `Bansa`
+    - Phrases: `prime minister`, `president's office`, `head of government`, `cabinet reshuffle`, `government minister`, `parliament vote`, `house of representatives`, `house of commons`, `national assembly`, `senate vote`, `political party`, `opposition leader`, `coalition government`, `public administration`
+    - Keywords: `prime minister`, `president`, `cabinet`, `minister`, `parliament`, `congress`, `senate`, `assembly`, `MP`, `legislature`, `government`, `opposition`, `coalition`, `politician`, `political party`, `policy minister`
+    - Foreign labels: `Politik`, `Politique`, `Política`, `Politica`, `Inland`, `Bansa`, `Política nacional`
+    - **01.01.01 · Executive & cabinet** `[PRIMARY]`
+      - Scope: Heads of state or government, cabinet ministers, ministries and executive decisions.
+      - Section labels: `Government`, `Cabinet`, `Executive`
+      - Phrases: `prime minister`, `president`, `cabinet minister`, `ministerial appointment`, `government reshuffle`, `state of the union`
+      - Keywords: `prime minister`, `president`, `cabinet`, `minister`, `ministry`, `executive`, `secretary of state`, `chancellor`
+      - Foreign labels: —
+    - **01.01.02 · Parliament & legislature** `[PRIMARY]`
+      - Scope: Legislative chambers, MPs, bills, votes, committees and parliamentary procedure.
+      - Section labels: `Parliament`, `Congress`, `Legislature`
+      - Phrases: `parliamentary debate`, `bill passes`, `committee hearing`, `confidence vote`, `question time`, `legislative session`
+      - Keywords: `parliament`, `congress`, `senate`, `house`, `assembly`, `MP`, `lawmaker`, `legislator`, `bill`, `amendment`, `committee`, `filibuster`
+      - Foreign labels: —
+    - **01.01.03 · Parties, politicians & political movements** `[PRIMARY]`
+      - Scope: Political parties, candidates, party leadership, campaigns outside election periods and movements.
+      - Section labels: `Political Parties`, `Politicians`, `Party Politics`
+      - Phrases: `party leadership contest`, `opposition party`, `party conference`, `leadership election`, `political movement`
+      - Keywords: `political party`, `party leader`, `opposition`, `conservative`, `liberal`, `labour party`, `social democratic`, `green party`, `nationalist party`, `campaign`
+      - Foreign labels: —
+    - **01.01.04 · Constitution & state institutions** `[PRIMARY]`
+      - Scope: Constitutional arrangements, monarchy/republic, presidency, federalism, constitutional courts and state institutions.
+      - Section labels: `Constitution`, `State Institutions`, `Constitutional Affairs`
+      - Phrases: `constitutional reform`, `head of state`, `constitutional court`, `federal government`, `devolution settlement`
+      - Keywords: `constitution`, `constitutional`, `monarchy`, `republic`, `federalism`, `federal`, `devolution`, `state institution`, `head of state`
+      - Foreign labels: —
+  - **01.02 · Elections & referendums** `[PRIMARY]`
+    - Scope: Election campaigns, voting, electoral administration, referendums and results.
+    - Section labels: `Elections`, `Election News`, `Referendums`, `Vote`
+    - Phrases: `general election`, `presidential election`, `local election`, `election campaign`, `election results`, `polling station`, `voter turnout`, `electoral commission`, `referendum result`, `by-election`
+    - Keywords: `election`, `electoral`, `vote`, `voter`, `ballot`, `polling`, `candidate`, `constituency`, `referendum`, `by-election`, `runoff`, `primary`, `caucus`
+    - Foreign labels: —
+    - **01.02.01 · Campaigns & candidates** `[PRIMARY]`
+      - Scope: Candidates, campaigning, party platforms, polling and election strategy.
+      - Section labels: `Campaign Trail`, `Election Campaign`
+      - Phrases: `campaign launch`, `candidate nomination`, `party manifesto`, `election polling`, `campaign rally`
+      - Keywords: `candidate`, `campaign`, `manifesto`, `polling`, `poll`, `rally`, `canvassing`, `campaign trail`
+      - Foreign labels: —
+    - **01.02.02 · Voting, results & electoral systems** `[PRIMARY]`
+      - Scope: Ballots, turnout, counting, constituencies, voting systems and election outcomes.
+      - Section labels: `Election Results`, `Voting`
+      - Phrases: `vote count`, `votes counted`, `turnout figures`, `electoral system`, `proportional representation`, `constituency results`
+      - Keywords: `ballot`, `turnout`, `vote count`, `result`, `constituency`, `electoral system`, `proportional representation`, `first past the post`
+      - Foreign labels: —
+    - **01.02.03 · Referendums & constitutional votes** `[PRIMARY]`
+      - Scope: Referendums and major public ballots on constitutional or policy questions.
+      - Section labels: `Referendum`
+      - Phrases: `referendum campaign`, `referendum vote`, `referendum result`, `constitutional referendum`
+      - Keywords: `referendum`, `plebiscite`, `public ballot`, `popular vote`
+      - Foreign labels: —
+  - **01.03 · Public policy & national administration** `[PRIMARY]`
+    - Scope: Domestic government policy, public spending and national public-service decisions.
+    - Section labels: `Public Policy`, `Policy`, `Public Services`, `National Affairs`
+    - Phrases: `public policy`, `government spending`, `public sector reform`, `state budget`, `national strategy`, `public service reform`
+    - Keywords: `public policy`, `public services`, `public spending`, `national strategy`, `government programme`, `welfare policy`, `housing policy`, `health policy`, `education policy`, `transport policy`, `immigration policy`
+    - Foreign labels: —
+    - **01.03.01 · Budgets, taxation & public spending** `[PRIMARY]`
+      - Scope: National budgets, fiscal policy, government expenditure, taxes and public debt.
+      - Section labels: `Budget`, `National Budget`, `Tax Policy`
+      - Phrases: `annual budget`, `finance bill`, `government spending plan`, `public debt`, `tax reform`, `fiscal statement`
+      - Keywords: `budget`, `tax`, `taxation`, `treasury`, `fiscal`, `deficit`, `public debt`, `government spending`, `expenditure`, `appropriation`
+      - Foreign labels: —
+    - **01.03.02 · Welfare, pensions & social protection policy** `[PRIMARY]`
+      - Scope: State benefits, social security, public pensions, welfare systems and benefit changes.
+      - Section labels: `Welfare`, `Social Security`, `Pensions Policy`
+      - Phrases: `benefit payments`, `social security reform`, `pension age`, `welfare reform`
+      - Keywords: `welfare`, `benefits`, `social security`, `state pension`, `pension age`, `unemployment benefit`, `disability benefit`, `child benefit`
+      - Foreign labels: —
+    - **01.03.03 · Public services & infrastructure policy** `[PRIMARY]`
+      - Scope: Government decisions about public services, public infrastructure and essential service provision.
+      - Section labels: `Public Services`, `Infrastructure Policy`
+      - Phrases: `public service delivery`, `infrastructure investment`, `national infrastructure plan`
+      - Keywords: `public services`, `infrastructure`, `public sector`, `roads programme`, `rail investment`, `water services`, `utilities regulation`
+      - Foreign labels: —
+  - **01.04 · National security & civil protection** `[PRIMARY]`
+    - Scope: Domestic security, intelligence, counter-terrorism, emergency services and national resilience.
+    - Section labels: `National Security`, `Security`, `Counter Terrorism`, `Civil Protection`
+    - Phrases: `national security threat`, `counter-terrorism operation`, `intelligence agency`, `homeland security`, `civil defence`, `security alert`
+    - Keywords: `national security`, `intelligence`, `counterterrorism`, `counter-terrorism`, `terror threat`, `homeland security`, `civil defence`, `emergency services`, `national resilience`
+    - Foreign labels: —
+    - **01.04.01 · Intelligence & counter-terrorism** `[PRIMARY]`
+      - Scope: Domestic intelligence services, espionage cases, counter-terror operations and threat assessments.
+      - Section labels: `Intelligence`, `Counterterrorism`
+      - Phrases: `intelligence agency`, `security service`, `counter-terror operation`, `terror threat level`
+      - Keywords: `intelligence service`, `spy agency`, `espionage`, `counterterrorism`, `terrorism threat`, `security service`, `MI5`, `FBI`, `domestic intelligence`
+      - Foreign labels: —
+    - **01.04.02 · Emergency services & civil defence** `[PRIMARY]`
+      - Scope: Police, fire, ambulance, civil defence, disaster readiness and public emergency response.
+      - Section labels: `Emergency Services`, `Civil Defence`
+      - Phrases: `fire and rescue service`, `ambulance service`, `emergency response`, `civil defence exercise`
+      - Keywords: `police service`, `fire service`, `ambulance`, `rescue service`, `civil defence`, `emergency response`, `first responders`
+      - Foreign labels: —
+- **02 · World & international affairs** `[PRIMARY]`
+  - Scope: Foreign affairs, global politics, diplomacy, conflict, international institutions, countries and humanitarian developments.
+  - Section labels: `World`, `International`, `Foreign Affairs`, `Esteri`, `Internacional`, `Ausland`, `Mundo`
+  - Phrases: `international relations`, `global affairs`, `foreign affairs`, `around the world`, `world news`
+  - Keywords: `world`, `international`, `foreign`, `overseas`, `global`, `diplomacy`, `geopolitics`, `conflict`, `war`
+  - Foreign labels: `Esteri`, `Internacional`, `Ausland`, `Mundo`, `Internacional`
+  - Related section IDs: 01, 03, 04, 13, 16, 28
+  - Routing: Use for events and institutions outside the publication's home country, international relations and cross-border developments. A foreign country story can still be filed under a specialist subject desk if its editorial focus is, for example, markets, sport or science.
+  - **02.01 · International politics & diplomacy** `[PRIMARY]`
+    - Scope: Foreign governments, international political relations, diplomacy and bilateral affairs.
+    - Section labels: `World Politics`, `International Politics`, `Foreign Affairs`, `Diplomacy`, `Esteri`, `Internacional`
+    - Phrases: `foreign minister`, `summit meeting`, `bilateral talks`, `diplomatic relations`, `international agreement`, `peace talks`, `foreign policy`
+    - Keywords: `foreign minister`, `diplomacy`, `diplomatic`, `summit`, `embassy`, `ambassador`, `foreign policy`, `bilateral`, `multilateral`, `state visit`, `geopolitics`
+    - Foreign labels: —
+    - **02.01.01 · Foreign governments & elections** `[PRIMARY]`
+      - Scope: Domestic politics and elections in countries other than the publication's home country.
+      - Section labels: `Foreign Politics`, `Overseas Elections`
+      - Phrases: `foreign election`, `presidential vote in`, `parliamentary election in`, `government coalition in`
+      - Keywords: `foreign government`, `overseas election`, `foreign president`, `foreign prime minister`, `ruling party`, `opposition party`
+      - Foreign labels: —
+    - **02.01.02 · Diplomacy & international relations** `[PRIMARY]`
+      - Scope: Embassies, treaties, state visits, bilateral relations and diplomatic crises.
+      - Section labels: `Diplomacy`, `International Relations`
+      - Phrases: `diplomatic talks`, `foreign ministers meet`, `bilateral relations`, `diplomatic row`, `state visit`
+      - Keywords: `diplomacy`, `embassy`, `ambassador`, `treaty`, `foreign relations`, `bilateral`, `sanctions`, `diplomatic`
+      - Foreign labels: —
+    - **02.01.03 · International organisations & multilateral affairs** `[PRIMARY]`
+      - Scope: UN, EU, NATO, G7, G20, regional blocs and multilateral institutions.
+      - Section labels: `International Organisations`, `Multilateral Affairs`
+      - Phrases: `United Nations Security Council`, `European Council meeting`, `G7 summit`, `G20 summit`, `NATO summit`
+      - Keywords: `United Nations`, `UN`, `European Union`, `EU`, `NATO`, `G7`, `G20`, `African Union`, `ASEAN`, `OAS`, `WTO`, `IMF`, `World Bank`, `WHO`
+      - Foreign labels: —
+  - **02.02 · War, conflict & peace** `[PRIMARY]`
+    - Scope: Armed conflicts, invasions, military operations, ceasefires, peace processes and post-conflict affairs.
+    - Section labels: `War`, `Conflict`, `Armed Conflict`, `Peace`
+    - Phrases: `armed conflict`, `military offensive`, `ceasefire agreement`, `peace negotiations`, `invasion`, `air strikes`, `front line`
+    - Keywords: `war`, `conflict`, `invasion`, `offensive`, `ceasefire`, `peace talks`, `peace deal`, `battle`, `airstrike`, `shelling`, `occupation`, `frontline`, `front line`
+    - Foreign labels: —
+    - **02.02.01 · Active conflicts & military operations** `[PRIMARY]`
+      - Scope: Current wars, battles, airstrikes, ground offensives, occupation and military operations.
+      - Section labels: `War`, `Conflict Updates`
+      - Phrases: `military offensive`, `ground invasion`, `air strikes`, `front line fighting`, `missile attack`
+      - Keywords: `war`, `battle`, `offensive`, `invasion`, `airstrike`, `missile strike`, `shelling`, `troops`, `frontline`, `occupation`
+      - Foreign labels: —
+    - **02.02.02 · Peace processes, ceasefires & reconstruction** `[PRIMARY]`
+      - Scope: Negotiations, ceasefires, peacekeeping, reconstruction and post-war settlement.
+      - Section labels: `Peace Process`, `Peacekeeping`, `Reconstruction`
+      - Phrases: `peace agreement`, `ceasefire deal`, `peacekeeping mission`, `post-war reconstruction`
+      - Keywords: `peace process`, `ceasefire`, `peacekeeping`, `reconstruction`, `reconciliation`, `post-conflict`, `peace agreement`
+      - Foreign labels: —
+  - **02.03 · International regions & countries** `[PRIMARY]`
+    - Scope: Reporting organised by foreign geographical region or country.
+    - Section labels: `Africa`, `Asia Pacific`, `Europe`, `Americas`, `Middle East`, `Latin America`, `Oceania`, `World Regions`
+    - Phrases: `across the region`, `regional leaders`, `country profile`, `regional affairs`
+    - Keywords: `Africa`, `Asia`, `Asia-Pacific`, `Europe`, `European`, `Americas`, `North America`, `Latin America`, `South America`, `Middle East`, `MENA`, `Oceania`, `Caribbean`, `Central Asia`, `Southeast Asia`, `South Asia`
+    - Foreign labels: —
+    - **02.03.01 · Africa** `[PRIMARY]`
+      - Scope: African countries, politics, conflicts, economies and societies.
+      - Section labels: `Africa`, `African News`
+      - Phrases: `across Africa`, `African Union`
+      - Keywords: `Africa`, `African`, `Sub-Saharan Africa`, `North Africa`, `West Africa`, `East Africa`, `Central Africa`, `Southern Africa`
+      - Foreign labels: —
+    - **02.03.02 · Asia & Pacific** `[PRIMARY]`
+      - Scope: East, South, Southeast and Central Asia, Australia, New Zealand and Pacific nations.
+      - Section labels: `Asia`, `Asia Pacific`, `Asia-Pacific`
+      - Phrases: `Asia Pacific region`, `Indo-Pacific`
+      - Keywords: `Asia`, `Asia-Pacific`, `East Asia`, `South Asia`, `Southeast Asia`, `Central Asia`, `Indo-Pacific`, `Pacific Islands`, `Australia`, `New Zealand`
+      - Foreign labels: —
+    - **02.03.03 · Europe** `[PRIMARY]`
+      - Scope: European countries and regional European affairs.
+      - Section labels: `Europe`, `European News`
+      - Phrases: `across Europe`, `European leaders`
+      - Keywords: `Europe`, `European`, `EU member states`, `Balkans`, `Nordic countries`, `Scandinavia`, `Eastern Europe`, `Western Europe`
+      - Foreign labels: —
+    - **02.03.04 · Americas** `[PRIMARY]`
+      - Scope: United States, Canada, Latin America, Caribbean and wider Americas.
+      - Section labels: `Americas`, `North America`, `Latin America`
+      - Phrases: `across Latin America`, `North American affairs`
+      - Keywords: `Americas`, `North America`, `United States`, `US`, `Canada`, `Latin America`, `South America`, `Central America`, `Caribbean`
+      - Foreign labels: —
+    - **02.03.05 · Middle East & North Africa** `[PRIMARY]`
+      - Scope: Middle Eastern and North African countries and regional affairs.
+      - Section labels: `Middle East`, `MENA`
+      - Phrases: `Middle East crisis`, `Gulf states`
+      - Keywords: `Middle East`, `MENA`, `Gulf`, `Gulf states`, `Levant`, `Arab world`, `North Africa`, `Maghreb`
+      - Foreign labels: —
+  - **02.04 · International development & humanitarian affairs** `[PRIMARY]`
+    - Scope: Foreign aid, humanitarian relief, development, migration crises and global inequality.
+    - Section labels: `Development`, `Humanitarian`, `Aid`, `Global Development`
+    - Phrases: `humanitarian crisis`, `foreign aid`, `development assistance`, `refugee emergency`
+    - Keywords: `humanitarian`, `aid`, `development`, `foreign assistance`, `relief effort`, `refugee crisis`, `displacement`, `food insecurity`, `global poverty`
+    - Foreign labels: —
+    - **02.04.01 · Humanitarian emergencies & relief** `[PRIMARY]`
+      - Scope: International relief operations, refugee emergencies and humanitarian crises.
+      - Section labels: `Humanitarian Crisis`, `Aid Emergency`
+      - Phrases: `humanitarian emergency`, `relief operation`, `refugee emergency`
+      - Keywords: `humanitarian`, `relief`, `emergency aid`, `displaced people`, `refugees`, `refugee camp`, `food aid`
+      - Foreign labels: —
+    - **02.04.02 · Development, poverty & global inequality** `[PRIMARY]`
+      - Scope: Development policy, poverty reduction, global health and international development goals.
+      - Section labels: `Development`, `Global Poverty`
+      - Phrases: `poverty reduction`, `development programme`, `sustainable development goals`
+      - Keywords: `development aid`, `poverty`, `global inequality`, `SDGs`, `sustainable development`, `development finance`
+      - Foreign labels: —
+- **03 · Local & regional news** `[PRIMARY]`
+  - Scope: Geographically bounded reporting about cities, municipalities, regions, states, provinces, counties and communities.
+  - Section labels: `Local`, `Regional`, `Metro`, `City`, `Counties`, `States`, `Provinces`, `Cities`, `Chronik`, `Cronache`
+  - Phrases: `local news`, `regional news`, `community news`, `city news`, `county news`, `municipal affairs`
+  - Keywords: `local`, `regional`, `metro`, `city`, `town`, `county`, `province`, `state`, `municipal`, `community`
+  - Foreign labels: `Metro`, `Cronache`, `Chronik`, `Local`, `Regional`
+  - Related section IDs: 01, 04, 05, 14, 15, 22, 25
+  - Routing: Geography is the defining lens. Use only when local or regional relevance is central; attach the issue's subject as a secondary topic.
+  - **03.01 · Cities & metropolitan news** `[PRIMARY]`
+    - Scope: City-level news, metropolitan affairs and urban local reporting.
+    - Section labels: `Metro`, `City News`, `Cities`, `Local News`, `Cronaca`, `Metro`
+    - Phrases: `city council meeting`, `city centre`, `metropolitan area`, `local residents`
+    - Keywords: `city`, `metro`, `metropolitan`, `borough`, `district`, `town`, `city hall`, `urban`
+    - Foreign labels: —
+    - **03.01.01 · Capital cities** `[PRIMARY]`
+      - Scope: Capital city government, civic affairs, services and urban developments.
+      - Section labels: `Capital`, `Capital City`
+      - Phrases: `capital city`, `capital region`
+      - Keywords: `capital`, `city hall`, `metropolitan government`
+      - Foreign labels: —
+    - **03.01.02 · Other cities & towns** `[PRIMARY]`
+      - Scope: Local reporting from cities, towns and municipalities.
+      - Section labels: `City`, `Town`, `Local`
+      - Phrases: `town council`, `city council`, `municipal area`
+      - Keywords: `city`, `town`, `municipality`, `local council`, `borough`, `district`
+      - Foreign labels: —
+  - **03.02 · States, provinces & regions** `[PRIMARY]`
+    - Scope: Subnational regions, states, provinces, counties and regional administrations.
+    - Section labels: `Regional`, `State News`, `Provincial`, `Counties`, `Rhein-Main`
+    - Phrases: `regional government`, `state parliament`, `provincial government`, `county council`
+    - Keywords: `state`, `province`, `provincial`, `county`, `region`, `regional`, `governor`, `regional assembly`
+    - Foreign labels: —
+    - **03.02.01 · States & provinces** `[PRIMARY]`
+      - Scope: State/provincial government, legislation and regional affairs.
+      - Section labels: `States`, `Provinces`
+      - Phrases: `state government`, `provincial legislature`
+      - Keywords: `state government`, `province`, `provincial`, `state parliament`, `governor`
+      - Foreign labels: —
+    - **03.02.02 · Counties, districts & rural regions** `[PRIMARY]`
+      - Scope: County, district and rural local affairs.
+      - Section labels: `Counties`, `Districts`, `Rural News`
+      - Phrases: `county council`, `district council`, `rural district`
+      - Keywords: `county`, `district`, `shire`, `rural county`, `county council`
+      - Foreign labels: —
+  - **03.03 · Community & neighbourhood** `[PRIMARY]`
+    - Scope: Neighbourhood developments, local community organisations, schools, residents and civic events.
+    - Section labels: `Community`, `Neighbourhood`, `Local Living`
+    - Phrases: `community meeting`, `residents association`, `neighbourhood group`, `local fundraiser`
+    - Keywords: `community`, `neighbourhood`, `neighborhood`, `residents`, `local groups`, `civic`
+    - Foreign labels: —
+  - **03.04 · Local institutions & services** `[PRIMARY]`
+    - Scope: Local authorities, schools, hospitals, policing, transport, utilities and public services.
+    - Section labels: `Local Government`, `Council`, `Local Services`
+    - Phrases: `local authority`, `municipal council`, `local services`, `city services`
+    - Keywords: `local authority`, `council`, `municipal`, `local government`, `local services`, `city services`
+    - Foreign labels: —
+- **04 · Crime, courts & justice** `[PRIMARY]`
+  - Scope: Criminality, policing, judicial proceedings, legal institutions, prisons and law reform.
+  - Section labels: `Crime`, `Courts`, `Justice`, `Police`, `Law`, `Faits divers`, `Crime Desk`
+  - Phrases: `police investigation`, `court ruling`, `criminal trial`, `legal challenge`, `prison sentence`, `crime statistics`
+  - Keywords: `crime`, `police`, `court`, `justice`, `law`, `trial`, `judge`, `prison`, `fraud`, `murder`, `arrest`
+  - Foreign labels: `Faits divers`, `Cronaca`, `Chronik`
+  - Related section IDs: 01, 02, 05, 16, 31
+  - Routing: Use when the central event is a crime, police action, prosecution, court ruling, sentence or legal dispute. Legislation and policy debates belong under Politics unless the legal system itself is the subject.
+  - **04.01 · Police & crime** `[PRIMARY]`
+    - Scope: Criminal incidents, policing, investigations, arrests and crime trends.
+    - Section labels: `Crime`, `Police`, `Faits divers`, `Crime Desk`, `Police Metro`
+    - Phrases: `police investigation`, `suspect arrested`, `crime investigation`, `police appeal`, `criminal gang`, `homicide investigation`
+    - Keywords: `crime`, `police`, `arrest`, `suspect`, `homicide`, `murder`, `robbery`, `burglary`, `assault`, `fraud`, `theft`, `gang`, `shooting`, `stabbing`
+    - Foreign labels: —
+    - **04.01.01 · Violent & organised crime** `[PRIMARY]`
+      - Scope: Murder, assault, gang crime, organised crime, trafficking and violent incidents.
+      - Section labels: `Violent Crime`, `Organised Crime`, `True Crime`
+      - Phrases: `organised crime network`, `gang-related violence`, `murder investigation`, `human trafficking ring`
+      - Keywords: `murder`, `homicide`, `assault`, `shooting`, `stabbing`, `gang`, `organised crime`, `organized crime`, `trafficking`, `kidnapping`
+      - Foreign labels: —
+    - **04.01.02 · Property, financial & cybercrime** `[PRIMARY]`
+      - Scope: Theft, burglary, scams, fraud, embezzlement, cybercrime and financial criminality.
+      - Section labels: `Fraud`, `Cybercrime`, `Scams`
+      - Phrases: `investment scam`, `online fraud`, `identity theft`, `burglary ring`, `credit card fraud`
+      - Keywords: `fraud`, `scam`, `theft`, `burglary`, `robbery`, `embezzlement`, `money laundering`, `identity theft`, `cybercrime`
+      - Foreign labels: —
+    - **04.01.03 · Police, investigations & policing policy** `[PRIMARY]`
+      - Scope: Police forces, policing practices, misconduct, recruitment, operations and police policy.
+      - Section labels: `Police`, `Policing`, `Law Enforcement`
+      - Phrases: `police misconduct`, `police operation`, `police watchdog`, `police force`
+      - Keywords: `police force`, `policing`, `law enforcement`, `officer`, `detective`, `police watchdog`, `police misconduct`
+      - Foreign labels: —
+  - **04.02 · Courts, trials & criminal cases** `[PRIMARY]`
+    - Scope: Court proceedings, criminal trials, verdicts, sentencing and appeals.
+    - Section labels: `Courts`, `Trials`, `Court News`, `Justice`
+    - Phrases: `high court ruling`, `court hearing`, `jury verdict`, `sentencing hearing`, `criminal trial`
+    - Keywords: `court`, `trial`, `judge`, `jury`, `verdict`, `sentencing`, `prosecution`, `defendant`, `appeal`, `conviction`, `acquittal`
+    - Foreign labels: —
+    - **04.02.01 · Criminal trials & sentencing** `[PRIMARY]`
+      - Scope: Criminal prosecutions, trials, verdicts, convictions, acquittals and sentences.
+      - Section labels: `Criminal Courts`, `Trial`
+      - Phrases: `found guilty`, `found not guilty`, `jury returns verdict`, `sentenced to prison`
+      - Keywords: `trial`, `verdict`, `convicted`, `acquitted`, `sentenced`, `prosecution`, `defendant`, `jury`, `guilty`, `not guilty`
+      - Foreign labels: —
+    - **04.02.02 · Civil courts & litigation** `[PRIMARY]`
+      - Scope: Civil lawsuits, commercial disputes, family courts, damages and civil judgements.
+      - Section labels: `Civil Courts`, `Litigation`
+      - Phrases: `files lawsuit`, `court orders damages`, `civil litigation`, `legal dispute`
+      - Keywords: `lawsuit`, `litigation`, `civil court`, `damages`, `claimant`, `court order`, `injunction`, `settlement`
+      - Foreign labels: —
+    - **04.02.03 · Appeals, supreme & constitutional courts** `[PRIMARY]`
+      - Scope: Appeal decisions, supreme courts, constitutional courts and judicial review.
+      - Section labels: `Supreme Court`, `Appeals Court`, `Constitutional Court`
+      - Phrases: `supreme court ruling`, `court of appeal`, `judicial review`, `constitutional court decision`
+      - Keywords: `supreme court`, `appeal court`, `court of appeal`, `constitutional court`, `judicial review`, `appeal ruling`
+      - Foreign labels: —
+  - **04.03 · Law, legislation & legal system** `[PRIMARY]`
+    - Scope: Law reform, legislation, legal institutions, lawyers, rights and justice administration.
+    - Section labels: `Law`, `Legal Affairs`, `Legal News`
+    - Phrases: `new law comes into force`, `legal challenge`, `law reform`, `legal system`
+    - Keywords: `law`, `legislation`, `legal`, `lawyer`, `solicitor`, `barrister`, `attorney`, `rights`, `legal challenge`, `law reform`
+    - Foreign labels: —
+    - **04.03.01 · Legislation & law reform** `[PRIMARY]`
+      - Scope: New laws, statutory amendments, legal reforms and regulatory legislation.
+      - Section labels: `Legislation`, `Law Reform`
+      - Phrases: `new legislation`, `law reform bill`, `legal amendment`, `statute comes into force`
+      - Keywords: `legislation`, `statute`, `bill`, `law reform`, `legal amendment`, `regulation`
+      - Foreign labels: —
+    - **04.03.02 · Legal profession & justice institutions** `[PRIMARY]`
+      - Scope: Judges, lawyers, prosecutors, courts administration and legal professional bodies.
+      - Section labels: `Legal Profession`, `Justice System`
+      - Phrases: `bar association`, `law society`, `judicial appointment`
+      - Keywords: `judge`, `lawyer`, `attorney`, `solicitor`, `barrister`, `prosecutor`, `bar association`, `law society`
+      - Foreign labels: —
+    - **04.03.03 · Prisons, punishment & rehabilitation** `[PRIMARY]`
+      - Scope: Prisons, incarceration, parole, probation, correctional services and rehabilitation.
+      - Section labels: `Prisons`, `Corrections`, `Penal System`
+      - Phrases: `prison sentence`, `parole hearing`, `prison service`, `correctional facility`
+      - Keywords: `prison`, `jail`, `inmate`, `prisoner`, `parole`, `probation`, `corrections`, `rehabilitation`, `incarceration`
+      - Foreign labels: —
+- **05 · Society & social affairs** `[PRIMARY]`
+  - Scope: Social conditions, demographics, family, migration, identity, labour relations and public life.
+  - Section labels: `Society`, `Social Affairs`, `Cotidiano`, `Société`, `Società`, `Life`, `Real Life`
+  - Phrases: `social change`, `public life`, `family life`, `social issues`, `living standards`
+  - Keywords: `society`, `social`, `family`, `population`, `demographic`, `migration`, `refugee`, `inequality`, `identity`, `community`
+  - Foreign labels: `Société`, `Società`, `Cotidiano`
+  - Related section IDs: 01, 03, 14, 15, 26, 29, 34
+  - Routing: Use for social conditions, demographics, migration, family and social change. Use specialist desks for specific healthcare, education, employment, religious-institution or criminal justice reporting.
+  - **05.01 · Social affairs & public life** `[PRIMARY]`
+    - Scope: Social conditions, public debate, social trends, institutions and everyday public life.
+    - Section labels: `Society`, `Social Affairs`, `Cotidiano`, `Société`, `Società`
+    - Phrases: `social affairs`, `public life`, `social change`, `social trends`
+    - Keywords: `society`, `social`, `community`, `public life`, `social change`, `social trends`
+    - Foreign labels: —
+    - **05.01.01 · Inequality, poverty & social mobility** `[PRIMARY]`
+      - Scope: Poverty, inequality, social class, social mobility and living standards.
+      - Section labels: `Inequality`, `Poverty`, `Social Mobility`
+      - Phrases: `cost of living crisis`, `income inequality`, `social mobility`, `poverty rate`
+      - Keywords: `poverty`, `inequality`, `deprivation`, `social mobility`, `living standards`, `wealth gap`, `cost of living`
+      - Foreign labels: —
+    - **05.01.02 · Demographics & population** `[PRIMARY]`
+      - Scope: Population statistics, census, ageing, birth rates, migration statistics and demographic change.
+      - Section labels: `Demographics`, `Population`, `Census`
+      - Phrases: `population census`, `birth rate`, `ageing population`, `demographic change`
+      - Keywords: `population`, `demographic`, `census`, `birth rate`, `fertility rate`, `ageing`, `aging`, `life expectancy`, `population growth`
+      - Foreign labels: —
+    - **05.01.03 · Identity, inclusion & social cohesion** `[PRIMARY]`
+      - Scope: Social inclusion, discrimination, civil rights, integration and identity debates.
+      - Section labels: `Diversity`, `Inclusion`, `Social Cohesion`
+      - Phrases: `social inclusion`, `equal opportunities`, `discrimination case`, `civil rights campaign`
+      - Keywords: `discrimination`, `equality`, `inclusion`, `diversity`, `civil rights`, `social cohesion`, `integration`, `inequality`
+      - Foreign labels: —
+  - **05.02 · Family, relationships & personal life** `[PRIMARY]`
+    - Scope: Family structures, parenting, relationships, marriage, divorce, dating and personal relationships.
+    - Section labels: `Family`, `Relationships`, `Love`, `Sex & Relationships`, `Parenting`
+    - Phrases: `family life`, `relationship advice`, `marriage breakdown`, `parenting challenge`
+    - Keywords: `family`, `parenting`, `marriage`, `divorce`, `relationship`, `dating`, `couples`, `children`, `motherhood`, `fatherhood`
+    - Foreign labels: —
+    - **05.02.01 · Parenting, children & family** `[PRIMARY]`
+      - Scope: Parenting, childcare, family policy, child development and family life.
+      - Section labels: `Parenting`, `Family`, `Children`
+      - Phrases: `childcare costs`, `parenting advice`, `child development`, `family life`
+      - Keywords: `parenting`, `parent`, `childcare`, `children`, `mother`, `father`, `family`
+      - Foreign labels: —
+    - **05.02.02 · Relationships, dating & marriage** `[PRIMARY]`
+      - Scope: Romance, dating, marriage, separation, divorce and relationship advice.
+      - Section labels: `Love`, `Relationships`, `Dating`
+      - Phrases: `relationship advice`, `dating app`, `marriage advice`, `divorce proceedings`
+      - Keywords: `relationship`, `dating`, `marriage`, `divorce`, `couple`, `romance`, `love`, `separation`
+      - Foreign labels: —
+    - **05.02.03 · Sexuality & intimacy in society** `[PRIMARY]`
+      - Scope: Sex education, intimacy, sexual health as social coverage, and public debates about sexuality.
+      - Section labels: `Sex & Relationships`, `Sexuality`
+      - Phrases: `sex education`, `intimacy issues`, `sexual health debate`
+      - Keywords: `sexuality`, `sex education`, `intimacy`, `consent`, `sexual health`
+      - Foreign labels: —
+  - **05.03 · Migration, refugees & integration** `[PRIMARY]`
+    - Scope: Immigration, asylum, refugees, diaspora communities, border policy and integration.
+    - Section labels: `Immigration`, `Migration`, `Refugees`, `Diaspora`
+    - Phrases: `asylum seeker`, `refugee resettlement`, `immigration policy`, `border crossings`
+    - Keywords: `immigration`, `migration`, `migrant`, `asylum`, `refugee`, `diaspora`, `integration`, `deportation`, `border`
+    - Foreign labels: —
+    - **05.03.01 · Immigration & border policy** `[PRIMARY]`
+      - Scope: Immigration systems, visas, border controls, asylum rules and deportation policy.
+      - Section labels: `Immigration`, `Border Policy`
+      - Phrases: `visa policy`, `border control`, `immigration rules`, `deportation order`
+      - Keywords: `immigration`, `visa`, `border control`, `asylum policy`, `deportation`, `migrant rules`
+      - Foreign labels: —
+    - **05.03.02 · Refugees & displacement** `[PRIMARY]`
+      - Scope: Refugees, asylum applicants, internally displaced people and refugee assistance.
+      - Section labels: `Refugees`, `Displacement`
+      - Phrases: `refugee camp`, `internally displaced people`, `asylum application`
+      - Keywords: `refugee`, `displaced`, `asylum seeker`, `refugee camp`, `resettlement`, `displacement`
+      - Foreign labels: —
+  - **05.04 · Labour, unions & industrial relations** `[PRIMARY]`
+    - Scope: Workers, trade unions, strikes, collective bargaining and labour disputes when treated as social affairs.
+    - Section labels: `Labour`, `Labor`, `Trade Unions`, `Industrial Relations`
+    - Phrases: `trade union action`, `workers on strike`, `collective bargaining`, `industrial dispute`
+    - Keywords: `trade union`, `labour union`, `labor union`, `strike`, `industrial action`, `collective bargaining`, `workers' rights`, `industrial dispute`
+    - Foreign labels: —
+  - **05.05 · Religion, ethics & belief in public life** `[PRIMARY]`
+    - Scope: Religion as a social institution, belief communities, religious affairs and public ethics.
+    - Section labels: `Religion`, `Faith`, `Belief`, `Ethics`
+    - Phrases: `religious community`, `faith leaders`, `religion in public life`, `ethical debate`
+    - Keywords: `religion`, `faith`, `belief`, `church`, `mosque`, `synagogue`, `temple`, `clergy`, `ethics`, `religious`
+    - Foreign labels: —
+- **06 · Business & industry** `[PRIMARY]`
+  - Scope: Companies, corporate activity, industry sectors, entrepreneurship, commerce and business leadership.
+  - Section labels: `Business`, `Companies`, `Economy`, `Unternehmen`, `Business News`, `Business Times`, `Entreprises`
+  - Phrases: `company results`, `business strategy`, `corporate governance`, `small business`, `industry news`
+  - Keywords: `business`, `company`, `companies`, `corporate`, `industry`, `entrepreneur`, `trade`, `commerce`, `earnings`
+  - Foreign labels: `Wirtschaft`, `Unternehmen`, `Economia`, `Économie`
+  - Related section IDs: 07, 08, 12, 25, 26, 28
+  - Routing: Use for companies, corporate results, executives, sectors and business strategy. Use Economy for aggregate indicators and policy, Markets for traded assets, and Work for employment as the central subject.
+  - **06.01 · Companies & corporate news** `[PRIMARY]`
+    - Scope: Public and private companies, earnings, corporate strategy, leadership and major transactions.
+    - Section labels: `Companies`, `Company News`, `Corporate News`, `Unternehmen`, `Entreprises`
+    - Phrases: `quarterly results`, `annual results`, `company earnings`, `chief executive`, `merger and acquisition`, `takeover bid`
+    - Keywords: `company`, `companies`, `corporate`, `CEO`, `chief executive`, `earnings`, `revenue`, `profit`, `merger`, `acquisition`, `takeover`, `shareholder`
+    - Foreign labels: —
+    - **06.01.01 · Company results & strategy** `[PRIMARY]`
+      - Scope: Revenue, profits, earnings, corporate results, business plans and strategy.
+      - Section labels: `Earnings`, `Results`, `Company Performance`
+      - Phrases: `quarterly earnings`, `annual report`, `profit warning`, `revenue growth`
+      - Keywords: `earnings`, `revenue`, `profit`, `loss`, `turnover`, `annual report`, `quarterly results`, `profit warning`, `guidance`
+      - Foreign labels: —
+    - **06.01.02 · Mergers, acquisitions & corporate deals** `[PRIMARY]`
+      - Scope: Takeovers, mergers, acquisitions, divestments, joint ventures and corporate restructuring.
+      - Section labels: `M&A`, `Deals`, `Corporate Transactions`
+      - Phrases: `merger agreement`, `takeover bid`, `acquisition deal`, `joint venture`
+      - Keywords: `merger`, `acquisition`, `takeover`, `buyout`, `divestment`, `joint venture`, `M&A`, `deal`
+      - Foreign labels: —
+    - **06.01.03 · Executives, boards & corporate governance** `[PRIMARY]`
+      - Scope: CEOs, boards, directors, shareholder governance, executive pay and corporate accountability.
+      - Section labels: `Leadership`, `Corporate Governance`
+      - Phrases: `board appointment`, `chief executive appointed`, `executive pay`, `shareholder revolt`
+      - Keywords: `CEO`, `CFO`, `board`, `director`, `chairman`, `chairwoman`, `executive`, `corporate governance`, `shareholder vote`, `executive pay`
+      - Foreign labels: —
+  - **06.02 · Industry & sectors** `[PRIMARY]`
+    - Scope: Reporting about industries, industrial production, manufacturing and sector-specific business.
+    - Section labels: `Industry`, `Industries`, `Sectors`, `Business Sectors`
+    - Phrases: `manufacturing output`, `sector outlook`, `industrial production`, `industry association`
+    - Keywords: `industry`, `sector`, `manufacturing`, `production`, `industrial`, `supply chain`, `factory`
+    - Foreign labels: —
+    - **06.02.01 · Energy & utilities business** `[PRIMARY]`
+      - Scope: Oil and gas companies, electricity utilities, renewable energy companies and energy markets as businesses.
+      - Section labels: `Energy Business`, `Utilities`
+      - Phrases: `energy company`, `oil major`, `electricity utility`, `power producer`
+      - Keywords: `energy company`, `oil company`, `gas company`, `utility`, `electricity provider`, `power producer`, `renewables company`
+      - Foreign labels: —
+    - **06.02.02 · Technology & telecoms industry** `[PRIMARY]`
+      - Scope: Technology companies, telecom operators, software firms, platforms and hardware businesses.
+      - Section labels: `Technology Business`, `Telecoms`, `Tech Sector`
+      - Phrases: `technology company`, `telecom operator`, `software company`, `chipmaker`
+      - Keywords: `technology company`, `tech firm`, `telecom`, `telecommunications`, `software firm`, `chipmaker`, `semiconductor company`
+      - Foreign labels: —
+    - **06.02.03 · Retail, consumer & manufacturing industry** `[PRIMARY]`
+      - Scope: Retail chains, consumer goods firms, manufacturers, logistics and industrial supply chains.
+      - Section labels: `Retail Business`, `Manufacturing`
+      - Phrases: `retail sales company`, `consumer goods maker`, `manufacturing company`
+      - Keywords: `retailer`, `retail chain`, `consumer goods`, `manufacturer`, `factory`, `logistics company`, `industrial supplier`
+      - Foreign labels: —
+  - **06.03 · Small business & entrepreneurship** `[PRIMARY]`
+    - Scope: Start-ups, small and medium-sized enterprises, founders, entrepreneurship and business formation.
+    - Section labels: `Small Business`, `Entrepreneurship`, `Start-ups`, `SMEs`
+    - Phrases: `small business owner`, `startup funding`, `business founder`, `entrepreneur launches`
+    - Keywords: `small business`, `SME`, `startup`, `start-up`, `entrepreneur`, `founder`, `venture`, `business owner`, `self-employed`
+    - Foreign labels: —
+  - **06.04 · Trade, commerce & supply chains** `[PRIMARY]`
+    - Scope: Domestic and international trade, imports, exports, logistics, ports and supply chains.
+    - Section labels: `Trade`, `Commerce`, `Supply Chain`, `Shipping`
+    - Phrases: `trade agreement`, `export growth`, `supply chain disruption`, `container shipping`
+    - Keywords: `trade`, `import`, `export`, `commerce`, `supply chain`, `logistics`, `shipping`, `port`, `tariff`, `customs`
+    - Foreign labels: —
+  - **06.05 · Business personalities & entrepreneurship profiles** `[PRIMARY]`
+    - Scope: Profiles and interviews about business leaders, founders and entrepreneurs as the principal subject.
+    - Section labels: `Business Profiles`, `Entrepreneurs`
+    - Phrases: `business leader profile`, `founder interview`, `entrepreneur profile`
+    - Keywords: `business leader`, `entrepreneur profile`, `founder interview`, `business magnate`
+    - Foreign labels: —
+- **07 · Economy & public finance** `[PRIMARY]`
+  - Scope: Macroeconomic performance, inflation, central banks, monetary policy, fiscal affairs, trade policy and economic indicators.
+  - Section labels: `Economy`, `Economic Affairs`, `Macroeconomics`, `Wirtschaft`, `Économie`, `Economía`, `Economia`
+  - Phrases: `economic growth`, `inflation rate`, `central bank decision`, `national budget`, `economic outlook`
+  - Keywords: `economy`, `GDP`, `inflation`, `recession`, `interest rate`, `central bank`, `deficit`, `debt`, `trade`, `unemployment`, `wages`
+  - Foreign labels: `Wirtschaft`, `Économie`, `Economía`, `Economia`
+  - Related section IDs: 01, 06, 08, 26, 27
+  - Routing: Use for macroeconomic conditions, public finance, inflation, monetary policy and aggregate economic indicators. Company results belong in Business; asset prices and trading belong in Markets.
+  - **07.01 · Macroeconomy & economic indicators** `[PRIMARY]`
+    - Scope: National and global economic growth, output, inflation, productivity, recession and economic forecasts.
+    - Section labels: `Economy`, `Economic News`, `Macroeconomics`, `Wirtschaft`, `Economía`, `Economia`
+    - Phrases: `gross domestic product`, `GDP figures`, `inflation rate`, `economic growth`, `recession forecast`, `consumer price index`
+    - Keywords: `economy`, `economic growth`, `GDP`, `inflation`, `recession`, `productivity`, `output`, `consumer prices`, `CPI`, `economic forecast`, `macroeconomic`
+    - Foreign labels: —
+    - **07.01.01 · Growth, GDP & productivity** `[PRIMARY]`
+      - Scope: GDP, output, productivity, economic growth and recession indicators.
+      - Section labels: `GDP`, `Growth`, `Economic Output`
+      - Phrases: `gross domestic product`, `GDP growth`, `economic output`, `productivity figures`
+      - Keywords: `GDP`, `gross domestic product`, `growth`, `productivity`, `output`, `recession`, `economic activity`
+      - Foreign labels: —
+    - **07.01.02 · Inflation, prices & cost of living** `[PRIMARY]`
+      - Scope: Inflation, consumer prices, price rises, household costs and cost-of-living data.
+      - Section labels: `Inflation`, `Prices`, `Cost of Living`
+      - Phrases: `consumer price index`, `price inflation`, `cost of living`, `food price inflation`
+      - Keywords: `inflation`, `prices`, `CPI`, `cost of living`, `price rises`, `consumer prices`, `deflation`
+      - Foreign labels: —
+    - **07.01.03 · Economic forecasts & indicators** `[PRIMARY]`
+      - Scope: Economic outlook, business confidence, employment statistics and leading indicators.
+      - Section labels: `Economic Outlook`, `Economic Indicators`
+      - Phrases: `economic forecast`, `business confidence survey`, `purchasing managers index`
+      - Keywords: `economic forecast`, `PMI`, `business confidence`, `consumer confidence`, `economic indicator`, `leading indicators`
+      - Foreign labels: —
+  - **07.02 · Central banks, monetary & fiscal policy** `[PRIMARY]`
+    - Scope: Interest rates, central-bank decisions, monetary policy, fiscal policy and government borrowing.
+    - Section labels: `Central Banks`, `Monetary Policy`, `Fiscal Policy`
+    - Phrases: `central bank interest rate`, `rate decision`, `monetary policy`, `quantitative easing`, `government borrowing`
+    - Keywords: `central bank`, `interest rate`, `monetary policy`, `fiscal policy`, `quantitative easing`, `QE`, `government borrowing`, `yield curve`
+    - Foreign labels: —
+    - **07.02.01 · Central banks & interest rates** `[PRIMARY]`
+      - Scope: Central-bank decisions, rate changes, policy meetings and monetary authorities.
+      - Section labels: `Central Bank`, `Interest Rates`
+      - Phrases: `rate-setting meeting`, `interest rate decision`, `central bank governor`
+      - Keywords: `central bank`, `interest rate`, `base rate`, `policy rate`, `Federal Reserve`, `Fed`, `ECB`, `Bank of England`, `Bank of Japan`
+      - Foreign labels: —
+    - **07.02.02 · Fiscal policy, public debt & sovereign finance** `[PRIMARY]`
+      - Scope: Government borrowing, sovereign debt, deficits, fiscal rules and public finances.
+      - Section labels: `Public Finance`, `Sovereign Debt`, `Fiscal Policy`
+      - Phrases: `government deficit`, `sovereign debt`, `debt-to-GDP`, `fiscal rules`
+      - Keywords: `deficit`, `public debt`, `sovereign debt`, `government borrowing`, `fiscal rule`, `debt-to-GDP`, `treasury`
+      - Foreign labels: —
+    - **07.02.03 · Trade policy, tariffs & global economy** `[PRIMARY]`
+      - Scope: Trade policy, tariffs, trade wars, currency arrangements and international economic coordination.
+      - Section labels: `Global Economy`, `Trade Policy`
+      - Phrases: `trade war`, `tariff increase`, `global trade`, `free trade agreement`
+      - Keywords: `tariff`, `trade war`, `free trade`, `trade agreement`, `global economy`, `protectionism`, `sanctions`
+      - Foreign labels: —
+  - **07.03 · Labour economy & employment statistics** `[PRIMARY]`
+    - Scope: Unemployment, wages, labour-market participation, vacancies and national employment statistics.
+    - Section labels: `Labour Market`, `Labor Market`, `Employment Data`
+    - Phrases: `unemployment rate`, `wage growth`, `jobs report`, `labour force participation`
+    - Keywords: `unemployment`, `employment figures`, `wage growth`, `labour market`, `labor market`, `jobs report`, `vacancies`, `pay growth`, `participation rate`
+    - Foreign labels: —
+- **08 · Markets, finance & personal money** `[PRIMARY]`
+  - Scope: Capital markets, securities, investment funds, banking, insurance, personal finance, savings, debt and pensions.
+  - Section labels: `Markets`, `Finance`, `Money`, `Personal Finance`, `Banking`, `Börse`, `Mercati`, `Finanzen`
+  - Phrases: `stock market`, `financial markets`, `personal finance`, `investment fund`, `pension savings`
+  - Keywords: `markets`, `finance`, `money`, `stocks`, `shares`, `bonds`, `investment`, `banking`, `insurance`, `pension`, `mortgage`, `savings`, `debt`
+  - Foreign labels: `Finanzen`, `Mercati`, `Börse`, `Finanzas`, `Finance`
+  - Related section IDs: 06, 07, 24, 27
+  - Routing: Use for markets, investment products, banking, insurance and personal money. Use Business for company activity and Economy for macroeconomic causes or policy.
+  - **08.01 · Financial markets & securities** `[PRIMARY]`
+    - Scope: Stocks, bonds, indexes, securities trading and market movements.
+    - Section labels: `Markets`, `Financial Markets`, `Börse`, `Bourses`, `Mercati`
+    - Phrases: `stock market`, `share prices`, `market close`, `bond yields`, `equity markets`
+    - Keywords: `stock market`, `shares`, `stocks`, `equities`, `bonds`, `securities`, `market index`, `trading`, `yield`, `investor`
+    - Foreign labels: —
+    - **08.01.01 · Equities, shares & stock exchanges** `[PRIMARY]`
+      - Scope: Listed companies, share prices, equity indices, IPOs and stock exchanges.
+      - Section labels: `Equities`, `Stocks`, `Shares`
+      - Phrases: `stock exchange`, `share price`, `initial public offering`, `IPO`
+      - Keywords: `equity`, `equities`, `shares`, `stocks`, `stock exchange`, `share price`, `IPO`, `initial public offering`, `FTSE`, `S&P 500`, `Nikkei`, `DAX`, `CAC 40`
+      - Foreign labels: —
+    - **08.01.02 · Bonds, credit & fixed income** `[PRIMARY]`
+      - Scope: Government bonds, corporate bonds, credit markets, yields and ratings.
+      - Section labels: `Bonds`, `Fixed Income`, `Credit Markets`
+      - Phrases: `government bond yield`, `corporate bond issuance`, `credit rating downgrade`
+      - Keywords: `bond`, `bonds`, `fixed income`, `yield`, `credit spread`, `sovereign bond`, `corporate bond`, `credit rating`
+      - Foreign labels: —
+    - **08.01.03 · Currencies, commodities & derivatives** `[PRIMARY]`
+      - Scope: Foreign exchange, commodities, futures, options and derivatives markets.
+      - Section labels: `Currencies`, `Forex`, `Commodities`, `Derivatives`
+      - Phrases: `foreign exchange market`, `currency trading`, `oil futures`, `gold price`
+      - Keywords: `forex`, `FX`, `currency`, `exchange rate`, `commodities`, `oil price`, `gold price`, `futures`, `options`, `derivatives`
+      - Foreign labels: —
+  - **08.02 · Investment & asset management** `[PRIMARY]`
+    - Scope: Investment funds, asset managers, private equity, hedge funds, ETFs and wealth management.
+    - Section labels: `Investing`, `Investment`, `Asset Management`, `Wealth Management`
+    - Phrases: `fund manager`, `investment fund`, `private equity fund`, `exchange traded fund`
+    - Keywords: `investment`, `fund`, `asset management`, `ETF`, `mutual fund`, `hedge fund`, `private equity`, `venture capital`, `portfolio`
+    - Foreign labels: —
+    - **08.02.01 · Funds, ETFs & asset managers** `[PRIMARY]`
+      - Scope: Mutual funds, ETFs, index funds, fund managers and asset-management products.
+      - Section labels: `Funds`, `ETFs`, `Asset Managers`
+      - Phrases: `exchange-traded fund`, `fund manager`, `index fund`
+      - Keywords: `ETF`, `mutual fund`, `index fund`, `asset manager`, `fund management`, `investment fund`
+      - Foreign labels: —
+    - **08.02.02 · Private equity, venture capital & hedge funds** `[PRIMARY]`
+      - Scope: Private markets, private equity deals, venture funding and hedge-fund activity.
+      - Section labels: `Private Markets`, `Private Equity`, `Venture Capital`
+      - Phrases: `venture capital round`, `private equity deal`, `hedge fund manager`
+      - Keywords: `private equity`, `venture capital`, `hedge fund`, `private markets`, `buyout fund`, `VC funding`
+      - Foreign labels: —
+    - **08.02.03 · Wealth management & investment advice** `[PRIMARY]`
+      - Scope: Wealth planning, portfolio strategy, financial advisers and investment allocation.
+      - Section labels: `Wealth`, `Wealth Management`
+      - Phrases: `wealth management`, `portfolio allocation`, `investment adviser`
+      - Keywords: `wealth management`, `portfolio`, `financial adviser`, `investment advice`, `asset allocation`
+      - Foreign labels: —
+  - **08.03 · Banking, insurance & financial services** `[PRIMARY]`
+    - Scope: Banks, lenders, insurers, payment networks and financial-services institutions.
+    - Section labels: `Banking`, `Insurance`, `Financial Services`, `Fintech Finance`
+    - Phrases: `banking sector`, `insurance industry`, `mortgage lender`, `payment provider`
+    - Keywords: `bank`, `banking`, `insurer`, `insurance`, `lender`, `mortgage`, `credit card`, `payment`, `fintech`, `financial services`
+    - Foreign labels: —
+    - **08.03.01 · Banks, lenders & payments** `[PRIMARY]`
+      - Scope: Retail and commercial banking, lending, payments, credit cards and digital banking.
+      - Section labels: `Banking`, `Payments`
+      - Phrases: `banking services`, `digital bank`, `payment network`, `credit card provider`
+      - Keywords: `bank`, `lender`, `mortgage lender`, `credit card`, `payment network`, `digital banking`, `commercial banking`
+      - Foreign labels: —
+    - **08.03.02 · Insurance & pensions providers** `[PRIMARY]`
+      - Scope: Insurance companies, pension providers, annuities and retirement-services businesses.
+      - Section labels: `Insurance`, `Pension Providers`
+      - Phrases: `insurance provider`, `pension fund`, `annuity provider`
+      - Keywords: `insurance company`, `insurer`, `pension provider`, `annuity`, `life insurance`, `reinsurance`
+      - Foreign labels: —
+    - **08.03.03 · Financial regulation & institutions** `[PRIMARY]`
+      - Scope: Financial regulators, banking rules, capital requirements and financial stability institutions.
+      - Section labels: `Financial Regulation`, `Regulators`
+      - Phrases: `financial regulator`, `banking supervision`, `capital requirement`
+      - Keywords: `financial regulator`, `banking regulation`, `prudential regulation`, `capital requirement`, `financial stability`, `FCA`, `SEC`
+      - Foreign labels: —
+  - **08.04 · Personal finance, savings & debt** `[PRIMARY]`
+    - Scope: Personal money management, savings, debt, credit, tax for individuals and financial advice.
+    - Section labels: `Money`, `Personal Finance`, `Your Money`, `Min Finances`
+    - Phrases: `personal finance advice`, `household debt`, `savings account`, `credit score`
+    - Keywords: `personal finance`, `savings`, `debt`, `credit score`, `household finance`, `budgeting`, `tax return`, `financial advice`
+    - Foreign labels: —
+    - **08.04.01 · Savings, deposits & household budgeting** `[PRIMARY]`
+      - Scope: Savings accounts, deposits, household budgets, bank rates and money management.
+      - Section labels: `Savings`, `Budgeting`
+      - Phrases: `savings account rate`, `household budget`, `cash savings`
+      - Keywords: `savings`, `deposit account`, `household budget`, `budgeting`, `cash ISA`, `savings rate`
+      - Foreign labels: —
+    - **08.04.02 · Pensions, retirement & annuities** `[PRIMARY]`
+      - Scope: Pension schemes, retirement planning, state pensions and annuities.
+      - Section labels: `Pensions`, `Retirement`
+      - Phrases: `retirement planning`, `pension contribution`, `state pension increase`
+      - Keywords: `pension`, `retirement`, `annuity`, `401k`, `IRA`, `superannuation`, `retirement fund`
+      - Foreign labels: —
+    - **08.04.03 · Mortgages, credit & household debt** `[PRIMARY]`
+      - Scope: Mortgages, consumer credit, loans, credit cards, debt management and insolvency.
+      - Section labels: `Mortgages`, `Debt`, `Credit`
+      - Phrases: `mortgage rate`, `loan repayment`, `household debt`, `credit card debt`
+      - Keywords: `mortgage`, `loan`, `consumer credit`, `credit card debt`, `debt`, `overdraft`, `insolvency`, `bankruptcy`
+      - Foreign labels: —
+    - **08.04.04 · Personal tax & financial advice** `[PRIMARY]`
+      - Scope: Individual taxation, tax returns, inheritance tax, financial planning and consumer money advice.
+      - Section labels: `Personal Tax`, `Money Advice`
+      - Phrases: `income tax return`, `inheritance tax`, `personal tax allowance`
+      - Keywords: `income tax`, `tax return`, `inheritance tax`, `capital gains tax`, `tax allowance`, `financial planning`
+      - Foreign labels: —
+- **09 · Opinion & debate** `[PRIMARY]`
+  - Scope: Editorial positions, columns, guest essays, letters, reader debate, cartoons and explicitly argumentative commentary.
+  - Section labels: `Opinion`, `Comment`, `Editorial`, `Voices`, `Leaders`, `Opinión`, `Opinião`, `Opinyon`, `Commento`
+  - Phrases: `opinion column`, `editorial board`, `guest essay`, `letter to the editor`, `political cartoon`
+  - Keywords: `opinion`, `comment`, `editorial`, `columnist`, `column`, `letter`, `debate`, `op-ed`, `satire`
+  - Foreign labels: `Opinion`, `Comment`, `Opinión`, `Opinião`, `Opinyon`, `Commento`
+  - Related section IDs: 01, 02, 04, 06, 07, 17, 18
+  - Routing: This is an editorial viewpoint/form. Use as primary only when the publication presents the piece as an opinion or debate item; otherwise retain the subject desk and add opinion as a form tag.
+  - **09.01 · Editorials & leaders** `[PRIMARY]`
+    - Scope: Institutional editorial positions, leaders and formal newspaper commentary.
+    - Section labels: `Editorial`, `Editorials`, `Leader`, `Leaders`, `The FT View`, `Opinião`, `Op-ed`
+    - Phrases: `editorial board`, `the editorial view`, `our view`, `leader column`, `newspaper editorial`
+    - Keywords: `editorial`, `leader`, `editorial board`, `editorial view`, `leading article`, `the paper says`
+    - Foreign labels: —
+  - **09.02 · Columnists & opinion writers** `[PRIMARY]`
+    - Scope: Regular opinion columns and named writers' commentary.
+    - Section labels: `Opinion`, `Comment`, `Columnists`, `Voices`, `Commentary`, `Opinión`, `Opinyon`, `Commento`
+    - Phrases: `opinion column`, `columnist writes`, `in my view`, `my view`, `why I believe`
+    - Keywords: `columnist`, `opinion writer`, `commentator`, `commentary`, `column`, `op-ed`, `op ed`, `viewpoint`
+    - Foreign labels: —
+  - **09.03 · Guest essays, letters & reader debate** `[PRIMARY]`
+    - Scope: External contributors, letters to the editor, reader responses and public debate.
+    - Section labels: `Letters`, `Guest Essays`, `Debate`, `Readers' Views`, `Op-eds`
+    - Phrases: `letter to the editor`, `guest essay`, `reader writes`, `letters page`, `your views`
+    - Keywords: `letter to the editor`, `letters`, `guest essay`, `op-ed`, `reader opinion`, `reader response`, `debate`, `public debate`
+    - Foreign labels: —
+  - **09.04 · Cartoons, satire & political humour** `[PRIMARY]`
+    - Scope: Editorial cartoons, caricatures, political satire and satirical commentary.
+    - Section labels: `Cartoons`, `Political Cartoon`, `Satire`, `Humour`
+    - Phrases: `cartoon of the day`, `political cartoon`, `editorial cartoon`, `satirical take`
+    - Keywords: `cartoon`, `caricature`, `satire`, `satirical`, `political humour`, `political humor`, `lampoon`
+    - Foreign labels: —
+- **10 · Analysis, investigations & explainers** `[PRIMARY]`
+  - Scope: Journalistic treatments defined primarily by investigation, explanation, data analysis, extended narrative or interview format. Use as a primary section only when the format/product is the dominant editorial destination.
+  - Section labels: `Analysis`, `Investigations`, `Explained`, `Insight`, `The Big Read`, `Long Reads`, `Data`, `Special Reports`, `Szenario`, `Décodeurs`
+  - Phrases: `investigative journalism`, `what you need to know`, `long read`, `data analysis`, `special report`
+  - Keywords: `analysis`, `investigation`, `explainer`, `explained`, `fact check`, `longform`, `interview`, `profile`, `data journalism`, `special report`
+  - Foreign labels: `Insight`, `Explained`, `Décodeurs`, `Szenario`
+  - Related section IDs: 01, 02, 04, 06, 07, 11, 12, 13
+  - Routing: Use as a primary destination for investigative, explanatory, data or long-form products when the format or special-report desk dominates. Otherwise assign the subject desk and add the corresponding format overlay.
+  - **10.01 · Investigations & accountability** `[PRIMARY]`
+    - Scope: Original investigative reporting, wrongdoing, public-interest scrutiny and accountability journalism.
+    - Section labels: `Investigations`, `Investigative Journalism`, `Visual Investigations`, `Special Investigation`
+    - Phrases: `investigation reveals`, `exclusive investigation`, `documents show`, `inside investigation`, `our investigation`
+    - Keywords: `investigation`, `investigative`, `exposes`, `reveals`, `whistleblower`, `leaked documents`, `public records`, `accountability`
+    - Foreign labels: —
+    - **10.01.01 · Government & institutional accountability** `[PRIMARY]`
+      - Scope: Investigations into governments, public bodies, institutions, lobbying and abuse of power.
+      - Section labels: `Political Investigation`, `Accountability`
+      - Phrases: `government watchdog`, `misuse of public funds`, `abuse of power`, `institutional failure`
+      - Keywords: `accountability`, `government watchdog`, `public funds`, `lobbying`, `corruption`, `misconduct`, `abuse of power`
+      - Foreign labels: —
+    - **10.01.02 · Corporate & financial investigations** `[PRIMARY]`
+      - Scope: Investigations into company misconduct, financial crime, consumer harm and corporate practices.
+      - Section labels: `Corporate Investigation`, `Business Investigation`
+      - Phrases: `company wrongdoing`, `corporate misconduct`, `financial scandal`, `company investigation`
+      - Keywords: `corporate misconduct`, `financial scandal`, `fraud investigation`, `business wrongdoing`, `whistleblower`
+      - Foreign labels: —
+    - **10.01.03 · Data, document & visual investigations** `[PRIMARY]`
+      - Scope: Investigations built on datasets, leaked records, satellite imagery, forensic evidence and visual analysis.
+      - Section labels: `Data Journalism`, `Visual Investigation`
+      - Phrases: `data investigation`, `satellite imagery analysis`, `leaked records`, `data reveals`
+      - Keywords: `data journalism`, `data investigation`, `satellite imagery`, `forensic analysis`, `leaked records`, `document analysis`
+      - Foreign labels: —
+  - **10.02 · Explainers & explanatory journalism** `[PRIMARY]`
+    - Scope: Articles designed to explain how, why or what happens next, including FAQ and fact-check formats.
+    - Section labels: `Explained`, `Explainers`, `The Big Read`, `Headway`, `Décodeurs`, `FAQ`
+    - Phrases: `what you need to know`, `how it works`, `what happens next`, `why it matters`, `explained`, `in simple terms`
+    - Keywords: `explained`, `explainer`, `how it works`, `what we know`, `what happens next`, `why it matters`, `fact check`, `fact-check`, `myth vs fact`
+    - Foreign labels: —
+    - **10.02.01 · How it works & backgrounders** `[PRIMARY]`
+      - Scope: Explanations of systems, institutions, processes and context.
+      - Section labels: `How It Works`, `Backgrounder`, `Guide`
+      - Phrases: `how the system works`, `explained step by step`, `background to`
+      - Keywords: `how it works`, `backgrounder`, `explained`, `guide to`, `primer`, `what is`, `how does`
+      - Foreign labels: —
+    - **10.02.02 · Fact checks & verification** `[PRIMARY]`
+      - Scope: Verification, debunking, misinformation analysis and claims assessment.
+      - Section labels: `Fact Check`, `Factcheck`, `Verification`
+      - Phrases: `fact check`, `false claim`, `misleading claim`, `verified footage`
+      - Keywords: `fact check`, `fact-check`, `verify`, `verification`, `debunk`, `misinformation`, `disinformation`, `false claim`, `misleading`
+      - Foreign labels: —
+    - **10.02.03 · FAQs & service explainers** `[PRIMARY]`
+      - Scope: Question-and-answer explainers, practical contextual guides and reader FAQs.
+      - Section labels: `FAQ`, `Q&A`, `Questions & Answers`
+      - Phrases: `frequently asked questions`, `questions answered`, `your questions answered`
+      - Keywords: `FAQ`, `Q&A`, `questions answered`, `what to know`, `explainer`
+      - Foreign labels: —
+  - **10.03 · Long reads, profiles & interviews** `[PRIMARY]`
+    - Scope: Extended narrative journalism, profiles and major interviews when the form is the main editorial identity.
+    - Section labels: `Long Reads`, `The Great Read`, `Big Read`, `Profiles`, `Interviews`, `Portraits`
+    - Phrases: `long read`, `in-depth interview`, `profile of`, `inside the life of`, `a day with`
+    - Keywords: `long read`, `longform`, `long-form`, `profile`, `interview`, `portrait`, `in depth`, `in-depth`, `q&a`, `one-on-one`
+    - Foreign labels: —
+    - **10.03.01 · Profiles & notable people** `[PRIMARY]`
+      - Scope: Profiles of individuals, public figures, leaders, artists and ordinary people.
+      - Section labels: `Profiles`, `Portraits`, `People`
+      - Phrases: `profile of`, `life and career of`, `the man behind`, `the woman behind`
+      - Keywords: `profile`, `portrait`, `biography`, `life story`, `career of`, `personality profile`
+      - Foreign labels: —
+    - **10.03.02 · Interviews & conversations** `[PRIMARY]`
+      - Scope: Interview-led journalism, Q&As and conversations with notable people.
+      - Section labels: `Interview`, `Q&A`, `Conversation`
+      - Phrases: `exclusive interview`, `sits down with`, `in conversation with`, `interviewed by`
+      - Keywords: `interview`, `Q&A`, `conversation`, `speaks to`, `talks to`, `exclusive interview`
+      - Foreign labels: —
+    - **10.03.03 · Long-form narrative & essays** `[PRIMARY]`
+      - Scope: Extended narrative reporting, essays and magazine-style long-form journalism.
+      - Section labels: `Long Read`, `Longform`, `Essay`, `Magazine Feature`
+      - Phrases: `long read`, `in-depth report`, `special report`, `narrative feature`
+      - Keywords: `long read`, `longform`, `long-form`, `essay`, `special report`, `narrative`, `magazine feature`
+      - Foreign labels: —
+  - **10.04 · Data journalism & visual storytelling** `[PRIMARY]`
+    - Scope: Statistical analysis, charts, maps, interactive investigations and visual journalism.
+    - Section labels: `Data`, `Data Journalism`, `Graphics`, `Visual Journalism`, `Infographics`
+    - Phrases: `data analysis`, `interactive graphic`, `what the data shows`, `mapped data`
+    - Keywords: `data journalism`, `data analysis`, `infographic`, `interactive map`, `visualisation`, `visualization`, `chart`, `graphic`, `mapping`
+    - Foreign labels: —
+  - **10.05 · Special reports & projects** `[PRIMARY]`
+    - Scope: Publisher-branded special reports, thematic editorial packages and multi-part projects.
+    - Section labels: `Special Reports`, `Special Projects`, `The Big Story`, `专题`
+    - Phrases: `special report`, `special project`, `in-depth series`, `special coverage`, `series investigates`
+    - Keywords: `special report`, `special project`, `special coverage`, `series`, `multi-part`, `special investigation`
+    - Foreign labels: —
+- **11 · Science & research** `[PRIMARY]`
+  - Scope: Scientific disciplines, discoveries, academic research, space, archaeology and research institutions.
+  - Section labels: `Science`, `Sciences`, `Research`, `Knowledge`, `Wissenschaft`, `Natur und Wissenschaft`
+  - Phrases: `scientific discovery`, `peer-reviewed study`, `research paper`, `scientists find`
+  - Keywords: `science`, `research`, `scientist`, `study`, `discovery`, `physics`, `biology`, `chemistry`, `space`, `astronomy`, `archaeology`
+  - Foreign labels: `Wissenschaft`, `Sciences`, `Knowledge`
+  - Related section IDs: 12, 13, 14, 15, 28, 30
+  - Routing: Use for scientific research, discoveries and scientific institutions. Use Technology for products, platforms and commercial computing; Health for clinical care and medicine; Environment for climate and ecological policy.
+  - **11.01 · Scientific research & discoveries** `[PRIMARY]`
+    - Scope: Scientific research, peer-reviewed studies, laboratories, discoveries and research institutions.
+    - Section labels: `Science`, `Research`, `Knowledge`, `Wissenschaft`, `Sciences`
+    - Phrases: `peer-reviewed study`, `scientists discover`, `researchers found`, `new study finds`, `scientific breakthrough`
+    - Keywords: `science`, `scientist`, `research`, `study`, `researchers`, `laboratory`, `peer reviewed`, `discovery`, `experiment`
+    - Foreign labels: —
+    - **11.01.01 · Physics, chemistry & materials** `[PRIMARY]`
+      - Scope: Physics, chemistry, particles, materials science, energy physics and fundamental research.
+      - Section labels: `Physics`, `Chemistry`, `Materials Science`
+      - Phrases: `particle physics`, `quantum physics`, `chemical reaction`, `materials research`
+      - Keywords: `physics`, `quantum`, `particle`, `chemistry`, `chemical`, `materials science`, `molecule`, `atom`
+      - Foreign labels: —
+    - **11.01.02 · Biology, genetics & evolution** `[PRIMARY]`
+      - Scope: Biology, genetics, genomics, evolution, cells, organisms and life sciences.
+      - Section labels: `Biology`, `Genetics`, `Life Sciences`
+      - Phrases: `genetic study`, `gene discovery`, `evolutionary biology`, `cell biology`
+      - Keywords: `biology`, `genetics`, `genome`, `DNA`, `gene`, `evolution`, `cell`, `organism`, `microbiology`
+      - Foreign labels: —
+    - **11.01.03 · Space, astronomy & cosmology** `[PRIMARY]`
+      - Scope: Astronomy, space exploration, astrophysics, planets and cosmology.
+      - Section labels: `Space`, `Astronomy`, `Cosmos`
+      - Phrases: `space telescope`, `planet discovery`, `black hole`, `astronomers detect`
+      - Keywords: `space`, `astronomy`, `astronomer`, `cosmology`, `planet`, `exoplanet`, `black hole`, `galaxy`, `NASA`, `ESA`
+      - Foreign labels: —
+    - **11.01.04 · Archaeology, palaeontology & human origins** `[PRIMARY]`
+      - Scope: Archaeological discoveries, ancient remains, fossils, dinosaurs and human origins.
+      - Section labels: `Archaeology`, `Palaeontology`, `Paleontology`
+      - Phrases: `archaeological discovery`, `ancient remains`, `fossil discovery`, `human ancestor`
+      - Keywords: `archaeology`, `archaeologist`, `palaeontology`, `paleontology`, `fossil`, `dinosaur`, `ancient remains`, `human origins`
+      - Foreign labels: —
+  - **11.02 · Research institutions & scientific policy** `[PRIMARY]`
+    - Scope: Universities, research funding, scientific institutions, research governance and research policy.
+    - Section labels: `Research`, `Universities`, `Scientific Institutions`
+    - Phrases: `research funding`, `university research`, `science policy`, `research grant`
+    - Keywords: `research funding`, `university research`, `scientific institution`, `research council`, `science policy`, `laboratory funding`
+    - Foreign labels: —
+  - **11.03 · Mathematics, statistics & computing research** `[PRIMARY]`
+    - Scope: Pure and applied mathematics, statistics, theoretical computer science and research methodology.
+    - Section labels: `Mathematics`, `Statistics`, `Computing Research`
+    - Phrases: `mathematical proof`, `statistical model`, `computational research`
+    - Keywords: `mathematics`, `mathematical`, `statistics`, `statistical`, `algorithm research`, `theoretical computer science`
+    - Foreign labels: —
+- **12 · Technology & digital** `[PRIMARY]`
+  - Scope: AI, software, computing, internet platforms, cybersecurity, telecommunications, consumer technology and gaming technology.
+  - Section labels: `Technology`, `Tech`, `Digital`, `Pixels`, `AI`, `Computing`, `Telecoms`, `Tech Sector`
+  - Phrases: `artificial intelligence`, `software update`, `cybersecurity breach`, `new technology`, `technology company`
+  - Keywords: `technology`, `tech`, `digital`, `AI`, `software`, `computer`, `internet`, `cybersecurity`, `telecom`, `smartphone`, `gaming`
+  - Foreign labels: `Technik`, `Technologie`, `Pixels`, `Tecnología`
+  - Related section IDs: 06, 08, 11, 13, 20, 27
+  - Routing: Use for technology itself: software, AI systems, cybersecurity, telecoms and devices. Use Business for technology-company earnings and Markets for their share prices.
+  - **12.01 · Artificial intelligence & automation** `[PRIMARY]`
+    - Scope: AI models, machine learning, robotics, automation and AI policy.
+    - Section labels: `AI`, `Artificial Intelligence`, `Automation`, `Robotics`
+    - Phrases: `artificial intelligence`, `large language model`, `machine learning`, `generative AI`, `AI model`, `robotics startup`
+    - Keywords: `AI`, `artificial intelligence`, `machine learning`, `LLM`, `large language model`, `generative AI`, `neural network`, `robot`, `robotics`, `automation`
+    - Foreign labels: —
+    - **12.01.01 · AI models, products & applications** `[PRIMARY]`
+      - Scope: Generative AI, foundation models, chatbots, AI products and commercial applications.
+      - Section labels: `AI Products`, `Generative AI`
+      - Phrases: `AI assistant`, `foundation model`, `chatbot launch`, `generative AI tool`
+      - Keywords: `AI model`, `LLM`, `chatbot`, `foundation model`, `generative AI`, `AI assistant`, `AI product`
+      - Foreign labels: —
+    - **12.01.02 · AI policy, safety & regulation** `[PRIMARY]`
+      - Scope: AI governance, regulation, copyright, safety, bias and AI risk.
+      - Section labels: `AI Policy`, `AI Safety`, `AI Regulation`
+      - Phrases: `AI regulation`, `AI safety`, `AI governance`, `AI risk`
+      - Keywords: `AI regulation`, `AI safety`, `algorithmic bias`, `AI governance`, `AI ethics`, `AI risk`, `AI Act`
+      - Foreign labels: —
+    - **12.01.03 · Robotics & automation technology** `[PRIMARY]`
+      - Scope: Industrial robots, autonomous systems, robotic products and workplace automation.
+      - Section labels: `Robotics`, `Automation`
+      - Phrases: `industrial robot`, `autonomous robot`, `factory automation`
+      - Keywords: `robotics`, `robot`, `automation`, `autonomous system`, `industrial robot`, `robotic`
+      - Foreign labels: —
+  - **12.02 · Computing, software & internet** `[PRIMARY]`
+    - Scope: Computers, software, operating systems, cloud computing, internet platforms and cybersecurity.
+    - Section labels: `Technology`, `Tech`, `Digital`, `Pixels`, `Software`, `Internet`
+    - Phrases: `software update`, `cloud computing`, `cyber security`, `internet platform`, `operating system`
+    - Keywords: `software`, `computing`, `computer`, `cloud`, `internet`, `platform`, `digital`, `cybersecurity`, `cyber security`, `operating system`
+    - Foreign labels: —
+    - **12.02.01 · Software, apps & operating systems** `[PRIMARY]`
+      - Scope: Software releases, apps, operating systems, enterprise software and developer platforms.
+      - Section labels: `Software`, `Apps`
+      - Phrases: `software release`, `app update`, `operating system update`, `developer tools`
+      - Keywords: `software`, `app`, `application`, `operating system`, `Windows`, `macOS`, `Linux`, `Android`, `iOS`, `developer`
+      - Foreign labels: —
+    - **12.02.02 · Cybersecurity, privacy & data protection** `[PRIMARY]`
+      - Scope: Cyberattacks, security breaches, hacking, encryption, privacy and data protection.
+      - Section labels: `Cybersecurity`, `Cyber Security`, `Privacy`
+      - Phrases: `data breach`, `ransomware attack`, `cyberattack`, `security vulnerability`
+      - Keywords: `cybersecurity`, `cyber security`, `hacking`, `hacker`, `ransomware`, `malware`, `data breach`, `privacy`, `encryption`, `phishing`
+      - Foreign labels: —
+    - **12.02.03 · Internet platforms & social media** `[PRIMARY]`
+      - Scope: Social networks, search engines, online platforms, creator economy and web policy.
+      - Section labels: `Internet`, `Social Media`, `Platforms`
+      - Phrases: `social media platform`, `search engine`, `online platform`, `creator economy`
+      - Keywords: `social media`, `platform`, `internet`, `search engine`, `online`, `creator economy`, `Facebook`, `Instagram`, `TikTok`, `YouTube`, `X`
+      - Foreign labels: —
+  - **12.03 · Telecommunications & connectivity** `[PRIMARY]`
+    - Scope: Telecom operators, broadband, mobile networks, 5G/6G, satellites and communications infrastructure.
+    - Section labels: `Telecoms`, `Telecommunications`, `Communications`
+    - Phrases: `mobile network`, `broadband rollout`, `5G network`, `satellite internet`
+    - Keywords: `telecom`, `telecommunications`, `broadband`, `5G`, `6G`, `mobile network`, `fibre`, `fiber`, `satellite internet`, `wireless`
+    - Foreign labels: —
+  - **12.04 · Consumer technology & gadgets** `[PRIMARY]`
+    - Scope: Personal devices, consumer electronics, product reviews and technology hardware.
+    - Section labels: `Gadgets`, `Tech Reviews`, `Consumer Tech`, `Digital Devices`
+    - Phrases: `smartphone launch`, `laptop review`, `new gadget`, `consumer electronics`
+    - Keywords: `smartphone`, `phone`, `laptop`, `tablet`, `gadget`, `consumer electronics`, `wearable`, `smartwatch`, `camera`, `device`
+    - Foreign labels: —
+  - **12.05 · Gaming & interactive entertainment technology** `[PRIMARY]`
+    - Scope: Video games, gaming hardware, esports technology, platforms and game development.
+    - Section labels: `Gaming`, `Video Games`, `Games`, `Esports`
+    - Phrases: `video game release`, `gaming console`, `game developer`, `esports tournament`
+    - Keywords: `video game`, `gaming`, `console`, `PC gaming`, `esports`, `game studio`, `game developer`, `VR game`
+    - Foreign labels: —
+- **13 · Environment, climate & energy** `[PRIMARY]`
+  - Scope: Climate change, environmental protection, pollution, biodiversity, conservation, energy systems and transition.
+  - Section labels: `Environment`, `Climate`, `Climate Crisis`, `Energy`, `Planète`, `Green&Blue`, `Umwelt`
+  - Phrases: `climate change`, `environmental protection`, `renewable energy`, `pollution`, `biodiversity loss`
+  - Keywords: `climate`, `environment`, `pollution`, `conservation`, `biodiversity`, `energy`, `renewables`, `oil`, `gas`, `emissions`
+  - Foreign labels: `Planète`, `Umwelt`, `Green&Blue`
+  - Related section IDs: 11, 12, 22, 28, 30, 31
+  - Routing: Use for climate, ecological conditions, pollution, conservation, energy and environmental policy. A specific storm or earthquake is also tagged as a hazard; a scientific paper on climate attribution may be primarily Science.
+  - **13.01 · Climate change & climate policy** `[PRIMARY]`
+    - Scope: Climate science, emissions, global warming, climate negotiations and climate policy.
+    - Section labels: `Climate`, `Climate Change`, `Climate Crisis`, `Planète`, `Green&Blue`
+    - Phrases: `global warming`, `greenhouse gas emissions`, `climate summit`, `climate change policy`, `net zero target`
+    - Keywords: `climate`, `climate change`, `global warming`, `emissions`, `greenhouse gas`, `net zero`, `carbon neutral`, `COP`, `climate summit`
+    - Foreign labels: —
+    - **13.01.01 · Climate science & impacts** `[PRIMARY]`
+      - Scope: Climate observations, attribution, warming, extreme weather trends and climate projections.
+      - Section labels: `Climate Science`
+      - Phrases: `climate attribution study`, `global temperature record`, `warming trend`
+      - Keywords: `climate science`, `global temperature`, `warming`, `climate model`, `attribution`, `sea level rise`
+      - Foreign labels: —
+    - **13.01.02 · Climate policy, carbon & emissions** `[PRIMARY]`
+      - Scope: Carbon pricing, emissions policy, carbon markets, net-zero plans and climate legislation.
+      - Section labels: `Climate Policy`, `Carbon`, `Emissions`
+      - Phrases: `carbon tax`, `emissions target`, `net zero plan`, `carbon market`
+      - Keywords: `carbon tax`, `carbon price`, `emissions target`, `net zero`, `carbon market`, `decarbonisation`, `decarbonization`
+      - Foreign labels: —
+    - **13.01.03 · Climate negotiations & international agreements** `[PRIMARY]`
+      - Scope: COP conferences, climate treaties, national pledges and international climate negotiations.
+      - Section labels: `Climate Negotiations`, `COP`
+      - Phrases: `climate agreement`, `COP conference`, `nationally determined contribution`
+      - Keywords: `COP`, `climate treaty`, `climate agreement`, `NDC`, `climate negotiations`
+      - Foreign labels: —
+  - **13.02 · Environment, pollution & conservation** `[PRIMARY]`
+    - Scope: Pollution, ecosystems, conservation, environmental regulation and natural resources.
+    - Section labels: `Environment`, `Environmental News`, `Conservation`, `Planète`
+    - Phrases: `environmental protection`, `air pollution levels`, `water pollution`, `conservation project`, `biodiversity loss`
+    - Keywords: `environment`, `pollution`, `conservation`, `biodiversity`, `ecosystem`, `habitat`, `deforestation`, `plastic waste`, `air quality`, `water quality`
+    - Foreign labels: —
+    - **13.02.01 · Pollution, waste & environmental health** `[PRIMARY]`
+      - Scope: Air, water, soil and noise pollution, waste, plastics and environmental contamination.
+      - Section labels: `Pollution`, `Waste`
+      - Phrases: `air pollution`, `plastic pollution`, `toxic waste`, `water contamination`
+      - Keywords: `pollution`, `air quality`, `water contamination`, `toxic waste`, `plastic waste`, `recycling`, `landfill`, `contamination`
+      - Foreign labels: —
+    - **13.02.02 · Wildlife, biodiversity & conservation** `[PRIMARY]`
+      - Scope: Species conservation, habitats, biodiversity, protected areas and ecosystem loss.
+      - Section labels: `Biodiversity`, `Conservation`, `Wildlife`
+      - Phrases: `endangered species`, `wildlife conservation`, `habitat loss`, `biodiversity crisis`
+      - Keywords: `biodiversity`, `conservation`, `habitat`, `endangered species`, `ecosystem`, `deforestation`, `rewilding`
+      - Foreign labels: —
+    - **13.02.03 · Environmental regulation & land use** `[PRIMARY]`
+      - Scope: Environmental impact assessments, regulation, planning, land use and conservation law.
+      - Section labels: `Environmental Policy`, `Land Use`
+      - Phrases: `environmental impact assessment`, `environmental regulation`, `land use policy`
+      - Keywords: `environmental regulation`, `environmental law`, `land use`, `planning permission`, `environmental impact`, `protected area`
+      - Foreign labels: —
+  - **13.03 · Energy, oil, gas & renewables** `[PRIMARY]`
+    - Scope: Energy policy and energy systems, fossil fuels, renewables, electricity generation and energy transition.
+    - Section labels: `Energy`, `Renewables`, `Oil & Gas`, `Green Energy`
+    - Phrases: `renewable energy`, `oil and gas`, `energy transition`, `electricity generation`, `energy security`
+    - Keywords: `energy`, `renewable`, `solar power`, `wind power`, `nuclear power`, `oil`, `gas`, `electricity`, `energy transition`, `energy security`
+    - Foreign labels: —
+    - **13.03.01 · Oil, gas & fossil fuels** `[PRIMARY]`
+      - Scope: Oil and gas production, exploration, pipelines, fossil-fuel policy and petroleum markets.
+      - Section labels: `Oil`, `Gas`, `Fossil Fuels`
+      - Phrases: `oil production`, `gas pipeline`, `fossil fuel industry`, `offshore drilling`
+      - Keywords: `oil`, `gas`, `petroleum`, `fossil fuel`, `drilling`, `pipeline`, `OPEC`, `LNG`
+      - Foreign labels: —
+    - **13.03.02 · Renewables & clean energy** `[PRIMARY]`
+      - Scope: Solar, wind, hydro, geothermal, biomass and clean-energy technology.
+      - Section labels: `Renewables`, `Clean Energy`
+      - Phrases: `solar farm`, `offshore wind`, `renewable energy project`, `hydrogen power`
+      - Keywords: `renewable`, `solar`, `wind`, `hydro`, `hydroelectric`, `geothermal`, `biomass`, `hydrogen`, `clean energy`
+      - Foreign labels: —
+    - **13.03.03 · Electricity, grids & nuclear energy** `[PRIMARY]`
+      - Scope: Power generation, electricity grids, energy storage, nuclear power and utility infrastructure.
+      - Section labels: `Electricity`, `Power`, `Nuclear Energy`
+      - Phrases: `electricity grid`, `nuclear power plant`, `energy storage`, `power station`
+      - Keywords: `electricity`, `power grid`, `grid`, `nuclear`, `reactor`, `energy storage`, `battery storage`, `power station`
+      - Foreign labels: —
+- **14 · Health, medicine & wellbeing** `[PRIMARY]`
+  - Scope: Healthcare systems, public health, disease, medical treatments, clinical research, mental health, fitness and reproductive health.
+  - Section labels: `Health`, `Healthcare`, `Medicine`, `Well`, `Wellbeing`, `Wellness`, `Santé`, `Salute`, `Gesundheit`
+  - Phrases: `medical research`, `public health`, `mental health`, `healthcare system`, `clinical trial`
+  - Keywords: `health`, `healthcare`, `medicine`, `medical`, `hospital`, `disease`, `treatment`, `mental health`, `fitness`, `wellbeing`
+  - Foreign labels: `Santé`, `Salute`, `Gesundheit`
+  - Related section IDs: 05, 11, 15, 17, 21
+  - Routing: Use for clinical medicine, healthcare systems and public health. Lifestyle fitness or beauty advice belongs under Lifestyle unless it is a medical/public-health story.
+  - **14.01 · Healthcare systems & public health** `[PRIMARY]`
+    - Scope: Hospitals, health services, healthcare funding, health policy, disease prevention and population health.
+    - Section labels: `Health`, `Healthcare`, `Public Health`, `Santé`, `Salute`, `Gesundheit`
+    - Phrases: `health service`, `hospital system`, `public health agency`, `healthcare funding`, `health policy`
+    - Keywords: `healthcare`, `health service`, `hospital`, `public health`, `health policy`, `health system`, `NHS`, `health ministry`
+    - Foreign labels: —
+    - **14.01.01 · Hospitals, health services & workforce** `[PRIMARY]`
+      - Scope: Hospitals, clinics, health systems, doctors, nurses, health workers and service capacity.
+      - Section labels: `Healthcare`, `Hospitals`, `Health Service`
+      - Phrases: `hospital waiting list`, `healthcare workforce`, `hospital capacity`
+      - Keywords: `hospital`, `clinic`, `health service`, `doctor`, `nurse`, `health worker`, `healthcare workforce`
+      - Foreign labels: —
+    - **14.01.02 · Public health, epidemics & infectious disease** `[PRIMARY]`
+      - Scope: Infectious diseases, outbreaks, vaccination programmes, epidemics and public health interventions.
+      - Section labels: `Public Health`, `Infectious Disease`, `Outbreaks`
+      - Phrases: `disease outbreak`, `public health warning`, `vaccination programme`, `epidemic response`
+      - Keywords: `epidemic`, `pandemic`, `outbreak`, `infection`, `infectious disease`, `vaccine`, `vaccination`, `public health`
+      - Foreign labels: —
+    - **14.01.03 · Health policy, insurance & access** `[PRIMARY]`
+      - Scope: Healthcare costs, insurance, access to care, health regulation and health-system reform.
+      - Section labels: `Health Policy`, `Health Insurance`
+      - Phrases: `access to healthcare`, `health insurance reform`, `healthcare costs`
+      - Keywords: `health policy`, `health insurance`, `healthcare access`, `medical insurance`, `healthcare costs`, `health reform`
+      - Foreign labels: —
+  - **14.02 · Medicine, treatment & medical research** `[PRIMARY]`
+    - Scope: Clinical medicine, treatments, drugs, medical trials, diagnostics and medical research.
+    - Section labels: `Medicine`, `Medical Research`, `Clinical Research`
+    - Phrases: `clinical trial`, `new treatment`, `medical breakthrough`, `drug trial`, `medical research`
+    - Keywords: `medicine`, `medical`, `clinical trial`, `treatment`, `drug`, `therapy`, `diagnosis`, `medical research`, `pharmaceutical`
+    - Foreign labels: —
+    - **14.02.01 · Medical conditions & disease** `[PRIMARY]`
+      - Scope: Disease reporting, diagnosis, symptoms, conditions and clinical outcomes.
+      - Section labels: `Disease`, `Conditions`, `Medical News`
+      - Phrases: `diagnosed with`, `disease prevalence`, `condition symptoms`
+      - Keywords: `disease`, `condition`, `diagnosis`, `symptoms`, `cancer`, `diabetes`, `heart disease`, `stroke`, `neurological`
+      - Foreign labels: —
+    - **14.02.02 · Treatments, drugs & clinical trials** `[PRIMARY]`
+      - Scope: New drugs, therapies, medical devices, trials and treatment guidelines.
+      - Section labels: `Treatments`, `Drugs`, `Clinical Trials`
+      - Phrases: `clinical trial results`, `drug approval`, `new therapy`, `treatment guidelines`
+      - Keywords: `clinical trial`, `drug`, `medicine`, `treatment`, `therapy`, `pharmaceutical`, `FDA approval`, `EMA approval`
+      - Foreign labels: —
+    - **14.02.03 · Medical technology & diagnostics** `[PRIMARY]`
+      - Scope: Medical devices, diagnostics, surgical technology and digital medicine.
+      - Section labels: `Medical Technology`, `Diagnostics`
+      - Phrases: `diagnostic test`, `medical device`, `surgical robot`, `digital health technology`
+      - Keywords: `diagnostic`, `medical device`, `surgery`, `surgical`, `medical technology`, `telemedicine`, `digital health`
+      - Foreign labels: —
+  - **14.03 · Mental health & wellbeing** `[PRIMARY]`
+    - Scope: Mental health services, psychological conditions, therapy, stress, wellbeing and behavioural health.
+    - Section labels: `Mental Health`, `Wellbeing`, `Wellness`, `Well`
+    - Phrases: `mental health services`, `mental health crisis`, `psychological wellbeing`, `therapy session`
+    - Keywords: `mental health`, `depression`, `anxiety`, `therapy`, `psychology`, `psychological`, `wellbeing`, `wellness`, `stress`, `trauma`
+    - Foreign labels: —
+  - **14.04 · Fitness, exercise & preventive health** `[PRIMARY]`
+    - Scope: Exercise, physical activity, nutrition for health, prevention and healthy living.
+    - Section labels: `Fitness`, `Health & Fitness`, `Preventive Health`
+    - Phrases: `physical activity`, `exercise routine`, `fitness training`, `preventive healthcare`
+    - Keywords: `fitness`, `exercise`, `workout`, `physical activity`, `prevention`, `preventive health`, `nutrition`, `sleep`, `healthy living`
+    - Foreign labels: —
+  - **14.05 · Sexual, reproductive & women's/men's health** `[PRIMARY]`
+    - Scope: Reproductive health, fertility, pregnancy, menstruation, sexual health and gender-specific medicine.
+    - Section labels: `Women's Health`, `Men's Health`, `Reproductive Health`, `Fertility`
+    - Phrases: `reproductive health`, `fertility treatment`, `menopause symptoms`, `pregnancy care`
+    - Keywords: `women's health`, `men's health`, `reproductive`, `fertility`, `pregnancy`, `menopause`, `menstruation`, `sexual health`, `IVF`
+    - Foreign labels: —
+- **15 · Education & academia** `[PRIMARY]`
+  - Scope: Schools, universities, students, teachers, curricula, examinations, academic institutions, vocational training and skills.
+  - Section labels: `Education`, `Schools`, `Universities`, `Academia`, `Student`, `Careers`, `Éducation`
+  - Phrases: `school funding`, `university admissions`, `student fees`, `education policy`, `vocational training`
+  - Keywords: `education`, `school`, `university`, `college`, `student`, `teacher`, `pupil`, `curriculum`, `exam`, `academia`, `training`
+  - Foreign labels: `Éducation`, `Bildung`, `Istruzione`
+  - Related section IDs: 01, 11, 14, 26
+  - Routing: Use for schools, universities, students, qualifications and education systems. Research findings belong under Science when the discovery is central; employment outcomes belong under Work.
+  - **15.01 · Schools & primary/secondary education** `[PRIMARY]`
+    - Scope: Schools, teachers, pupils, school systems, curricula, examinations and school policy.
+    - Section labels: `Education`, `Schools`, `School News`
+    - Phrases: `school curriculum`, `school exam results`, `teacher shortage`, `school funding`
+    - Keywords: `school`, `schools`, `teacher`, `pupil`, `student`, `curriculum`, `exam`, `education policy`, `primary school`, `secondary school`
+    - Foreign labels: —
+    - **15.01.01 · School policy, curriculum & exams** `[PRIMARY]`
+      - Scope: School standards, examinations, assessment, curriculum and government school policy.
+      - Section labels: `School Policy`, `Exams`
+      - Phrases: `exam results`, `school curriculum`, `education standards`, `school assessment`
+      - Keywords: `exam`, `examination`, `curriculum`, `school policy`, `assessment`, `GCSE`, `A-level`, `SAT`, `baccalaureate`
+      - Foreign labels: —
+    - **15.01.02 · Teachers, pupils & school life** `[PRIMARY]`
+      - Scope: Teachers, school staff, pupils, classroom life, school closures and education workforce.
+      - Section labels: `Teachers`, `School Life`
+      - Phrases: `teacher strikes`, `pupil attendance`, `classroom learning`, `school closures`
+      - Keywords: `teacher`, `pupil`, `classroom`, `school staff`, `headteacher`, `principal`, `school closure`, `attendance`
+      - Foreign labels: —
+  - **15.02 · Universities & higher education** `[PRIMARY]`
+    - Scope: Universities, colleges, degrees, admissions, higher-education policy and student life.
+    - Section labels: `Higher Education`, `Universities`, `Colleges`
+    - Phrases: `university admissions`, `university funding`, `student fees`, `higher education policy`
+    - Keywords: `university`, `college`, `higher education`, `degree`, `undergraduate`, `postgraduate`, `student fees`, `campus`
+    - Foreign labels: —
+    - **15.02.01 · Universities, research institutions & rankings** `[PRIMARY]`
+      - Scope: University governance, institutional research, rankings and academic institutions.
+      - Section labels: `Universities`, `University Rankings`
+      - Phrases: `university ranking`, `university research centre`, `higher education institution`
+      - Keywords: `university`, `research university`, `college`, `university ranking`, `academic institution`
+      - Foreign labels: —
+    - **15.02.02 · Students, admissions & campus life** `[PRIMARY]`
+      - Scope: Student admissions, tuition, student finance, campus life and student organisations.
+      - Section labels: `Students`, `Student Life`, `Admissions`
+      - Phrases: `student accommodation`, `university admissions`, `student loan`, `campus life`
+      - Keywords: `student`, `admissions`, `tuition`, `student loan`, `student accommodation`, `campus`, `undergraduate`, `graduate`
+      - Foreign labels: —
+  - **15.03 · Academic research & scholarship** `[PRIMARY]`
+    - Scope: Academic disciplines, scholarly work, peer review, academic publishing and research funding when education is the institutional focus.
+    - Section labels: `Academia`, `Academic Research`, `Scholarship`
+    - Phrases: `academic research`, `peer reviewed paper`, `research grant`, `scholarly publication`
+    - Keywords: `academic`, `academia`, `scholarship`, `peer review`, `research grant`, `journal publication`, `university researcher`
+    - Foreign labels: —
+  - **15.04 · Adult learning, skills & vocational training** `[PRIMARY]`
+    - Scope: Vocational education, apprenticeships, adult education, qualifications and professional training.
+    - Section labels: `Adult Education`, `Vocational Training`, `Skills`
+    - Phrases: `skills training`, `vocational education`, `apprenticeship programme`, `adult learning`
+    - Keywords: `vocational`, `apprenticeship`, `adult education`, `training`, `qualification`, `skills`, `reskilling`, `upskilling`
+    - Foreign labels: —
+- **16 · Defence, intelligence & security** `[PRIMARY]`
+  - Scope: Military institutions, defence policy, intelligence, espionage, arms, terrorism, cyberwarfare and security alliances.
+  - Section labels: `Defence`, `Defense`, `Military`, `Armed Forces`, `Intelligence`, `Security`, `Terrorism`
+  - Phrases: `defence spending`, `military operation`, `intelligence agency`, `arms control treaty`, `cyberwarfare`
+  - Keywords: `defence`, `defense`, `military`, `armed forces`, `intelligence`, `espionage`, `terrorism`, `weapons`, `NATO`, `arms control`
+  - Foreign labels: `Verteidigung`, `Défense`, `Difesa`
+  - Related section IDs: 01, 02, 04, 12
+  - Routing: Use for armed forces, defence procurement, intelligence, arms control and military policy. Active battlefield reporting can be primarily World/International, with Defence as a secondary topic.
+  - **16.01 · Armed forces & defence policy** `[PRIMARY]`
+    - Scope: Military organisations, defence budgets, defence policy, procurement and military leadership.
+    - Section labels: `Defence`, `Defense`, `Military`, `Armed Forces`
+    - Phrases: `defence spending`, `defense budget`, `armed forces chief`, `military procurement`
+    - Keywords: `defence`, `defense`, `military`, `armed forces`, `army`, `navy`, `air force`, `procurement`, `defence minister`, `Pentagon`
+    - Foreign labels: —
+    - **16.01.01 · Defence policy, budgets & procurement** `[PRIMARY]`
+      - Scope: Defence spending, military budgets, procurement programmes, weapons contracts and defence strategy.
+      - Section labels: `Defence Policy`, `Military Spending`
+      - Phrases: `defence spending`, `weapons contract`, `military procurement`, `defence review`
+      - Keywords: `defence budget`, `defense budget`, `military spending`, `weapons contract`, `procurement`, `defence review`, `defense review`
+      - Foreign labels: —
+    - **16.01.02 · Armed forces & military personnel** `[PRIMARY]`
+      - Scope: Military personnel, recruitment, military leadership, veterans and service conditions.
+      - Section labels: `Armed Forces`, `Military Personnel`
+      - Phrases: `military recruitment`, `chief of defence staff`, `veterans affairs`
+      - Keywords: `army`, `navy`, `air force`, `armed forces`, `soldier`, `troops`, `veteran`, `military personnel`
+      - Foreign labels: —
+    - **16.01.03 · Weapons, military technology & defence industry** `[PRIMARY]`
+      - Scope: Weapons systems, military technology, arms manufacturers, defence contractors and military innovation.
+      - Section labels: `Weapons`, `Defence Industry`, `Military Technology`
+      - Phrases: `arms manufacturer`, `weapons system`, `defence contractor`, `military drone`
+      - Keywords: `weapons`, `arms`, `missile system`, `fighter jet`, `tank`, `drone`, `defence industry`, `defense industry`, `military technology`
+      - Foreign labels: —
+  - **16.02 · Intelligence, espionage & cyberwarfare** `[PRIMARY]`
+    - Scope: Foreign intelligence, espionage, spy agencies, surveillance policy and cyberwarfare.
+    - Section labels: `Intelligence`, `Espionage`, `Cyberwarfare`
+    - Phrases: `intelligence operation`, `spy network`, `cyberwarfare campaign`, `classified intelligence`
+    - Keywords: `intelligence`, `espionage`, `spy`, `secret service`, `cyberwarfare`, `cyber operation`, `classified`
+    - Foreign labels: —
+  - **16.03 · Terrorism, extremism & counterterrorism** `[PRIMARY]`
+    - Scope: Terrorist organisations, attacks, extremist movements, counterterrorism and radicalisation.
+    - Section labels: `Terrorism`, `Extremism`, `Counterterrorism`
+    - Phrases: `terrorist attack`, `extremist group`, `counterterrorism operation`, `radicalisation programme`
+    - Keywords: `terrorism`, `terrorist`, `extremism`, `extremist`, `radicalisation`, `radicalization`, `counterterrorism`
+    - Foreign labels: —
+  - **16.04 · Arms control, security alliances & military diplomacy** `[PRIMARY]`
+    - Scope: Arms treaties, NATO, military alliances, arms control, disarmament and security partnerships.
+    - Section labels: `Arms Control`, `Security Alliances`, `NATO`
+    - Phrases: `arms control treaty`, `nuclear disarmament`, `military alliance`, `defence pact`
+    - Keywords: `arms control`, `disarmament`, `NATO`, `security alliance`, `defence pact`, `defense pact`, `nuclear treaty`
+    - Foreign labels: —
+- **17 · Sport** `[PRIMARY]`
+  - Scope: Competitive sports, teams, leagues, events, athletes, results, analysis, sports business and betting-related sports coverage.
+  - Section labels: `Sport`, `Sports`, `Deportes`, `Desporto`, `Palaro`, `Fussball`, `Calcio`, `Athletics`
+  - Phrases: `match report`, `league table`, `transfer news`, `tournament results`, `sports betting`
+  - Keywords: `sport`, `sports`, `football`, `soccer`, `cricket`, `rugby`, `tennis`, `basketball`, `golf`, `motorsport`, `athletics`, `Olympics`, `boxing`
+  - Foreign labels: `Sport`, `Desporto`, `Deportes`, `Palaro`, `Fussball`, `Calcio`
+  - Related section IDs: 06, 16, 20, 25
+  - Routing: Use for competitive sport, competitions, athletes, teams, results, transfers and sports administration. A company story about a sports owner can be Business if corporate finance is central.
+  - **17.01 · Football / soccer** `[PRIMARY]`
+    - Scope: Association football: clubs, leagues, international competitions, players and national teams.
+    - Section labels: `Football`, `Soccer`, `Fussball`, `Calcio`, `Fútbol`, `Deportes`, `Palaro`
+    - Phrases: `premier league`, `champions league`, `world cup`, `transfer window`, `match report`, `football club`
+    - Keywords: `football`, `soccer`, `FIFA`, `UEFA`, `Premier League`, `Champions League`, `Europa League`, `World Cup`, `MLS`, `La Liga`, `Serie A`, `Bundesliga`, `Ligue 1`, `club`, `manager`, `striker`, `goalkeeper`
+    - Foreign labels: —
+    - **17.01.01 · Club & domestic league football** `[PRIMARY]`
+      - Scope: Club football, domestic leagues, cups, fixtures and results.
+      - Section labels: `Club Football`, `League Football`
+      - Phrases: `league table`, `matchday`, `domestic cup`
+      - Keywords: `Premier League`, `La Liga`, `Serie A`, `Bundesliga`, `Ligue 1`, `MLS`, `club football`, `league table`, `domestic cup`
+      - Foreign labels: —
+    - **17.01.02 · International & national-team football** `[PRIMARY]`
+      - Scope: National teams, international tournaments, qualifiers and associations.
+      - Section labels: `International Football`, `National Teams`
+      - Phrases: `international friendly`, `World Cup qualifier`, `national team squad`
+      - Keywords: `national team`, `World Cup`, `Euro`, `Copa América`, `Africa Cup of Nations`, `AFC Asian Cup`, `qualifier`, `FIFA`
+      - Foreign labels: —
+    - **17.01.03 · Transfers, clubs & football business** `[PRIMARY]`
+      - Scope: Transfers, player markets, contracts, ownership and football administration.
+      - Section labels: `Transfer News`, `Football Business`
+      - Phrases: `transfer deal`, `transfer window`, `player contract`, `club takeover`
+      - Keywords: `transfer`, `transfer window`, `contract`, `loan deal`, `club owner`, `football business`
+      - Foreign labels: —
+  - **17.02 · Cricket** `[PRIMARY]`
+    - Scope: International and domestic cricket, tests, ODIs, T20, leagues and players.
+    - Section labels: `Cricket`, `Test Cricket`, `T20`, `IPL`
+    - Phrases: `test series`, `one day international`, `T20 league`, `cricket world cup`
+    - Keywords: `cricket`, `Test cricket`, `ODI`, `T20`, `IPL`, `Ashes`, `wicket`, `innings`, `bowler`, `batter`, `batsman`
+    - Foreign labels: —
+  - **17.03 · Rugby** `[PRIMARY]`
+    - Scope: Rugby union, rugby league, sevens, international competitions and clubs.
+    - Section labels: `Rugby`, `Rugby Union`, `Rugby League`
+    - Phrases: `Six Nations`, `Rugby World Cup`, `Super League`
+    - Keywords: `rugby`, `rugby union`, `rugby league`, `Six Nations`, `Super Rugby`, `try`, `scrum`, `lineout`
+    - Foreign labels: —
+  - **17.04 · Basketball** `[PRIMARY]`
+    - Scope: NBA, WNBA, international basketball, college basketball and domestic leagues.
+    - Section labels: `Basketball`, `NBA`, `WNBA`
+    - Phrases: `NBA playoffs`, `basketball league`, `college basketball`
+    - Keywords: `basketball`, `NBA`, `WNBA`, `EuroLeague`, `NCAA basketball`, `slam dunk`
+    - Foreign labels: —
+  - **17.05 · Tennis, golf & racket sports** `[PRIMARY]`
+    - Scope: Tennis, golf, badminton, squash, table tennis and other racket sports.
+    - Section labels: `Tennis`, `Golf`, `Racket Sports`
+    - Phrases: `Grand Slam`, `Wimbledon`, `golf major`, `tennis tour`
+    - Keywords: `tennis`, `Wimbledon`, `US Open`, `French Open`, `Australian Open`, `ATP`, `WTA`, `golf`, `PGA`, `LPGA`, `badminton`, `squash`, `table tennis`
+    - Foreign labels: —
+  - **17.06 · Motorsport & motor racing** `[PRIMARY]`
+    - Scope: Formula One, rallying, endurance racing, MotoGP, NASCAR and motorsport.
+    - Section labels: `Motorsport`, `Motor Racing`, `F1`, `Formula One`
+    - Phrases: `Grand Prix`, `Formula One race`, `MotoGP`, `NASCAR race`
+    - Keywords: `motorsport`, `Formula One`, `F1`, `MotoGP`, `NASCAR`, `rally`, `Le Mans`, `IndyCar`, `Grand Prix`
+    - Foreign labels: —
+  - **17.07 · Athletics, Olympics & multi-sport** `[PRIMARY]`
+    - Scope: Track and field, Olympics, Paralympics, swimming, cycling, gymnastics and multi-sport events.
+    - Section labels: `Athletics`, `Olympics`, `Paralympics`, `Track & Field`
+    - Phrases: `Olympic Games`, `world athletics championships`, `Paralympic Games`
+    - Keywords: `athletics`, `Olympics`, `Olympic`, `Paralympics`, `track and field`, `swimming`, `cycling`, `gymnastics`, `marathon`, `decathlon`
+    - Foreign labels: —
+  - **17.08 · Combat sports** `[PRIMARY]`
+    - Scope: Boxing, mixed martial arts, wrestling, kickboxing and martial arts competitions.
+    - Section labels: `Boxing`, `MMA`, `UFC`, `Martial Arts`, `Wrestling`
+    - Phrases: `title fight`, `world boxing championship`, `UFC fight night`
+    - Keywords: `boxing`, `MMA`, `UFC`, `mixed martial arts`, `wrestling`, `kickboxing`, `taekwondo`, `judo`, `karate`
+    - Foreign labels: —
+  - **17.09 · Other sports & outdoor competition** `[PRIMARY]`
+    - Scope: Ice hockey, baseball, American football, volleyball, snooker, darts, horse racing and niche sports.
+    - Section labels: `Other Sports`, `Ice Hockey`, `Baseball`, `NFL`, `Darts`, `Snooker`, `Horse Racing`
+    - Phrases: `Stanley Cup`, `World Series baseball`, `Super Bowl`, `horse racing festival`
+    - Keywords: `ice hockey`, `NHL`, `baseball`, `MLB`, `American football`, `NFL`, `volleyball`, `snooker`, `darts`, `horse racing`, `cycling`, `netball`, `surfing`, `sailing`, `skiing`, `snowboarding`
+    - Foreign labels: —
+  - **17.10 · Sport business, governance & betting** `[PRIMARY]`
+    - Scope: Sports administration, club ownership, broadcasting rights, sponsorship, betting and tipping.
+    - Section labels: `Sports Business`, `Betting`, `Tipping`, `Sports Administration`
+    - Phrases: `sports broadcasting rights`, `sports betting`, `betting tips`, `club sponsorship`
+    - Keywords: `sports business`, `broadcasting rights`, `sports betting`, `betting`, `odds`, `tips`, `tipping`, `sponsorship`, `sports governance`, `sports federation`
+    - Foreign labels: —
+- **18 · Arts, culture & heritage** `[PRIMARY]`
+  - Scope: Visual arts, museums, theatre, dance, architecture, design, history, heritage and intellectual life.
+  - Section labels: `Arts`, `Culture`, `Kultur`, `Cultura`, `Feuilleton`, `Art`, `Visual Arts`, `Arts & Ideas`
+  - Phrases: `art exhibition`, `theatre production`, `museum exhibition`, `cultural heritage`
+  - Keywords: `arts`, `culture`, `art`, `museum`, `gallery`, `theatre`, `theater`, `dance`, `opera`, `architecture`, `heritage`, `philosophy`
+  - Foreign labels: `Kultur`, `Cultura`, `Feuilleton`, `Culture`
+  - Related section IDs: 19, 20, 21
+  - Routing: Use for visual arts, performance, museums, architecture as culture, cultural heritage and ideas. Book reviews belong in Books; film/music/TV coverage belongs in Entertainment.
+  - **18.01 · Visual arts, museums & exhibitions** `[PRIMARY]`
+    - Scope: Fine arts, painting, sculpture, photography, galleries, museums and exhibitions.
+    - Section labels: `Arts`, `Visual Arts`, `Art`, `Exhibitions`, `Kultur`, `Cultura`, `Culture`
+    - Phrases: `art exhibition`, `museum exhibition`, `gallery opening`, `artist retrospective`
+    - Keywords: `art`, `artist`, `painting`, `sculpture`, `photography`, `museum`, `gallery`, `exhibition`, `curator`, `biennale`, `installation`
+    - Foreign labels: —
+    - **18.01.01 · Art, galleries & exhibitions** `[PRIMARY]`
+      - Scope: Contemporary and historical art, galleries, exhibitions, artists and curatorial work.
+      - Section labels: `Art`, `Galleries`, `Exhibitions`
+      - Phrases: `gallery exhibition`, `art fair`, `artist retrospective`
+      - Keywords: `art gallery`, `exhibition`, `artist`, `painting`, `sculpture`, `installation`, `art fair`, `curator`
+      - Foreign labels: —
+    - **18.01.02 · Museums, heritage & cultural institutions** `[PRIMARY]`
+      - Scope: Museums, heritage sites, cultural institutions, collections and preservation.
+      - Section labels: `Museums`, `Heritage`, `Cultural Institutions`
+      - Phrases: `museum collection`, `heritage site`, `museum opening`
+      - Keywords: `museum`, `heritage`, `cultural institution`, `collection`, `archive`, `preservation`, `monument`
+      - Foreign labels: —
+  - **18.02 · Performing arts & theatre** `[PRIMARY]`
+    - Scope: Theatre, dance, opera, ballet, live performance and performing-arts organisations.
+    - Section labels: `Theatre`, `Theater`, `Dance`, `Opera`, `Performance`, `Feuilleton`
+    - Phrases: `theatre production`, `opening night`, `dance performance`, `opera season`, `stage production`
+    - Keywords: `theatre`, `theater`, `dance`, `opera`, `ballet`, `performance`, `stage`, `play`, `musical theatre`, `choreography`
+    - Foreign labels: —
+  - **18.03 · Architecture & design culture** `[PRIMARY]`
+    - Scope: Architecture, design exhibitions, urban design, public art and design history.
+    - Section labels: `Architecture`, `Design`, `Art & Architecture`
+    - Phrases: `architecture exhibition`, `design biennale`, `architectural heritage`
+    - Keywords: `architecture`, `architect`, `design`, `urban design`, `graphic design`, `industrial design`, `public art`
+    - Foreign labels: —
+  - **18.04 · History, heritage & archaeology culture** `[PRIMARY]`
+    - Scope: Cultural history, historical memory, heritage debates and historical exhibitions.
+    - Section labels: `History`, `Heritage`, `Historical Culture`
+    - Phrases: `history exhibition`, `historical anniversary`, `cultural heritage`
+    - Keywords: `history`, `historical`, `heritage`, `historian`, `memory`, `archive`, `historical site`
+    - Foreign labels: —
+  - **18.05 · Ideas, philosophy & intellectual life** `[PRIMARY]`
+    - Scope: Philosophy, intellectual debates, ideas, essays and public intellectual discourse.
+    - Section labels: `Ideas`, `Philosophy`, `Debates & Ideas`
+    - Phrases: `ideas festival`, `philosophical debate`, `intellectual history`
+    - Keywords: `ideas`, `philosophy`, `philosopher`, `intellectual`, `ethics debate`, `essay`, `humanities`
+    - Foreign labels: —
+- **19 · Books & literature** `[PRIMARY]`
+  - Scope: Books, publishing, authors, novels, literary criticism, poetry, biography, graphic novels and comics.
+  - Section labels: `Books`, `Book Review`, `Literature`, `Le Monde des livres`, `Book World`, `Arts & Books`
+  - Phrases: `book review`, `new novel`, `literary prize`, `author interview`
+  - Keywords: `book`, `books`, `literature`, `author`, `writer`, `novel`, `poetry`, `publishing`, `memoir`, `comics`
+  - Foreign labels: `Bücher`, `Livres`, `Libros`, `Libri`
+  - Related section IDs: 18, 20
+  - Routing: Use for literature, authors, books, publishing and literary criticism. Comic-book adaptations or screen adaptations may also receive Entertainment tags.
+  - **19.01 · Books & book reviews** `[PRIMARY]`
+    - Scope: New books, book reviews, literary criticism, reading lists and publishing news.
+    - Section labels: `Books`, `Book Review`, `Books & Literature`, `Le Monde des livres`, `Book World`, `Arts & Books`
+    - Phrases: `book review`, `new book`, `review of the book`, `books of the year`, `reading list`
+    - Keywords: `book`, `books`, `book review`, `novel`, `nonfiction`, `non-fiction`, `reading`, `publisher`, `publishing`
+    - Foreign labels: —
+    - **19.01.01 · Fiction, novels & short stories** `[PRIMARY]`
+      - Scope: Fiction releases, novels, short stories, genre fiction and literary fiction.
+      - Section labels: `Fiction`, `Novels`
+      - Phrases: `new novel`, `literary fiction`, `short story collection`
+      - Keywords: `novel`, `fiction`, `short story`, `literary fiction`, `thriller`, `crime fiction`, `romance novel`, `science fiction`
+      - Foreign labels: —
+    - **19.01.02 · Non-fiction, biography & history books** `[PRIMARY]`
+      - Scope: Non-fiction releases, biographies, memoirs, historical works and popular non-fiction.
+      - Section labels: `Non-fiction`, `Biography`, `Memoir`
+      - Phrases: `new biography`, `memoir published`, `history book`
+      - Keywords: `non-fiction`, `nonfiction`, `biography`, `memoir`, `history book`, `essay collection`, `autobiography`
+      - Foreign labels: —
+    - **19.01.03 · Book reviews, literary prizes & publishing** `[PRIMARY]`
+      - Scope: Literary criticism, book awards, publishing industry, authors and literary events.
+      - Section labels: `Book Reviews`, `Literary Prizes`, `Publishing`
+      - Phrases: `book prize shortlist`, `literary award`, `publisher announces`
+      - Keywords: `book review`, `literary prize`, `book award`, `publisher`, `publishing`, `author`, `bestseller`, `best seller`
+      - Foreign labels: —
+  - **19.02 · Authors, writers & literary life** `[PRIMARY]`
+    - Scope: Authors, poets, writing, literary festivals, publishing personalities and literary communities.
+    - Section labels: `Authors`, `Writers`, `Literature`, `Literary Life`
+    - Phrases: `author interview`, `writer profile`, `literary festival`
+    - Keywords: `author`, `writer`, `poet`, `literature`, `literary`, `writing`, `novelist`, `poetry`, `literary festival`
+    - Foreign labels: —
+  - **19.03 · Comics, graphic novels & illustration** `[PRIMARY]`
+    - Scope: Comics, graphic novels, manga, illustration, cartooning and comic publishing.
+    - Section labels: `Comics`, `Graphic Novels`, `Manga`, `Illustration`
+    - Phrases: `graphic novel`, `comic book`, `manga series`
+    - Keywords: `comic`, `comics`, `graphic novel`, `manga`, `illustration`, `cartoonist`, `comic strip`
+    - Foreign labels: —
+- **20 · Entertainment, celebrity & media** `[PRIMARY]`
+  - Scope: Film, television, streaming, music, celebrity, popular culture, broadcasting and media industries.
+  - Section labels: `Entertainment`, `Showbiz`, `Celebrities`, `Celebrity`, `TV`, `Movies`, `Film`, `Music`, `Nöje`, `Spettacoli`, `Unterhaltung`
+  - Phrases: `celebrity news`, `film review`, `new TV series`, `album release`, `streaming service`
+  - Keywords: `entertainment`, `showbiz`, `celebrity`, `film`, `movie`, `TV`, `television`, `streaming`, `music`, `concert`, `media`, `broadcast`
+  - Foreign labels: `Spettacoli`, `Unterhaltung`, `Nöje`, `Showbiz`
+  - Related section IDs: 18, 19, 21, 27
+  - Routing: Use for film, television, music, celebrity and media industries. Reviews can be tagged as a form; fashion/beauty lifestyle content belongs in Lifestyle.
+  - **20.01 · Film & cinema** `[PRIMARY]`
+    - Scope: Cinema releases, film industry, actors, directors, film festivals and reviews.
+    - Section labels: `Film`, `Movies`, `Cinema`, `Spettacoli`, `Ilustrada`
+    - Phrases: `film review`, `box office`, `film premiere`, `movie release`, `film festival`
+    - Keywords: `film`, `movie`, `cinema`, `box office`, `director`, `actor`, `film festival`, `premiere`, `screening`
+    - Foreign labels: —
+    - **20.01.01 · Film releases, reviews & festivals** `[PRIMARY]`
+      - Scope: Film reviews, premieres, cinema releases, film festivals and awards.
+      - Section labels: `Film Reviews`, `Cinema`
+      - Phrases: `film review`, `film premiere`, `Cannes Film Festival`
+      - Keywords: `film review`, `movie review`, `film premiere`, `cinema release`, `film festival`, `Cannes`, `Venice Film Festival`, `Oscars`
+      - Foreign labels: —
+    - **20.01.02 · Film industry & production** `[PRIMARY]`
+      - Scope: Film studios, production, distribution, box office, streaming films and industry deals.
+      - Section labels: `Film Industry`, `Hollywood`
+      - Phrases: `film studio deal`, `box office returns`, `film production`
+      - Keywords: `film industry`, `studio`, `production`, `distribution`, `box office`, `Hollywood`, `independent film`
+      - Foreign labels: —
+  - **20.02 · Television, streaming & radio** `[PRIMARY]`
+    - Scope: TV programmes, streaming services, TV drama, reality formats, broadcasting and radio.
+    - Section labels: `TV`, `Television`, `Streaming`, `TV & Radio`, `TV/Radio`, `Series`
+    - Phrases: `new TV series`, `streaming service`, `season finale`, `TV ratings`, `radio programme`
+    - Keywords: `television`, `TV`, `streaming`, `series`, `show`, `radio`, `broadcast`, `Netflix`, `Prime Video`, `Disney+`, `BBC`, `reality TV`, `soap`
+    - Foreign labels: —
+    - **20.02.01 · TV drama, series & soaps** `[PRIMARY]`
+      - Scope: Drama series, television fiction, soap operas, episodes and television writing.
+      - Section labels: `TV Series`, `Drama`, `Soaps`
+      - Phrases: `season premiere`, `series finale`, `soap opera`, `new drama series`
+      - Keywords: `TV series`, `television drama`, `soap`, `soap opera`, `episode`, `season premiere`, `streaming series`
+      - Foreign labels: —
+    - **20.02.02 · Reality TV, formats & celebrity television** `[PRIMARY]`
+      - Scope: Reality television, talent shows, competition formats, presenters and TV personalities.
+      - Section labels: `Reality TV`, `Talent Shows`
+      - Phrases: `reality TV star`, `talent show`, `celebrity reality show`
+      - Keywords: `reality TV`, `talent show`, `game show`, `presenter`, `TV personality`, `contestant`
+      - Foreign labels: —
+    - **20.02.03 · Broadcasting, radio & streaming platforms** `[PRIMARY]`
+      - Scope: Broadcasters, radio networks, streaming-platform strategy, subscriptions and media distribution.
+      - Section labels: `Broadcasting`, `Radio`, `Streaming`
+      - Phrases: `streaming platform`, `broadcast licence`, `radio station`
+      - Keywords: `broadcaster`, `broadcasting`, `radio station`, `streaming platform`, `streaming service`, `subscription service`, `broadcast licence`
+      - Foreign labels: —
+  - **20.03 · Music & popular entertainment** `[PRIMARY]`
+    - Scope: Music releases, concerts, artists, tours, charts, festivals and popular culture.
+    - Section labels: `Music`, `Pop Culture`, `Entertainment`, `Nöje`, `Showbiz`
+    - Phrases: `album release`, `music tour`, `concert review`, `music festival`, `chart topping`
+    - Keywords: `music`, `singer`, `musician`, `album`, `single`, `concert`, `tour`, `music festival`, `pop culture`, `songwriter`, `record label`
+    - Foreign labels: —
+    - **20.03.01 · Music, artists & releases** `[PRIMARY]`
+      - Scope: Musicians, bands, albums, singles, record releases and music reviews.
+      - Section labels: `Music`, `Albums`, `Artists`
+      - Phrases: `new album`, `album review`, `single release`, `record deal`
+      - Keywords: `music`, `album`, `single`, `singer`, `musician`, `band`, `record label`, `songwriter`, `music review`
+      - Foreign labels: —
+    - **20.03.02 · Live music, concerts & festivals** `[PRIMARY]`
+      - Scope: Tours, concerts, live performance, festivals and music venues.
+      - Section labels: `Concerts`, `Live Music`, `Music Festivals`
+      - Phrases: `concert tour`, `live performance`, `music festival lineup`
+      - Keywords: `concert`, `tour`, `live music`, `music festival`, `festival lineup`, `venue`, `gig`
+      - Foreign labels: —
+    - **20.03.03 · Celebrity, showbusiness & popular culture** `[PRIMARY]`
+      - Scope: Celebrity news, entertainment personalities, awards, relationships and showbusiness.
+      - Section labels: `Celebrity`, `Celebs`, `Showbiz`, `Stars`, `Royals`
+      - Phrases: `celebrity news`, `red carpet`, `celebrity couple`, `showbusiness exclusive`
+      - Keywords: `celebrity`, `showbiz`, `famous`, `star`, `red carpet`, `paparazzi`, `royal`, `royals`, `celebrity couple`, `influencer`
+      - Foreign labels: —
+  - **20.04 · Media, publishing & communications industry** `[PRIMARY]`
+    - Scope: News media, journalism, publishers, advertising, public relations and communications companies.
+    - Section labels: `Media`, `Communications`, `Media Industry`
+    - Phrases: `media company`, `publisher announces`, `newsroom merger`, `advertising industry`
+    - Keywords: `media`, `publisher`, `journalism`, `newsroom`, `advertising`, `public relations`, `communications`, `press freedom`, `media industry`
+    - Foreign labels: —
+  - **20.05 · Awards, events & entertainment industry** `[PRIMARY]`
+    - Scope: Entertainment awards, festivals, premieres, ceremonies and industry events.
+    - Section labels: `Awards`, `Entertainment Events`, `Festivals`
+    - Phrases: `awards ceremony`, `award nominations`, `red carpet event`
+    - Keywords: `awards`, `award`, `ceremony`, `nomination`, `festival`, `premiere`, `red carpet`, `Emmy`, `Grammy`, `BAFTA`, `Oscar`
+    - Foreign labels: —
+- **21 · Lifestyle, fashion & relationships** `[PRIMARY]`
+  - Scope: Fashion, personal style, beauty, grooming, relationships, family, personal wellbeing and astrology products.
+  - Section labels: `Lifestyle`, `Life & Style`, `Style`, `Fashion`, `Beauty`, `Fabulous`, `Femail`, `Mode`
+  - Phrases: `fashion week`, `beauty advice`, `relationship advice`, `daily horoscope`, `personal style`
+  - Keywords: `lifestyle`, `fashion`, `style`, `beauty`, `skincare`, `makeup`, `relationship`, `dating`, `family`, `horoscope`, `astrology`
+  - Foreign labels: `Mode`, `Lifestyle`, `Style`, `Fabulous`, `Femail`
+  - Related section IDs: 14, 20, 22, 23, 24, 27, 29
+  - Routing: Use for personal lifestyle, fashion, beauty, relationships and advice. Medical reporting belongs in Health; recipes and restaurants in Food; product buying guides in Consumer.
+  - **21.01 · Fashion, style & luxury** `[PRIMARY]`
+    - Scope: Fashion industry, clothing, designers, personal style, luxury products and fashion events.
+    - Section labels: `Fashion`, `Style`, `LUXX`, `Luxury`, `Mode`
+    - Phrases: `fashion week`, `designer collection`, `fashion trend`, `luxury fashion`
+    - Keywords: `fashion`, `style`, `designer`, `couture`, `runway`, `fashion week`, `luxury`, `clothing`, `apparel`, `fashion house`
+    - Foreign labels: —
+    - **21.01.01 · Fashion designers, collections & runway** `[PRIMARY]`
+      - Scope: Designers, collections, fashion weeks, runway shows and fashion houses.
+      - Section labels: `Fashion Shows`, `Runway`, `Designers`
+      - Phrases: `fashion week`, `runway show`, `designer collection`
+      - Keywords: `fashion week`, `runway`, `designer`, `collection`, `couture`, `fashion house`
+      - Foreign labels: —
+    - **21.01.02 · Personal style, clothing & accessories** `[PRIMARY]`
+      - Scope: Clothing, accessories, trends, styling and personal fashion.
+      - Section labels: `Style`, `Personal Style`
+      - Phrases: `street style`, `style guide`, `fashion trend`
+      - Keywords: `personal style`, `clothing`, `accessories`, `street style`, `wardrobe`, `outfit`, `trend`
+      - Foreign labels: —
+    - **21.01.03 · Luxury, watches & jewellery** `[PRIMARY]`
+      - Scope: Luxury goods, watches, jewellery, designer accessories and high-end consumer culture.
+      - Section labels: `Luxury`, `Watches`, `Jewellery`
+      - Phrases: `luxury watch`, `jewellery collection`, `fine jewellery`
+      - Keywords: `luxury`, `watch`, `watches`, `jewellery`, `jewelry`, `fine jewellery`, `designer handbag`
+      - Foreign labels: —
+  - **21.02 · Beauty, grooming & cosmetics** `[PRIMARY]`
+    - Scope: Beauty products, skincare, makeup, haircare, grooming and cosmetic treatments.
+    - Section labels: `Beauty`, `Fabulous`, `Femail`, `Skincare`, `Grooming`
+    - Phrases: `beauty product`, `skincare routine`, `makeup trend`, `haircare advice`
+    - Keywords: `beauty`, `skincare`, `skin care`, `makeup`, `cosmetics`, `haircare`, `hair`, `grooming`, `perfume`, `fragrance`
+    - Foreign labels: —
+    - **21.02.01 · Skincare, cosmetics & makeup** `[PRIMARY]`
+      - Scope: Skincare products, cosmetics, makeup, dermatological beauty and beauty routines.
+      - Section labels: `Skincare`, `Makeup`, `Cosmetics`
+      - Phrases: `skin care routine`, `makeup tutorial`, `beauty product review`
+      - Keywords: `skincare`, `skin care`, `makeup`, `cosmetics`, `serum`, `moisturiser`, `moisturizer`, `sunscreen`
+      - Foreign labels: —
+    - **21.02.02 · Hair, grooming & fragrance** `[PRIMARY]`
+      - Scope: Haircare, hairstyles, barbers, grooming and perfumes.
+      - Section labels: `Hair`, `Grooming`, `Fragrance`
+      - Phrases: `haircare routine`, `new fragrance`, `barber trends`
+      - Keywords: `haircare`, `hairstyle`, `hair`, `barber`, `grooming`, `perfume`, `fragrance`, `aftershave`
+      - Foreign labels: —
+  - **21.03 · Relationships, dating & sex advice** `[PRIMARY]`
+    - Scope: Practical lifestyle advice about relationships, dating, marriage, intimacy and sexual wellbeing.
+    - Section labels: `Relationships`, `Love`, `Sex & Love`, `Advice`
+    - Phrases: `relationship advice`, `dating advice`, `sex advice`, `marriage advice`
+    - Keywords: `relationship advice`, `dating`, `love`, `sex advice`, `couple`, `marriage`, `intimacy`, `breakup`, `break-up`
+    - Foreign labels: —
+  - **21.04 · Family, parenting & personal wellbeing** `[PRIMARY]`
+    - Scope: Personal experiences and advice about family, parenting, everyday wellbeing and life transitions.
+    - Section labels: `Family`, `Parenting`, `Wellbeing`, `Real Life`
+    - Phrases: `parenting advice`, `family wellbeing`, `life after divorce`, `personal wellbeing`
+    - Keywords: `family`, `parenting`, `wellbeing`, `wellness`, `life advice`, `personal life`, `motherhood`, `fatherhood`, `children`
+    - Foreign labels: —
+  - **21.05 · Horoscopes, astrology & spirituality services** `[PRIMARY]`
+    - Scope: Astrology, zodiac signs, horoscopes, numerology and lifestyle spirituality.
+    - Section labels: `Horoscope`, `Horoscopes`, `Astrology`, `Zodiac`, `Your Stars`, `Kutob`, `Imong Kapalaran`
+    - Phrases: `daily horoscope`, `weekly horoscope`, `zodiac sign`, `astrology forecast`
+    - Keywords: `horoscope`, `astrology`, `zodiac`, `star sign`, `birth chart`, `numerology`, `tarot`, `fortune`
+    - Foreign labels: —
+- **22 · Food & drink** `[PRIMARY]`
+  - Scope: Recipes, cooking, chefs, restaurants, dining, food culture, beverages and the food industry.
+  - Section labels: `Food`, `Food & Drink`, `Feast`, `Food Monthly`, `Bite`, `Il Gusto`, `Gastronomy`
+  - Phrases: `restaurant review`, `recipe`, `chef opens`, `wine tasting`, `food safety recall`
+  - Keywords: `food`, `drink`, `restaurant`, `chef`, `recipe`, `cooking`, `dining`, `wine`, `beer`, `coffee`, `gastronomy`
+  - Foreign labels: `Feast`, `Il Gusto`, `Gastronomie`
+  - Related section IDs: 14, 21, 28
+  - Routing: Use for cooking, restaurants, chefs, dining, beverages and food culture. Farming and food production belong under Agriculture; nutrition and disease research under Health.
+  - **22.01 · Food, cooking & recipes** `[PRIMARY]`
+    - Scope: Cooking, recipes, ingredients, home cooking, chefs and culinary techniques.
+    - Section labels: `Food`, `Cooking`, `Recipes`, `Food & Drink`, `Feast`, `Food Monthly`, `Bite`, `Il Gusto`
+    - Phrases: `recipe of the day`, `how to cook`, `chef's recipe`, `home cooking`, `cooking tips`
+    - Keywords: `food`, `cooking`, `recipe`, `chef`, `ingredient`, `cuisine`, `culinary`, `baking`, `cookery`
+    - Foreign labels: —
+    - **22.01.01 · Recipes, cooking & baking** `[PRIMARY]`
+      - Scope: Recipes, cooking instructions, baking, meal preparation and culinary techniques.
+      - Section labels: `Recipes`, `Cooking`, `Baking`
+      - Phrases: `recipe`, `how to make`, `bake a`, `cooking method`
+      - Keywords: `recipe`, `cooking`, `baking`, `bake`, `roast`, `grill`, `meal preparation`, `ingredients`
+      - Foreign labels: —
+    - **22.01.02 · Chefs, restaurants & gastronomy** `[PRIMARY]`
+      - Scope: Chefs, culinary culture, restaurants as dining destinations and gastronomy.
+      - Section labels: `Chefs`, `Restaurants`, `Gastronomy`
+      - Phrases: `chef opens restaurant`, `restaurant review`, `new restaurant opening`
+      - Keywords: `chef`, `restaurant`, `gastronomy`, `dining`, `restaurant review`, `chef's table`, `Michelin star`
+      - Foreign labels: —
+    - **22.01.03 · Food production, ingredients & culinary culture** `[PRIMARY]`
+      - Scope: Ingredients, food traditions, cuisines, food history and culinary culture.
+      - Section labels: `Food Culture`, `Ingredients`, `Cuisine`
+      - Phrases: `food culture`, `regional cuisine`, `seasonal ingredients`
+      - Keywords: `cuisine`, `ingredient`, `food culture`, `culinary tradition`, `regional food`, `seasonal food`
+      - Foreign labels: —
+  - **22.02 · Restaurants, reviews & dining** `[PRIMARY]`
+    - Scope: Restaurant reviews, restaurant guides, dining experiences, bars and hospitality.
+    - Section labels: `Restaurant Reviews`, `Dining`, `Where to Eat`
+    - Phrases: `best restaurants`, `restaurant guide`, `food critic review`, `where to eat`
+    - Keywords: `restaurant`, `dining`, `review`, `restaurant guide`, `bar`, `café`, `cafe`, `bistro`, `eatery`, `Michelin`, `tasting menu`
+    - Foreign labels: —
+  - **22.03 · Wine, beer & non-alcoholic drinks** `[PRIMARY]`
+    - Scope: Wine, spirits as editorial subject, beer, coffee, tea, cocktails and non-alcoholic beverages.
+    - Section labels: `Wine`, `Drinks`, `Beer`, `Coffee`, `Tea`
+    - Phrases: `wine tasting`, `vineyard harvest`, `craft beer`, `coffee culture`
+    - Keywords: `wine`, `vineyard`, `winery`, `beer`, `brewery`, `coffee`, `tea`, `cocktail`, `spirits`, `whisky`, `whiskey`, `non-alcoholic drink`
+    - Foreign labels: —
+  - **22.04 · Food industry, agriculture-to-table & nutrition** `[PRIMARY]`
+    - Scope: Food businesses, supermarkets, food supply, food safety, restaurant sector and culinary nutrition.
+    - Section labels: `Food Industry`, `Food Business`, `Food Safety`
+    - Phrases: `food supply chain`, `food safety recall`, `restaurant industry`, `food inflation`
+    - Keywords: `food industry`, `food business`, `food safety`, `food supply`, `food recall`, `restaurant industry`, `food inflation`, `nutrition`
+    - Foreign labels: —
+- **23 · Travel & tourism** `[PRIMARY]`
+  - Scope: Destinations, holidays, hotels, tourism, airlines, airports, rail, cruises, adventure travel and travel industries.
+  - Section labels: `Travel`, `Traveller`, `TravelMail`, `Ultratravel`, `Reise`, `Viajes`, `Voyages`
+  - Phrases: `destination guide`, `hotel review`, `airline route`, `tourism industry`, `travel advice`
+  - Keywords: `travel`, `tourism`, `holiday`, `vacation`, `destination`, `hotel`, `airline`, `airport`, `cruise`, `ferry`
+  - Foreign labels: `Reise`, `Viajes`, `Voyages`, `Traveller`
+  - Related section IDs: 25, 31
+  - Routing: Use for destinations, tourism, holidays and travel products. Airline/rail company results belong in Business; transport networks and policy belong in Transport.
+  - **23.01 · Destinations & travel features** `[PRIMARY]`
+    - Scope: Countries, cities, attractions, itineraries and destination features.
+    - Section labels: `Travel`, `Traveller`, `TravelMail`, `Ultratravel`, `Reise`, `Viajes`, `Voyages`
+    - Phrases: `travel guide`, `destination guide`, `where to stay`, `places to visit`, `city break`
+    - Keywords: `travel`, `destination`, `holiday`, `vacation`, `tourism`, `city break`, `itinerary`, `attraction`
+    - Foreign labels: —
+    - **23.01.01 · Countries, cities & destination guides** `[PRIMARY]`
+      - Scope: Destination-focused reports, attractions, cities, regions and itineraries.
+      - Section labels: `Destinations`, `City Guides`
+      - Phrases: `destination guide`, `things to do in`, `places to visit in`, `city guide`
+      - Keywords: `destination`, `city guide`, `travel guide`, `tourist attraction`, `itinerary`, `places to visit`
+      - Foreign labels: —
+    - **23.01.02 · Hotels, resorts & accommodation** `[PRIMARY]`
+      - Scope: Hotels, resorts, holiday rentals, accommodation reviews and hospitality.
+      - Section labels: `Hotels`, `Accommodation`, `Resorts`
+      - Phrases: `hotel review`, `new resort`, `best hotels`, `holiday rental`
+      - Keywords: `hotel`, `resort`, `accommodation`, `guesthouse`, `hostel`, `holiday rental`, `vacation rental`, `hospitality`
+      - Foreign labels: —
+    - **23.01.03 · Adventure, outdoor & experiential travel** `[PRIMARY]`
+      - Scope: Adventure holidays, outdoor activities, nature tourism, expeditions and cultural travel.
+      - Section labels: `Adventure Travel`, `Outdoor Travel`
+      - Phrases: `adventure holiday`, `walking holiday`, `wildlife safari`, `expedition travel`
+      - Keywords: `adventure travel`, `hiking holiday`, `trekking`, `safari`, `expedition`, `outdoor tourism`, `ecotourism`
+      - Foreign labels: —
+  - **23.02 · Airlines, airports & aviation travel** `[PRIMARY]`
+    - Scope: Airlines, air travel, airports, flight routes, passenger services and aviation tourism.
+    - Section labels: `Air Travel`, `Airlines`, `Airports`, `Aviation`
+    - Phrases: `flight cancellation`, `airline route`, `airport disruption`, `air travel demand`
+    - Keywords: `airline`, `airport`, `flight`, `aviation`, `air travel`, `airfare`, `aircraft`, `passenger route`, `airline route`
+    - Foreign labels: —
+  - **23.03 · Rail, road & sea travel** `[PRIMARY]`
+    - Scope: Passenger rail, ferries, cruises, road journeys and travel infrastructure.
+    - Section labels: `Rail Travel`, `Cruises`, `Ferries`, `Road Trips`
+    - Phrases: `rail holiday`, `cruise ship`, `ferry route`, `road trip itinerary`
+    - Keywords: `rail travel`, `train journey`, `cruise`, `ferry`, `road trip`, `passenger rail`, `sleeper train`
+    - Foreign labels: —
+  - **23.04 · Tourism industry & travel policy** `[PRIMARY]`
+    - Scope: Tourism businesses, visitor economies, tourism policy, travel operators and destination management.
+    - Section labels: `Tourism`, `Travel Industry`
+    - Phrases: `tourism industry`, `visitor numbers`, `tourism policy`, `travel operator`
+    - Keywords: `tourism`, `visitor economy`, `travel industry`, `tour operator`, `tourism policy`, `tourism board`, `tourism revenue`
+    - Foreign labels: —
+- **24 · Home, property & design** `[PRIMARY]`
+  - Scope: Residential and commercial property, housing markets, architecture, interiors, renovation, gardening and construction.
+  - Section labels: `Property`, `Real Estate`, `Home`, `Homes`, `House & Home`, `Homes & Gardens`, `Immobilien`, `myHOMEBOOK`
+  - Phrases: `house price index`, `property market`, `interior design`, `home renovation`, `garden design`
+  - Keywords: `property`, `real estate`, `housing`, `house prices`, `rent`, `architecture`, `interiors`, `furniture`, `renovation`, `gardening`, `construction`
+  - Foreign labels: `Immobilien`, `Home`, `Haus`, `Property`
+  - Related section IDs: 06, 07, 21, 25, 28
+  - Routing: Use for real-estate markets, housing, architecture, interiors, gardening and building. Household finance can also carry a Money tag.
+  - **24.01 · Property markets & housing** `[PRIMARY]`
+    - Scope: Housing markets, residential property, house prices, mortgages as housing market, rentals and housing policy.
+    - Section labels: `Property`, `Real Estate`, `Homes`, `Immobilien`, `Property News`
+    - Phrases: `house price index`, `property market`, `housing market`, `rental market`, `home sales`
+    - Keywords: `property`, `real estate`, `housing market`, `house price`, `home price`, `rental market`, `rent`, `mortgage market`, `residential`
+    - Foreign labels: —
+    - **24.01.01 · House prices, buying & selling** `[PRIMARY]`
+      - Scope: Property prices, buying and selling homes, estate agents and conveyancing.
+      - Section labels: `House Prices`, `Buying Property`
+      - Phrases: `house price index`, `home sales`, `property prices`
+      - Keywords: `house price`, `property price`, `home sale`, `estate agent`, `realtor`, `conveyancing`, `buying a home`
+      - Foreign labels: —
+    - **24.01.02 · Renting, landlords & housing supply** `[PRIMARY]`
+      - Scope: Rental markets, tenants, landlords, social housing supply and rental regulation.
+      - Section labels: `Renting`, `Rental Market`, `Housing`
+      - Phrases: `rental market`, `landlord rules`, `rent increase`, `housing supply`
+      - Keywords: `rent`, `rental`, `landlord`, `tenant`, `letting`, `housing supply`, `social housing`
+      - Foreign labels: —
+    - **24.01.03 · Commercial property & real estate investment** `[PRIMARY]`
+      - Scope: Offices, retail property, logistics property, commercial real estate and property investment.
+      - Section labels: `Commercial Property`, `Real Estate Investment`
+      - Phrases: `office property market`, `commercial real estate`, `property investment`
+      - Keywords: `commercial property`, `office market`, `real estate investment`, `retail property`, `industrial property`, `REIT`
+      - Foreign labels: —
+  - **24.02 · Architecture, interiors & home design** `[PRIMARY]`
+    - Scope: Residential architecture, interior design, furniture, home renovation and decorating.
+    - Section labels: `Home`, `Homes & Gardens`, `Interiors`, `House & Home`, `Design`, `myHOMEBOOK`
+    - Phrases: `interior design`, `home renovation`, `architect-designed home`, `decorating ideas`
+    - Keywords: `interior design`, `interiors`, `home design`, `architecture`, `renovation`, `decorating`, `furniture`, `home improvement`
+    - Foreign labels: —
+    - **24.02.01 · Architecture & residential design** `[PRIMARY]`
+      - Scope: Residential architecture, architects, building design and housing projects.
+      - Section labels: `Architecture`, `Residential Design`
+      - Phrases: `architect-designed house`, `new housing development`, `residential architecture`
+      - Keywords: `architecture`, `architect`, `residential design`, `housing development`, `building design`
+      - Foreign labels: —
+    - **24.02.02 · Interiors, furniture & decoration** `[PRIMARY]`
+      - Scope: Interior design, furniture, decoration, home styling and domestic spaces.
+      - Section labels: `Interiors`, `Furniture`, `Decor`
+      - Phrases: `interior design trend`, `furniture collection`, `home decorating`
+      - Keywords: `interiors`, `furniture`, `decor`, `decoration`, `home styling`, `interior designer`
+      - Foreign labels: —
+    - **24.02.03 · Renovation, DIY & home improvement** `[PRIMARY]`
+      - Scope: Home renovation, DIY, repairs, construction methods and home improvement.
+      - Section labels: `Renovation`, `DIY`, `Home Improvement`
+      - Phrases: `home renovation`, `DIY project`, `home improvement guide`
+      - Keywords: `renovation`, `DIY`, `home improvement`, `remodelling`, `remodeling`, `home repair`, `extension`, `loft conversion`
+      - Foreign labels: —
+  - **24.03 · Gardening, allotments & outdoor living** `[PRIMARY]`
+    - Scope: Gardening, plants, horticulture, gardens, landscaping and outdoor living.
+    - Section labels: `Gardening`, `Garden`, `Home & Garden`
+    - Phrases: `garden design`, `gardening tips`, `planting season`, `allotment gardening`
+    - Keywords: `garden`, `gardening`, `horticulture`, `plants`, `planting`, `landscaping`, `allotment`, `lawn`, `flowers`, `houseplants`
+    - Foreign labels: —
+  - **24.04 · Construction, planning & housing development** `[PRIMARY]`
+    - Scope: Construction industry, planning permissions, building projects, urban development and housing infrastructure.
+    - Section labels: `Construction`, `Planning`, `Development`
+    - Phrases: `planning permission`, `housing development`, `construction project`, `building regulations`
+    - Keywords: `construction`, `planning permission`, `building regulations`, `housing development`, `developer`, `building project`, `urban development`
+    - Foreign labels: —
+- **25 · Motors, transport & mobility** `[PRIMARY]`
+  - Scope: Cars, motorcycles, electric vehicles, road transport, public transport, freight, shipping and mobility policy.
+  - Section labels: `Motoring`, `Motors`, `Auto`, `Transport`, `Mobility`, `Driven`, `Auto BILD`, `InGear`
+  - Phrases: `car review`, `electric vehicle`, `public transport`, `rail infrastructure`, `shipping lane`
+  - Keywords: `car`, `automobile`, `motorcycle`, `EV`, `vehicle`, `transport`, `transit`, `bus`, `rail`, `shipping`, `freight`, `road safety`
+  - Foreign labels: `Auto`, `Motoring`, `Transport`, `Mobilität`
+  - Related section IDs: 06, 13, 23
+  - Routing: Use for vehicles, transport systems, mobility, roads, rail, aviation transport and shipping. Destination travel stories belong in Travel; shipping-company earnings belong in Business.
+  - **25.01 · Cars, motorbikes & vehicle reviews** `[PRIMARY]`
+    - Scope: New cars, vehicle tests, cars, motorcycles, reviews, launches and ownership.
+    - Section labels: `Motoring`, `Motors`, `Cars`, `Auto`, `Driven`, `Auto BILD`, `InGear`
+    - Phrases: `car review`, `new model launch`, `road test`, `electric vehicle review`, `motorcycle review`
+    - Keywords: `car`, `cars`, `automobile`, `auto`, `motorbike`, `motorcycle`, `vehicle review`, `road test`, `new model`, `motoring`
+    - Foreign labels: —
+    - **25.01.01 · Car launches, reviews & comparisons** `[PRIMARY]`
+      - Scope: New vehicle launches, car reviews, road tests and comparisons.
+      - Section labels: `Car Reviews`, `Road Tests`, `New Cars`
+      - Phrases: `new car launch`, `car review`, `road test`, `car comparison`
+      - Keywords: `car review`, `new car`, `road test`, `vehicle test`, `car comparison`, `automobile launch`
+      - Foreign labels: —
+    - **25.01.02 · Motorcycles & two-wheel transport** `[PRIMARY]`
+      - Scope: Motorcycles, scooters, motorbike reviews and two-wheel mobility.
+      - Section labels: `Motorcycles`, `Motorbikes`
+      - Phrases: `new motorcycle`, `motorbike review`, `scooter launch`
+      - Keywords: `motorcycle`, `motorbike`, `scooter`, `moped`, `two-wheeler`
+      - Foreign labels: —
+    - **25.01.03 · Classic cars, collectors & automotive culture** `[PRIMARY]`
+      - Scope: Classic cars, collectors, restoration, motorsport culture and automotive history.
+      - Section labels: `Classic Cars`, `Collecting Cars`
+      - Phrases: `classic car auction`, `vintage car restoration`, `collector car`
+      - Keywords: `classic car`, `vintage car`, `car collector`, `restoration`, `automotive history`
+      - Foreign labels: —
+  - **25.02 · Electric vehicles, batteries & charging** `[PRIMARY]`
+    - Scope: Electric vehicles, hybrids, batteries, charging networks and automotive electrification.
+    - Section labels: `Electric Cars`, `EV`, `Electric Vehicles`, `EVs`
+    - Phrases: `electric vehicle`, `EV charging`, `battery range`, `charging network`, `hybrid car`
+    - Keywords: `electric vehicle`, `EV`, `EVs`, `electric car`, `hybrid`, `plug-in hybrid`, `battery`, `charging station`, `charging network`
+    - Foreign labels: —
+  - **25.03 · Transport systems, roads & public transit** `[PRIMARY]`
+    - Scope: Roads, rail infrastructure, public transport, buses, metro systems and transport authorities.
+    - Section labels: `Transport`, `Transit`, `Public Transport`, `Mobility`
+    - Phrases: `public transport`, `rail infrastructure`, `road network`, `transport authority`
+    - Keywords: `transport`, `transit`, `public transport`, `bus`, `metro`, `subway`, `rail`, `road`, `highway`, `infrastructure`, `mobility`
+    - Foreign labels: —
+  - **25.04 · Shipping, ports & freight transport** `[PRIMARY]`
+    - Scope: Commercial shipping, ports, freight, cargo logistics, shipping lines and supply transport.
+    - Section labels: `Shipping`, `Ports`, `Freight`, `Logistics`
+    - Phrases: `container ship`, `port congestion`, `freight rates`, `shipping lane`
+    - Keywords: `shipping`, `port`, `freight`, `cargo`, `container ship`, `shipping line`, `maritime transport`, `logistics`, `tanker`
+    - Foreign labels: —
+  - **25.05 · Road safety, regulation & mobility policy** `[PRIMARY]`
+    - Scope: Traffic laws, vehicle regulation, road safety, licensing and mobility policy.
+    - Section labels: `Road Safety`, `Transport Policy`, `Motoring Law`
+    - Phrases: `road safety campaign`, `vehicle emissions standard`, `driving licence rules`
+    - Keywords: `road safety`, `traffic law`, `driving licence`, `driver licensing`, `vehicle regulation`, `transport policy`, `speed limit`, `traffic enforcement`
+    - Foreign labels: —
+- **26 · Work, careers & labour** `[PRIMARY]`
+  - Scope: Employment, jobs, recruitment, wages, workplace culture, industrial relations, careers and future of work.
+  - Section labels: `Work`, `Careers`, `Employment`, `Jobs`, `Beruf und Chance`, `Work & Careers`
+  - Phrases: `job vacancies`, `career advice`, `workplace culture`, `trade union action`, `future of work`
+  - Keywords: `work`, `career`, `employment`, `job`, `recruitment`, `wages`, `workplace`, `union`, `strike`, `labour`, `labor`
+  - Foreign labels: `Beruf`, `Carrières`, `Trabajo`
+  - Related section IDs: 05, 06, 07, 15
+  - Routing: Use for employment, recruitment, workplace conditions, labour relations, careers and skills. Aggregate unemployment or wage statistics can be primarily Economy.
+  - **26.01 · Employment, jobs & labour market** `[PRIMARY]`
+    - Scope: Jobs, hiring, unemployment, vacancies, labour-market changes and recruitment.
+    - Section labels: `Work`, `Careers`, `Employment`, `Jobs`, `Beruf und Chance`
+    - Phrases: `job vacancies`, `labour market`, `hiring freeze`, `unemployment figures`, `recruitment drive`
+    - Keywords: `jobs`, `employment`, `unemployment`, `labour market`, `labor market`, `vacancy`, `hiring`, `recruitment`, `workforce`, `job market`
+    - Foreign labels: —
+    - **26.01.01 · Recruitment, jobs & job market** `[PRIMARY]`
+      - Scope: Job adverts, recruitment, vacancies, hiring, redundancies and job-search information.
+      - Section labels: `Jobs`, `Recruitment`, `Job Market`
+      - Phrases: `job vacancies`, `recruitment drive`, `hiring freeze`, `mass layoffs`
+      - Keywords: `job`, `jobs`, `vacancy`, `recruitment`, `hiring`, `layoff`, `redundancy`, `job market`
+      - Foreign labels: —
+    - **26.01.02 · Wages, workplace rights & employment law** `[PRIMARY]`
+      - Scope: Pay, minimum wages, worker rights, workplace disputes and employment legislation.
+      - Section labels: `Employment Rights`, `Wages`, `Labour Law`
+      - Phrases: `minimum wage increase`, `employment tribunal`, `workplace rights`, `pay dispute`
+      - Keywords: `wages`, `salary`, `minimum wage`, `employment law`, `workplace rights`, `labour law`, `labor law`, `pay dispute`
+      - Foreign labels: —
+    - **26.01.03 · Unions, strikes & industrial action** `[PRIMARY]`
+      - Scope: Trade union campaigns, strikes, industrial action and collective bargaining.
+      - Section labels: `Unions`, `Strikes`, `Industrial Action`
+      - Phrases: `workers walk out`, `strike action`, `union ballot`, `industrial action`
+      - Keywords: `union`, `strike`, `industrial action`, `walkout`, `picket`, `collective bargaining`, `trade union`
+      - Foreign labels: —
+  - **26.02 · Workplace, management & professional life** `[PRIMARY]`
+    - Scope: Working conditions, management, office culture, leadership, remote work and professional life.
+    - Section labels: `Workplace`, `Management`, `Professional Life`
+    - Phrases: `return to office`, `remote working policy`, `workplace culture`, `management style`
+    - Keywords: `workplace`, `management`, `manager`, `remote work`, `hybrid work`, `working conditions`, `office culture`, `leadership`, `employee`
+    - Foreign labels: —
+  - **26.03 · Careers, skills & professional development** `[PRIMARY]`
+    - Scope: Career advice, professional qualifications, reskilling, leadership development and career changes.
+    - Section labels: `Careers`, `Career Advice`, `Professional Development`
+    - Phrases: `career change`, `professional development`, `skills training`, `career progression`
+    - Keywords: `career`, `careers`, `professional development`, `reskilling`, `upskilling`, `career progression`, `qualification`, `leadership training`
+    - Foreign labels: —
+  - **26.04 · Workplace technology & future of work** `[PRIMARY]`
+    - Scope: Automation, AI at work, future jobs, gig economy and changes in employment models.
+    - Section labels: `Future of Work`, `Work Technology`, `Gig Economy`
+    - Phrases: `future of work`, `AI at work`, `gig economy workers`, `workplace automation`
+    - Keywords: `future of work`, `gig economy`, `platform workers`, `automation at work`, `AI at work`, `remote working`, `hybrid working`
+    - Foreign labels: —
+- **27 · Consumer, retail & shopping** `[PRIMARY]`
+  - Scope: Product reviews, buying guides, consumer rights, retail, e-commerce, scams, recalls and consumer services.
+  - Section labels: `Consumer`, `Shopping`, `Buyline`, `IndyBest`, `Wirecutter`, `Guide d'achat`, `Shopping Guides`
+  - Phrases: `product review`, `buying guide`, `consumer rights`, `product recall`, `best products`
+  - Keywords: `consumer`, `shopping`, `retail`, `product review`, `buying guide`, `e-commerce`, `recall`, `refund`, `warranty`, `scam`
+  - Foreign labels: `Guida all'acquisto`, `Guide d'achat`
+  - Related section IDs: 06, 08, 21
+  - Routing: Use for consumer guidance, product tests, buying guides, retail and consumer rights. A company's financial results belong under Business.
+  - **27.01 · Product reviews & buying guides** `[PRIMARY]`
+    - Scope: Consumer product testing, product comparisons, buying guides and recommendation journalism.
+    - Section labels: `Shopping`, `Buyline`, `IndyBest`, `Wirecutter`, `Product Reviews`, `Guide d'achat`
+    - Phrases: `best products`, `product review`, `buying guide`, `tested and reviewed`, `which one to buy`
+    - Keywords: `product review`, `buying guide`, `best`, `tested`, `comparison`, `review`, `recommended`, `top picks`, `consumer guide`
+    - Foreign labels: —
+    - **27.01.01 · Electronics, appliances & gadgets** `[PRIMARY]`
+      - Scope: Consumer electronics, home appliances, personal devices and product testing.
+      - Section labels: `Electronics`, `Appliances`, `Gadgets`
+      - Phrases: `best smartphone`, `best laptop`, `washing machine review`, `headphone test`
+      - Keywords: `smartphone`, `laptop`, `headphones`, `television`, `TV`, `appliance`, `washing machine`, `vacuum cleaner`, `camera`
+      - Foreign labels: —
+    - **27.01.02 · Home, garden & lifestyle products** `[PRIMARY]`
+      - Scope: Furniture, home goods, garden products, kitchenware and household purchases.
+      - Section labels: `Home Products`, `Garden Products`
+      - Phrases: `best garden tools`, `kitchen appliance review`, `mattress review`
+      - Keywords: `mattress`, `furniture`, `kitchenware`, `garden tools`, `home product`, `household goods`
+      - Foreign labels: —
+    - **27.01.03 · Fashion, beauty & personal products** `[PRIMARY]`
+      - Scope: Clothing, footwear, beauty, grooming and personal product testing.
+      - Section labels: `Fashion Shopping`, `Beauty Shopping`
+      - Phrases: `best skincare products`, `clothing review`, `best running shoes`
+      - Keywords: `clothing`, `shoes`, `footwear`, `skincare products`, `makeup products`, `beauty products`, `personal care`
+      - Foreign labels: —
+  - **27.02 · Consumer rights, scams & protection** `[PRIMARY]`
+    - Scope: Consumer complaints, product safety, recalls, refunds, warranties and consumer legislation.
+    - Section labels: `Consumer Affairs`, `Consumer Rights`, `Consumer Protection`
+    - Phrases: `product recall`, `consumer watchdog`, `refund rights`, `consumer complaint`
+    - Keywords: `consumer`, `consumer rights`, `consumer protection`, `product recall`, `refund`, `warranty`, `complaint`, `unsafe product`, `trading standards`
+    - Foreign labels: —
+    - **27.02.01 · Product safety, recalls & standards** `[PRIMARY]`
+      - Scope: Product safety warnings, recalls, defective goods and consumer product standards.
+      - Section labels: `Product Safety`, `Recalls`
+      - Phrases: `product safety recall`, `defective product`, `safety warning`
+      - Keywords: `product recall`, `safety recall`, `defective`, `unsafe product`, `product safety`, `standards`
+      - Foreign labels: —
+    - **27.02.02 · Scams, complaints & consumer redress** `[PRIMARY]`
+      - Scope: Consumer scams, complaints, compensation, refunds and dispute resolution.
+      - Section labels: `Scams`, `Consumer Complaints`
+      - Phrases: `consumer scam`, `refund dispute`, `compensation claim`
+      - Keywords: `consumer scam`, `complaint`, `refund`, `compensation`, `redress`, `ombudsman`, `consumer dispute`
+      - Foreign labels: —
+    - **27.02.03 · Shopping, retail & e-commerce** `[PRIMARY]`
+      - Scope: Retailers, shopping trends, online shopping, sales events and retail consumer behaviour.
+      - Section labels: `Shopping`, `Retail`, `E-commerce`
+      - Phrases: `online shopping`, `retail sales`, `shopping trend`, `Black Friday deals`
+      - Keywords: `shopping`, `retail`, `e-commerce`, `online store`, `online shopping`, `Black Friday`, `sales event`, `supermarket`
+      - Foreign labels: —
+  - **27.03 · Consumer technology, subscriptions & digital services** `[PRIMARY]`
+    - Scope: Consumer-facing digital services, subscriptions, mobile plans, broadband packages and platform services.
+    - Section labels: `Consumer Technology`, `Subscriptions`, `Digital Services`
+    - Phrases: `subscription price increase`, `broadband deal`, `mobile plan comparison`
+    - Keywords: `subscription`, `broadband deal`, `mobile plan`, `streaming subscription`, `digital service`, `consumer technology`
+    - Foreign labels: —
+- **28 · Agriculture, rural affairs & food systems** `[PRIMARY]`
+  - Scope: Farming, crops, livestock, agribusiness, fisheries, forestry, rural life, food security and agriculture policy.
+  - Section labels: `Agriculture`, `Farming`, `Rural Affairs`, `Seeds of Gold`, `Countryside`
+  - Phrases: `crop yields`, `farm subsidy`, `rural development`, `food security`, `agricultural technology`
+  - Keywords: `agriculture`, `farm`, `farming`, `crop`, `livestock`, `rural`, `fisheries`, `forestry`, `food security`
+  - Foreign labels: `Landwirtschaft`, `Agriculture`, `Agricultura`
+  - Related section IDs: 13, 22, 30
+  - Routing: Use for farming, rural affairs, fisheries and agricultural production. Restaurant/recipe coverage belongs in Food; environmental impacts may be tagged Environment.
+  - **28.01 · Agriculture, farming & agribusiness** `[PRIMARY]`
+    - Scope: Farming, crops, livestock, farm economics, agricultural technology and agribusiness.
+    - Section labels: `Agriculture`, `Farming`, `Agribusiness`, `Seeds of Gold`
+    - Phrases: `farm income`, `crop yields`, `agricultural production`, `farmers' union`, `farm subsidy`
+    - Keywords: `agriculture`, `farming`, `farmer`, `farm`, `crop`, `livestock`, `agribusiness`, `harvest`, `agricultural`
+    - Foreign labels: —
+    - **28.01.01 · Crops, livestock & farm production** `[PRIMARY]`
+      - Scope: Crop farming, livestock, dairy, poultry, fisheries and farm production.
+      - Section labels: `Farming`, `Crops`, `Livestock`
+      - Phrases: `crop harvest`, `dairy farming`, `livestock production`
+      - Keywords: `crop`, `livestock`, `dairy`, `poultry`, `farm production`, `harvest`, `cattle`, `sheep`, `pig farming`
+      - Foreign labels: —
+    - **28.01.02 · Agricultural policy, land & subsidies** `[PRIMARY]`
+      - Scope: Farm policy, subsidies, land use, rural regulation and agricultural trade.
+      - Section labels: `Farm Policy`, `Agricultural Policy`
+      - Phrases: `farm subsidy`, `agricultural policy`, `rural land use`
+      - Keywords: `farm subsidy`, `agricultural policy`, `land use`, `CAP`, `farm regulation`, `rural policy`
+      - Foreign labels: —
+    - **28.01.03 · Agricultural technology & food systems** `[PRIMARY]`
+      - Scope: Agtech, farm technology, seeds, fertiliser, food security and agricultural innovation.
+      - Section labels: `Agtech`, `Food Systems`, `Food Security`
+      - Phrases: `precision agriculture`, `food security`, `agricultural technology`
+      - Keywords: `agtech`, `precision agriculture`, `farm technology`, `seed`, `fertiliser`, `fertilizer`, `food security`, `food system`
+      - Foreign labels: —
+  - **28.02 · Rural affairs & countryside** `[PRIMARY]`
+    - Scope: Rural communities, rural development, countryside policy and rural services.
+    - Section labels: `Rural Affairs`, `Countryside`, `Rural News`
+    - Phrases: `rural community`, `rural development`, `countryside access`
+    - Keywords: `rural`, `countryside`, `village`, `rural development`, `rural services`, `country life`
+    - Foreign labels: —
+  - **28.03 · Fisheries, forestry & land management** `[PRIMARY]`
+    - Scope: Commercial fishing, forestry, timber, land management and marine resources.
+    - Section labels: `Fisheries`, `Forestry`, `Land Management`
+    - Phrases: `fishing industry`, `forestry management`, `timber production`
+    - Keywords: `fisheries`, `fishing`, `forestry`, `timber`, `land management`, `forestry service`, `aquaculture`
+    - Foreign labels: —
+- **29 · Religion, belief & ethics** `[PRIMARY]`
+  - Scope: Religious institutions, faith communities, religious practice, belief, ethics, secularism and religious freedom.
+  - Section labels: `Religion`, `Faith`, `Belief`, `Ethics`, `Religious Affairs`, `Religions`
+  - Phrases: `religious leader`, `religious festival`, `faith community`, `religious freedom`, `ethical debate`
+  - Keywords: `religion`, `faith`, `belief`, `church`, `mosque`, `synagogue`, `temple`, `clergy`, `ethics`, `secularism`
+  - Foreign labels: `Religion`, `Glaube`, `Religión`, `Religione`
+  - Related section IDs: 05, 18
+  - Routing: Use for religious institutions, faith communities, practice and ethics. A political dispute over religious policy may be primarily Politics.
+  - **29.01 · Religious institutions & communities** `[PRIMARY]`
+    - Scope: Religious institutions, organisations, leaders, congregations and religious community affairs.
+    - Section labels: `Religion`, `Faith`, `Religious Affairs`, `Church`, `Faith Communities`
+    - Phrases: `religious leader`, `faith community`, `church congregation`, `religious institution`
+    - Keywords: `religion`, `faith`, `church`, `mosque`, `synagogue`, `temple`, `monastery`, `clergy`, `congregation`, `bishop`, `imam`, `rabbi`
+    - Foreign labels: —
+    - **29.01.01 · Christianity & churches** `[PRIMARY]`
+      - Scope: Christian denominations, churches, clergy, Christian institutions and community affairs.
+      - Section labels: `Christianity`, `Church News`
+      - Phrases: `church leaders`, `Christian denomination`, `church congregation`
+      - Keywords: `Christian`, `Christianity`, `church`, `bishop`, `pope`, `priest`, `pastor`, `Vatican`
+      - Foreign labels: —
+    - **29.01.02 · Islam & Muslim communities** `[PRIMARY]`
+      - Scope: Islamic institutions, Muslim communities, mosques, scholars and religious affairs.
+      - Section labels: `Islam`, `Muslim Communities`
+      - Phrases: `Muslim community`, `Islamic scholars`, `mosque leaders`
+      - Keywords: `Islam`, `Muslim`, `mosque`, `imam`, `Quran`, `Ramadan`, `Eid`
+      - Foreign labels: —
+    - **29.01.03 · Judaism, Hinduism, Buddhism & other faiths** `[PRIMARY]`
+      - Scope: Jewish, Hindu, Buddhist, Sikh and other religious communities and institutions.
+      - Section labels: `Judaism`, `Hinduism`, `Buddhism`, `Sikhism`
+      - Phrases: `religious festival`, `temple community`, `Jewish community`
+      - Keywords: `Judaism`, `Jewish`, `Hindu`, `Hinduism`, `Buddhist`, `Buddhism`, `Sikh`, `Sikhism`, `temple`, `synagogue`, `gurdwara`
+      - Foreign labels: —
+  - **29.02 · Religious festivals, practice & belief** `[PRIMARY]`
+    - Scope: Religious holidays, worship, rituals, traditions, beliefs and faith practices.
+    - Section labels: `Religious Festivals`, `Worship`, `Faith & Belief`
+    - Phrases: `religious festival`, `holy day`, `religious pilgrimage`, `worship service`
+    - Keywords: `festival`, `worship`, `prayer`, `pilgrimage`, `holy day`, `religious ritual`, `fasting`, `faith practice`
+    - Foreign labels: —
+  - **29.03 · Ethics, morality & secularism** `[PRIMARY]`
+    - Scope: Ethical debates, bioethics, secularism, religious freedom and moral philosophy in public affairs.
+    - Section labels: `Ethics`, `Morality`, `Secularism`, `Religious Freedom`
+    - Phrases: `ethical debate`, `religious freedom`, `bioethics debate`, `secular state`
+    - Keywords: `ethics`, `ethical`, `morality`, `secularism`, `religious freedom`, `bioethics`, `moral philosophy`, `conscience`
+    - Foreign labels: —
+- **30 · Animals, pets & wildlife** `[PRIMARY]`
+  - Scope: Wildlife, conservation, pets, veterinary matters, animal welfare, zoos and human-animal relations.
+  - Section labels: `Animals`, `Pets`, `Wildlife`, `Nature`, `Animal Welfare`
+  - Phrases: `endangered species`, `pet care`, `animal welfare`, `wildlife conservation`, `veterinary care`
+  - Keywords: `animal`, `animals`, `pet`, `pets`, `wildlife`, `dog`, `cat`, `veterinary`, `vet`, `conservation`
+  - Foreign labels: `Animaux`, `Tiere`, `Animales`
+  - Related section IDs: 13, 22
+  - Routing: Use for pets, wildlife, animal welfare and veterinary affairs. Ecosystem or habitat policy may be primarily Environment.
+  - **30.01 · Wildlife & animal conservation** `[PRIMARY]`
+    - Scope: Wild animals, endangered species, habitats, conservation and wildlife protection.
+    - Section labels: `Wildlife`, `Animals`, `Biodiversity`, `Nature`
+    - Phrases: `endangered species`, `wildlife conservation`, `animal habitat`, `wildlife rescue`
+    - Keywords: `wildlife`, `wild animal`, `endangered species`, `animal conservation`, `habitat`, `species`, `biodiversity`, `conservation`
+    - Foreign labels: —
+  - **30.02 · Pets, animal care & veterinary affairs** `[PRIMARY]`
+    - Scope: Domestic animals, pets, veterinary care, animal health and pet ownership.
+    - Section labels: `Pets`, `Pet Care`, `Animals`
+    - Phrases: `pet health`, `veterinary care`, `animal shelter`, `pet adoption`
+    - Keywords: `pet`, `dog`, `cat`, `veterinary`, `vet`, `animal shelter`, `pet care`, `pet owner`, `animal health`
+    - Foreign labels: —
+  - **30.03 · Animal welfare, rights & human-animal conflict** `[PRIMARY]`
+    - Scope: Animal cruelty, animal rights, welfare regulation, dangerous animals and human-wildlife conflict.
+    - Section labels: `Animal Welfare`, `Animal Rights`
+    - Phrases: `animal cruelty case`, `animal welfare law`, `human-wildlife conflict`
+    - Keywords: `animal welfare`, `animal rights`, `animal cruelty`, `poaching`, `wildlife crime`, `human-wildlife conflict`
+    - Foreign labels: —
+  - **30.04 · Zoos, aquariums & animal attractions** `[PRIMARY]`
+    - Scope: Zoos, aquariums, animal parks, conservation breeding and animal attractions.
+    - Section labels: `Zoos`, `Aquariums`, `Animal Parks`
+    - Phrases: `zoo breeding programme`, `aquarium opening`, `animal park`
+    - Keywords: `zoo`, `aquarium`, `animal park`, `safari park`, `wildlife park`, `conservation breeding`
+    - Foreign labels: —
+- **31 · Weather, disasters & natural hazards** `[PRIMARY]`
+  - Scope: Weather forecasts, severe weather, natural disasters, geophysical hazards, emergency response and recovery.
+  - Section labels: `Weather`, `Forecast`, `Wetter`, `Météo`, `Natural Disasters`, `Emergency`
+  - Phrases: `weather forecast`, `severe weather warning`, `earthquake strikes`, `natural disaster`, `storm warning`
+  - Keywords: `weather`, `forecast`, `temperature`, `storm`, `flood`, `earthquake`, `volcano`, `wildfire`, `hurricane`, `disaster`
+  - Foreign labels: `Wetter`, `Météo`, `Tiempo`
+  - Related section IDs: 03, 13, 02
+  - Routing: Use for forecasts, weather service and natural hazards. Climate trends and emissions policy belong in Environment; local emergency response can be primarily Local or Crime/Public Safety.
+  - **31.01 · Weather forecasts & conditions** `[PRIMARY]`
+    - Scope: Daily weather, forecasts, temperatures, storms, rainfall, snow, seasonal conditions and weather services.
+    - Section labels: `Weather`, `Forecast`, `Wetter`, `Météo`, `Tiempo`
+    - Phrases: `weather forecast`, `temperature forecast`, `weather warning`, `weekend weather`, `rainfall forecast`
+    - Keywords: `weather`, `forecast`, `temperature`, `rain`, `snow`, `wind`, `storm`, `heatwave`, `cold snap`, `humidity`, `meteorological`, `Met Office`
+    - Foreign labels: —
+    - **31.01.01 · Daily forecasts & local conditions** `[PRIMARY]`
+      - Scope: Short-range weather forecasts, temperatures and local weather reports.
+      - Section labels: `Weather Forecast`, `Local Weather`
+      - Phrases: `today's forecast`, `tomorrow's weather`, `local weather forecast`
+      - Keywords: `forecast`, `today's weather`, `tomorrow`, `temperature`, `rainfall`, `sunshine`, `wind speed`
+      - Foreign labels: —
+    - **31.01.02 · Severe weather warnings & seasonal extremes** `[PRIMARY]`
+      - Scope: Heatwaves, cold waves, blizzards, severe storms and weather alerts.
+      - Section labels: `Severe Weather`, `Weather Warning`
+      - Phrases: `severe weather warning`, `heatwave alert`, `storm warning`, `winter weather alert`
+      - Keywords: `weather warning`, `heatwave`, `cold wave`, `blizzard`, `severe storm`, `flood warning`, `snow warning`, `weather alert`
+      - Foreign labels: —
+    - **31.01.03 · Climate patterns & seasonal outlooks** `[PRIMARY]`
+      - Scope: Seasonal forecasts, El Niño/La Niña, monsoons and climate-related weather patterns.
+      - Section labels: `Seasonal Outlook`, `Climate Patterns`
+      - Phrases: `seasonal weather outlook`, `El Niño forecast`, `monsoon season`
+      - Keywords: `El Niño`, `La Niña`, `monsoon`, `seasonal forecast`, `seasonal outlook`, `jet stream`, `weather pattern`
+      - Foreign labels: —
+  - **31.02 · Natural disasters & geophysical hazards** `[PRIMARY]`
+    - Scope: Earthquakes, volcanoes, tsunamis, landslides and major natural hazard events.
+    - Section labels: `Natural Disasters`, `Disasters`, `Earthquakes`, `Volcanoes`
+    - Phrases: `earthquake strikes`, `volcanic eruption`, `tsunami warning`, `landslide disaster`
+    - Keywords: `earthquake`, `volcano`, `volcanic eruption`, `tsunami`, `landslide`, `avalanche`, `aftershock`, `seismic`, `magnitude`
+    - Foreign labels: —
+    - **31.02.01 · Earthquakes, volcanoes & tsunamis** `[PRIMARY]`
+      - Scope: Seismic events, eruptions, tsunami warnings and geophysical monitoring.
+      - Section labels: `Earthquakes`, `Volcanoes`, `Tsunamis`
+      - Phrases: `earthquake magnitude`, `volcanic eruption`, `tsunami warning`
+      - Keywords: `earthquake`, `seismic`, `volcano`, `eruption`, `tsunami`, `aftershock`, `magnitude`
+      - Foreign labels: —
+    - **31.02.02 · Floods, storms, wildfires & landslides** `[PRIMARY]`
+      - Scope: Natural hazard events including flooding, hurricanes, cyclones, wildfires and landslides.
+      - Section labels: `Floods`, `Storms`, `Wildfires`, `Hurricanes`
+      - Phrases: `flash flood`, `tropical cyclone`, `wildfire spreads`, `landslide warning`
+      - Keywords: `flood`, `flash flood`, `hurricane`, `cyclone`, `typhoon`, `wildfire`, `bushfire`, `landslide`, `storm surge`, `tornado`
+      - Foreign labels: —
+  - **31.03 · Disaster response & emergency recovery** `[PRIMARY]`
+    - Scope: Disaster response, search and rescue, recovery, humanitarian consequences and emergency preparedness.
+    - Section labels: `Disaster Response`, `Emergency Recovery`
+    - Phrases: `search and rescue operation`, `disaster recovery`, `emergency shelter`
+    - Keywords: `disaster response`, `search and rescue`, `emergency shelter`, `recovery`, `evacuation`, `relief operation`, `emergency management`
+    - Foreign labels: —
+- **32 · Obituaries, people & tributes** `[PRIMARY]`
+  - Scope: Obituaries, death notices, memorials, tributes and retrospective coverage of notable lives.
+  - Section labels: `Obituaries`, `Deaths`, `Tributes`, `Memorials`, `People`
+  - Phrases: `obituary`, `has died`, `dies aged`, `memorial service`, `tributes paid`
+  - Keywords: `obituary`, `death notice`, `died`, `dies`, `tribute`, `memorial`, `legacy`, `remembrance`
+  - Foreign labels: `Nekrolog`, `Nécrologie`, `Necrologi`
+  - Related section IDs: 20, 34, 09
+  - Routing: Use for obituaries, death notices and memorials. A celebrity death reported as breaking news can be filed under Entertainment or News with an obituary/tribute overlay.
+  - **32.01 · Obituaries & death notices** `[PRIMARY]`
+    - Scope: Obituaries, death announcements and retrospective accounts of people who have died.
+    - Section labels: `Obituaries`, `Obituary`, `Deaths`, `Death Notices`, `Necrology`
+    - Phrases: `obituary`, `has died`, `dies aged`, `tributes paid to`, `remembering`
+    - Keywords: `obituary`, `obituaries`, `died`, `dies aged`, `death notice`, `in memoriam`, `tribute`, `remembering`
+    - Foreign labels: —
+  - **32.02 · Tributes, memorials & commemorations** `[PRIMARY]`
+    - Scope: Memorials, public tributes, anniversaries of notable deaths and commemorations.
+    - Section labels: `Tributes`, `Memorials`, `Commemorations`
+    - Phrases: `tributes to`, `memorial service`, `anniversary of death`, `in memory of`
+    - Keywords: `tribute`, `memorial`, `commemoration`, `in memory`, `remembrance`, `memorial service`
+    - Foreign labels: —
+  - **32.03 · Public figures & notable lives** `[PRIMARY]`
+    - Scope: News about public figures' life milestones, biographical milestones and legacy, where not primarily entertainment or politics.
+    - Section labels: `People`, `Notable People`, `Profiles`
+    - Phrases: `life and legacy`, `career and legacy`, `the life of`
+    - Keywords: `legacy`, `life story`, `biography`, `public figure`, `notable figure`, `career retrospective`
+    - Foreign labels: —
+- **33 · Listings, games & service** `[PRIMARY]`
+  - Scope: TV and radio listings, puzzles, quizzes, horoscopes, lottery, traffic, events, public notices and classified service material.
+  - Section labels: `Listings`, `Puzzles`, `Games`, `TV Listings`, `Radio Listings`, `Events`, `Notices`, `Classifieds`, `Appointments`
+  - Phrases: `TV guide`, `daily crossword`, `lottery results`, `what's on this weekend`, `public notice`
+  - Keywords: `listing`, `puzzle`, `crossword`, `sudoku`, `quiz`, `horoscope`, `lottery`, `traffic`, `events`, `classified`, `announcement`
+  - Foreign labels: `Juegos`, `Jeux`, `Spiele`, `Kreuzworträtsel`
+  - Related section IDs: 23, 31, 35
+  - Routing: Use for listings, puzzles, schedules, horoscopes, service updates, events, notices and classified material. These are often service products rather than conventional news reports.
+  - **33.01 · TV, radio & streaming listings** `[PRIMARY]`
+    - Scope: Programme schedules, television guides, radio schedules, broadcast listings and viewing guides.
+    - Section labels: `TV Listings`, `TV Guide`, `Radio Listings`, `What to Watch`, `TV/Radio`
+    - Phrases: `TV guide`, `tonight on TV`, `what to watch`, `radio schedule`, `programme listings`
+    - Keywords: `TV listings`, `TV guide`, `television schedule`, `radio schedule`, `programme guide`, `program listings`, `what to watch`
+    - Foreign labels: —
+  - **33.02 · Puzzles, crosswords & quizzes** `[PRIMARY]`
+    - Scope: Crosswords, word games, sudoku, quizzes, logic puzzles and brain teasers.
+    - Section labels: `Puzzles`, `Games`, `Crossword`, `Sudoku`, `Quiz`
+    - Phrases: `daily crossword`, `sudoku puzzle`, `word puzzle`, `daily quiz`, `brain teaser`
+    - Keywords: `puzzle`, `crossword`, `sudoku`, `quiz`, `word game`, `brain teaser`, `logic puzzle`, `cryptic crossword`, `wordsearch`, `word search`
+    - Foreign labels: —
+    - **33.02.01 · Crosswords & word puzzles** `[PRIMARY]`
+      - Scope: Crosswords, cryptic crosswords, word searches, word games and language puzzles.
+      - Section labels: `Crosswords`, `Word Games`
+      - Phrases: `cryptic crossword`, `daily crossword`, `word search puzzle`
+      - Keywords: `crossword`, `cryptic`, `word puzzle`, `word search`, `anagram`, `word game`
+      - Foreign labels: —
+    - **33.02.02 · Sudoku, logic & number puzzles** `[PRIMARY]`
+      - Scope: Sudoku, number puzzles, logic problems and mathematical brain teasers.
+      - Section labels: `Sudoku`, `Logic Puzzles`
+      - Phrases: `sudoku puzzle`, `number puzzle`, `logic brain teaser`
+      - Keywords: `sudoku`, `number puzzle`, `logic puzzle`, `brain teaser`, `math puzzle`
+      - Foreign labels: —
+    - **33.02.03 · Quizzes, trivia & competitions** `[PRIMARY]`
+      - Scope: Knowledge quizzes, trivia, competitions, reader contests and prize draws.
+      - Section labels: `Quizzes`, `Trivia`, `Competitions`, `Contests`
+      - Phrases: `daily quiz`, `general knowledge quiz`, `prize draw`, `reader competition`
+      - Keywords: `quiz`, `trivia`, `competition`, `contest`, `prize draw`, `giveaway`, `reader poll`
+      - Foreign labels: —
+  - **33.03 · Horoscopes, lottery & games of chance** `[PRIMARY]`
+    - Scope: Horoscopes, lottery results, draws, results and entertainment-oriented games of chance.
+    - Section labels: `Horoscopes`, `Lottery`, `Lotto`, `Games of Chance`, `Para Manalo`
+    - Phrases: `lottery results`, `winning numbers`, `daily horoscope`, `jackpot draw`
+    - Keywords: `lottery`, `lotto`, `winning numbers`, `jackpot`, `draw`, `horoscope`, `astrology`, `zodiac`
+    - Foreign labels: —
+  - **33.04 · Weather, traffic & practical service information** `[PRIMARY]`
+    - Scope: Service updates, travel disruption, traffic, public notices and practical information.
+    - Section labels: `Traffic`, `Service Updates`, `Weather Service`, `Travel Updates`
+    - Phrases: `traffic updates`, `commuter disruption`, `service status`, `road closures`
+    - Keywords: `traffic`, `road closure`, `service disruption`, `travel update`, `commuter`, `service status`, `public information`
+    - Foreign labels: —
+  - **33.05 · Events, what's on & cultural listings** `[PRIMARY]`
+    - Scope: Event calendars, exhibitions, theatre listings, festivals, concerts and local what's-on guides.
+    - Section labels: `What's On`, `Events`, `Listings`, `The Guide`, `TimeOut`
+    - Phrases: `what's on this weekend`, `event listings`, `concert calendar`, `arts listings`
+    - Keywords: `what's on`, `events`, `event listings`, `calendar`, `concert listings`, `theatre listings`, `exhibition listings`, `festival calendar`
+    - Foreign labels: —
+  - **33.06 · Public notices, announcements & classifieds** `[PRIMARY]`
+    - Scope: Public notices, births, marriages, deaths, legal notices, appointments and classified advertisements.
+    - Section labels: `Notices`, `Announcements`, `Classifieds`, `Appointments`, `Public Notices`
+    - Phrases: `public notice`, `birth announcement`, `wedding announcement`, `classified advertisement`, `legal notice`
+    - Keywords: `public notice`, `announcement`, `classified`, `appointment`, `birth`, `marriage`, `wedding`, `legal notice`, `tender notice`, `obituary notice`
+    - Foreign labels: —
+- **34 · Features & human interest** `[PRIMARY]`
+  - Scope: Human-interest narratives, first-person accounts, extraordinary personal stories, celebrity lives and profiles of ordinary people.
+  - Section labels: `Features`, `Real Life`, `Human Interest`, `True Confessions`, `People`, `Weird News`, `Royals`
+  - Phrases: `real life story`, `my story`, `tells her story`, `unusual story`, `community hero`
+  - Keywords: `feature`, `human interest`, `real life`, `personal story`, `profile`, `first person`, `weird`, `unusual`, `royal`, `celebrity life`
+  - Foreign labels: `Real Life`, `True Confessions`, `Nöje`, `Royals`
+  - Related section IDs: 05, 20, 21, 18
+  - Routing: Use for narrative human-interest and real-life features when the personal story is the main editorial subject. Use Society for structural social reporting and the relevant specialist desk for celebrity, health or lifestyle advice.
+  - **34.01 · Human interest & real-life stories** `[PRIMARY]`
+    - Scope: Personal experiences, unusual life events, extraordinary individuals and human-interest reporting.
+    - Section labels: `Real Life`, `Human Interest`, `True Confessions`, `People`, `Hearts & Minds`
+    - Phrases: `real life story`, `one woman's story`, `one man's story`, `tells her story`, `tells his story`, `true story`
+    - Keywords: `real life`, `human interest`, `true story`, `personal story`, `life story`, `everyday people`, `ordinary people`
+    - Foreign labels: —
+    - **34.01.01 · Personal stories & first-person accounts** `[PRIMARY]`
+      - Scope: First-person narratives, confessions, lived experiences and personal testimony.
+      - Section labels: `First Person`, `True Confessions`, `Personal Stories`
+      - Phrases: `my story`, `I never thought`, `I survived`, `my experience`, `in my own words`
+      - Keywords: `first person`, `personal account`, `my story`, `true story`, `confession`, `lived experience`, `personal testimony`
+      - Foreign labels: —
+    - **34.01.02 · Unusual lives, extraordinary events & viral stories** `[PRIMARY]`
+      - Scope: Unusual incidents, remarkable individuals, viral human stories and novelty reporting.
+      - Section labels: `Weird News`, `Weird But True`, `Unusual`, `Viral`
+      - Phrases: `weird but true`, `bizarre incident`, `unusual story`, `viral sensation`
+      - Keywords: `weird`, `bizarre`, `unusual`, `viral`, `extraordinary`, `remarkable`, `odd story`, `strange incident`
+      - Foreign labels: —
+    - **34.01.03 · Profiles of ordinary people & community stories** `[PRIMARY]`
+      - Scope: People-focused features about everyday individuals and local communities.
+      - Section labels: `People`, `Community Profiles`
+      - Phrases: `ordinary people`, `community hero`, `local resident tells`
+      - Keywords: `ordinary people`, `community hero`, `resident`, `local people`, `personal profile`
+      - Foreign labels: —
+  - **34.02 · Celebrity lives & royal coverage** `[PRIMARY]`
+    - Scope: Celebrity personal lives, royal families, public ceremonies, royal engagements and celebrity human-interest.
+    - Section labels: `Royals`, `Celebrity Life`, `Royal News`, `Stars`
+    - Phrases: `royal family`, `royal engagement`, `celebrity wedding`, `celebrity baby`, `royal appearance`
+    - Keywords: `royal`, `royals`, `monarchy`, `king`, `queen`, `prince`, `princess`, `celebrity wedding`, `celebrity divorce`, `celebrity baby`
+    - Foreign labels: —
+  - **34.03 · Profiles, milestones & life transitions** `[PRIMARY]`
+    - Scope: Human stories around milestones, ageing, grief, marriage, parenthood, retirement and other life transitions.
+    - Section labels: `Life Stories`, `Real People`, `Life & Times`
+    - Phrases: `life after`, `starting over`, `life-changing experience`, `after retirement`
+    - Keywords: `life transition`, `starting over`, `retirement story`, `grief story`, `life after`, `milestone`
+    - Foreign labels: —
+- **35 · Digital & multimedia channels** `[OVERLAY ONLY]`
+  - Scope: Presentation and distribution channels that may wrap stories from any subject section; not mutually exclusive primary topics.
+  - Section labels: `Video`, `Podcasts`, `Audio`, `Live`, `Live Blogs`, `Newsletters`, `Interactive`, `Graphics`, `Galleries`, `Reader Center`
+  - Phrases: `live blog`, `watch the video`, `listen to the podcast`, `interactive map`, `sign up for our newsletter`
+  - Keywords: `video`, `podcast`, `audio`, `live`, `newsletter`, `interactive`, `graphic`, `gallery`, `alert`, `archive`
+  - Foreign labels: `Audio`, `Video`, `Podcast`
+  - **35.01 · Live blogs & rolling updates** `[OVERLAY ONLY]`
+    - Scope: Chronological live coverage and continuously updated event pages.
+    - Section labels: `Live`, `Live Blog`, `Live Updates`, `Aftonbladet Direkt`, `Live Coverage`
+    - Phrases: `live blog`, `live updates`, `as it happened`, `rolling coverage`, `minute by minute`
+    - Keywords: `live blog`, `live updates`, `live coverage`, `rolling`, `minute by minute`, `as it happened`
+    - Foreign labels: —
+  - **35.02 · Video, photo & galleries** `[OVERLAY ONLY]`
+    - Scope: Video-first reports, photojournalism, image galleries and visual packages.
+    - Section labels: `Video`, `Videos`, `Photos`, `Pictures`, `Galleries`, `Photo Essay`
+    - Phrases: `watch the video`, `photo gallery`, `in pictures`, `video report`, `images from`
+    - Keywords: `video`, `videos`, `photo gallery`, `gallery`, `in pictures`, `photographs`, `photo essay`, `visual story`
+    - Foreign labels: —
+  - **35.03 · Podcasts, audio & radio products** `[OVERLAY ONLY]`
+    - Scope: Podcasts, audio articles, radio programmes and publisher audio products.
+    - Section labels: `Podcasts`, `Audio`, `Radio`, `Listen`
+    - Phrases: `listen to the podcast`, `audio edition`, `daily podcast`, `podcast episode`
+    - Keywords: `podcast`, `audio`, `radio`, `listen`, `audio edition`, `audio article`
+    - Foreign labels: —
+  - **35.04 · Interactive graphics, maps & data products** `[OVERLAY ONLY]`
+    - Scope: Interactive visualisations, maps, charts, data tools and digital explainers.
+    - Section labels: `Interactive`, `Graphics`, `Data`, `Maps`, `Visualisations`, `Visualizations`
+    - Phrases: `interactive graphic`, `interactive map`, `data visualisation`, `data visualization`, `explore the data`
+    - Keywords: `interactive`, `graphic`, `map`, `visualisation`, `visualization`, `chart`, `data tool`, `data explorer`
+    - Foreign labels: —
+  - **35.05 · Newsletters, alerts & reader products** `[OVERLAY ONLY]`
+    - Scope: Newsletters, push alerts, reader communities, membership, archives and subscriber products.
+    - Section labels: `Newsletters`, `Alerts`, `Reader Center`, `Membership`, `Subscriber`, `Archive`
+    - Phrases: `sign up for our newsletter`, `news alert`, `reader centre`, `subscriber exclusive`
+    - Keywords: `newsletter`, `newsletters`, `alert`, `push notification`, `membership`, `subscriber`, `archive`, `reader centre`, `reader center`
+    - Foreign labels: —
+- **36 · Commercial, sponsored & promotional material** `[OVERLAY ONLY]`
+  - Scope: Non-independent or commercially framed material. This is a content-status overlay/holding classification, not a normal editorial section.
+  - Section labels: `Sponsored`, `Partner Content`, `Branded Content`, `Press Release`, `Offers`, `Deals`, `Promotions`, `Competitions`
+  - Phrases: `sponsored content`, `press release`, `paid for by`, `special offer`, `discount code`
+  - Keywords: `sponsored`, `branded`, `press release`, `announcement`, `promotion`, `offer`, `discount`, `giveaway`, `advertisement`
+  - Foreign labels: `Pressemitteilung`, `Communiqué`, `Comunicado`
+  - **36.01 · Sponsored & branded content** `[OVERLAY ONLY]`
+    - Scope: Publisher content funded by or produced in association with a sponsor or brand.
+    - Section labels: `Sponsored`, `Partner Content`, `Branded Content`, `Paid Post`, `Advertisement Feature`, `Commercial Content`
+    - Phrases: `sponsored content`, `paid for by`, `in partnership with`, `presented by`, `brand studio`
+    - Keywords: `sponsored`, `partner content`, `branded content`, `paid post`, `advertiser`, `advertisement feature`, `brand studio`
+    - Foreign labels: —
+  - **36.02 · Press releases & corporate announcements** `[OVERLAY ONLY]`
+    - Scope: Company, institutional and organisational announcements distributed as releases rather than independent reporting.
+    - Section labels: `Press Release`, `News Release`, `Company Announcement`, `Media Release`
+    - Phrases: `press release`, `media release`, `announces in a statement`, `company statement`
+    - Keywords: `press release`, `media release`, `news release`, `company announcement`, `corporate statement`, `PR announcement`
+    - Foreign labels: —
+  - **36.03 · Promotions, offers & competitions** `[OVERLAY ONLY]`
+    - Scope: Promotional offers, shopping deals, giveaways, competitions and commercial promotions.
+    - Section labels: `Offers`, `Deals`, `Competitions`, `Promotions`, `Giveaways`
+    - Phrases: `promotional offer`, `special offer`, `discount code`, `enter to win`, `competition terms`
+    - Keywords: `offer`, `deal`, `discount`, `coupon`, `promo code`, `giveaway`, `competition`, `promotion`, `sponsored deal`
+    - Foreign labels: —
+- **37 · Article forms & editorial treatments** `[OVERLAY ONLY]`
+  - Scope: Cross-cutting format labels that apply across subject sections; use as additional tags, not as replacements for primary subject classification.
+  - Section labels: `News`, `Breaking News`, `Analysis`, `Opinion`, `Review`, `Interview`, `Profile`, `Feature`, `Essay`, `Long Read`
+  - Phrases: `breaking news`, `in-depth analysis`, `exclusive interview`, `book review`, `long read`
+  - Keywords: `news`, `breaking`, `analysis`, `opinion`, `review`, `interview`, `profile`, `feature`, `essay`, `longform`, `explainer`
+  - Foreign labels: —
+  - **37.01 · Straight news & breaking reports** `[OVERLAY ONLY]`
+    - Scope: Conventional factual news reporting, updates and breaking-news articles.
+    - Section labels: `News`, `Breaking News`, `Latest`, `Update`
+    - Phrases: `breaking news`, `developing story`, `according to police`, `officials said`
+    - Keywords: `breaking`, `update`, `report`, `news`, `latest`
+    - Foreign labels: —
+  - **37.02 · Analysis, commentary & opinion forms** `[OVERLAY ONLY]`
+    - Scope: Analytical pieces, commentaries and argumentative formats regardless of subject desk.
+    - Section labels: `Analysis`, `Comment`, `Opinion`, `Insight`
+    - Phrases: `analysis`, `in-depth analysis`, `commentary`, `opinion piece`
+    - Keywords: `analysis`, `commentary`, `opinion`, `insight`, `viewpoint`
+    - Foreign labels: —
+  - **37.03 · Reviews, criticism & ratings** `[OVERLAY ONLY]`
+    - Scope: Reviews of books, films, restaurants, products, performances and services.
+    - Section labels: `Review`, `Reviews`, `Critic's Review`, `Test`
+    - Phrases: `reviewed by`, `our verdict`, `rating`, `review of`
+    - Keywords: `review`, `reviews`, `critic`, `rating`, `verdict`, `tested`
+    - Foreign labels: —
+  - **37.04 · Interviews, Q&A & profiles** `[OVERLAY ONLY]`
+    - Scope: Interview-based stories, profiles, conversations and Q&A formats.
+    - Section labels: `Interview`, `Q&A`, `Profile`, `Conversation`
+    - Phrases: `exclusive interview`, `in conversation with`, `profile of`
+    - Keywords: `interview`, `Q&A`, `profile`, `conversation`, `portrait`
+    - Foreign labels: —
+  - **37.05 · Feature, essay & long-form narratives** `[OVERLAY ONLY]`
+    - Scope: Magazine features, essays, narratives and long-form storytelling.
+    - Section labels: `Feature`, `Long Read`, `Essay`, `Magazine`
+    - Phrases: `long read`, `special feature`, `narrative essay`
+    - Keywords: `feature`, `long read`, `essay`, `narrative`, `longform`, `long-form`
+    - Foreign labels: —
+
+## Cross-cutting dimensions
+
+- **geography:** `local`, `city`, `metro`, `county`, `state`, `province`, `regional`, `national`, `cross-border`, `international`, `global`, `country_code`, `place_entities`
+- **article_form:** `breaking_news`, `news_report`, `live_blog`, `brief`, `analysis`, `explainer`, `investigation`, `fact_check`, `data_story`, `interview`, `q_and_a`, `profile`, `feature`, `long_read`, `essay`, `editorial`, `column`, `op_ed`, `letter`, `review`, `preview`, `match_report`, `obituary`, `tribute`, `service_guide`, `listicle`, `roundup`, `forecast`, `press_release`
+- **prominence:** `front_page`, `lead`, `top_story`, `major`, `standard`, `minor`, `developing`, `most_read`, `trending`
+- **temporal_status:** `breaking`, `developing`, `rolling`, `scheduled`, `evergreen`, `historical`, `anniversary`
+- **distribution_format:** `print`, `e_paper`, `website`, `app`, `newsletter`, `video`, `photo_gallery`, `podcast`, `audio`, `interactive`, `infographic`, `live_stream`, `supplement`
+- **commercial_status:** `independent_editorial`, `sponsored`, `partner_content`, `branded_content`, `press_release`, `advertorial`, `promotion`, `affiliate_buying_guide`, `classified`
+- **source_type:** `staff_reporting`, `wire_service`, `news_agency`, `syndicated`, `freelance`, `guest_contributor`, `official_statement`, `press_release`, `user_generated`
+- **audience_or_brand:** `general`, `business`, `investor`, `consumer`, `youth`, `family`, `children`, `regional`, `diaspora`, `subscriber`, `specialist`
+
+## Primary routing rules
+
+- **The central actor is a national government, legislature, party, election or domestic public policy** → primary `01`; related `04`, `07`, `14`, `15`, `16`.
+- **The story is primarily about a foreign government, international relations or cross-border diplomacy** → primary `02`; related `01`, `16`.
+- **The location/community is the central lens, regardless of topic** → primary `03`; related `01`, `04`, `05`.
+- **The central event is a crime, arrest, prosecution, trial, sentencing or legal ruling** → primary `04`; related `01`, `05`, `16`.
+- **The central subject is company performance, corporate strategy, leadership or industry activity** → primary `06`; related `07`, `08`, `12`, `26`.
+- **The story concerns aggregate economic indicators, inflation, central-bank policy or public finance** → primary `07`; related `01`, `06`, `08`.
+- **The story concerns shares, bonds, currencies, funds, banks, insurance or household money** → primary `08`; related `06`, `07`, `24`, `27`.
+- **The article is an editorial, column, op-ed, letter or explicit argument** → primary `09`; overlay `37.02`.
+- **Investigation, explainer, data project or long-form package is the primary editorial product** → primary `10`; overlay `37.02 or 37.05`.
+- **The principal contribution is a scientific finding or research study** → primary `11`; related `12`, `13`, `14`.
+- **The principal subject is a technology product, platform, AI system, software or cyber issue** → primary `12`; related `06`, `11`, `20`, `27`.
+- **The central subject is climate, ecology, pollution, conservation or energy transition** → primary `13`; related `11`, `28`, `30`, `31`.
+- **The central subject is clinical medicine, healthcare delivery or public health** → primary `14`; related `11`, `15`, `21`.
+- **The central subject is a school, university, student, teacher or education system** → primary `15`; related `01`, `11`, `26`.
+- **The central subject is armed forces, military policy, intelligence or defence procurement** → primary `16`; related `01`, `02`, `12`.
+- **The central subject is a sporting competition, team, athlete, result or sports administration** → primary `17`; related `06`, `16`, `20`.
+- **The central subject is visual arts, museums, theatre, heritage or cultural ideas** → primary `18`; related `19`, `20`.
+- **The central subject is books, authors, literary publishing or literary criticism** → primary `19`; related `18`, `20`.
+- **The central subject is film, television, music, celebrity or entertainment media** → primary `20`; related `18`, `19`, `21`.
+- **The central subject is personal style, fashion, beauty, relationships or lifestyle advice** → primary `21`; related `14`, `20`, `22`, `27`.
+- **The central subject is cooking, restaurants, dining, beverages or food culture** → primary `22`; related `14`, `21`, `28`.
+- **The central subject is destinations, holidays, hotels or tourism** → primary `23`; related `25`, `31`.
+- **The central subject is property markets, home design, renovation or gardening** → primary `24`; related `06`, `07`, `21`, `28`.
+- **The central subject is vehicles, public transport, roads, rail, shipping or mobility** → primary `25`; related `06`, `13`, `23`.
+- **The central subject is jobs, work, workplace conditions, careers or labour relations** → primary `26`; related `05`, `06`, `07`, `15`.
+- **The central subject is a product test, buying guide, consumer rights or retail shopping** → primary `27`; related `06`, `08`, `21`.
+- **The central subject is farming, rural communities, fisheries or food production** → primary `28`; related `13`, `22`, `30`.
+- **The central subject is religious institutions, faith communities, religious practice or ethics** → primary `29`; related `05`, `18`.
+- **The central subject is pets, wildlife, veterinary affairs or animal welfare** → primary `30`; related `13`, `22`.
+- **The item is a weather forecast or a natural-hazard report as such** → primary `31`; related `03`, `13`, `02`.
+- **The item is an obituary, memorial or retrospective tribute** → primary `32`; overlay `37.05`.
+- **The item is a listing, puzzle, schedule, horoscope, public notice or service utility** → primary `33`.
+- **The human narrative is the main subject, rather than a structural social issue or specialist desk** → primary `34`; related `05`, `20`, `21`.
+
+## Operational cautions
+
+- A publisher's source section label is stronger evidence than a keyword found in body text.
+- Broad words such as `sport`, `business`, `market`, `culture`, `state`, `world`, `health` and `technology` are not reliable standalone triggers.
+- A story about a company can be Business, Economy, Markets, Technology or Consumer depending on the dominant editorial question.
+- A story about a political actor is not automatically Politics: court proceedings, business results, military operations, health policy and elections have distinct editorial lenses.
+- Natural-disaster reporting may carry Weather/Hazard, Environment and Local/World tags; choose the primary desk according to whether the story is a forecast, physical event, environmental issue or local emergency.
+- `00`, `35`, `36` and `37` are designed to coexist with one primary subject section.
+
+## Files
+
+- `international_newspaper_section_tree.json`: nested tree, node watchlists, cross-links, dimensions and routing rules.
+- `international_newspaper_section_tree_flat.csv`: one row per node, with parent ID, depth, ordering and watchlists as JSON arrays.
+- `international_newspaper_section_tree.md`: this fully expanded human-readable version.

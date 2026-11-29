@@ -3,8 +3,8 @@ devin-sessionlog: transcript
 session_id: repeated-bite
 session_title: "repeated-bite"
 created: 2026-11-27 03:14:55 UTC
-last_activity: 2026-11-29 05:28:01 UTC
-entries: 3829
+last_activity: 2026-11-29 05:28:39 UTC
+entries: 3833
 ---
 
 # repeated-bite
@@ -102869,6 +102869,80 @@ Output from command in shell b1109e:
 
 Exit code: 0
 ```
+
+---
+
+<!-- r:0 m:hook:2c177eb3-5dd4-4ca6-af1e-0957eaa4094b:exec:58aba242 h:1581d4fc -->
+### 2026-11-29 05:28:20 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && git log --oneline -3 && git add -A && git commit -m \"$(cat <<'EOF'\nsmaller bites, more often: 6 fast capped runs/day\n\n- 6 off-beat crons (05:47/08:53/11:37/14:41/17:53/21:29 UTC) replace 3\n  round-number slots; RUNS_PER_DAY 3->6\n- summariser input scans the store for unsummarised stories (raw-new.json\n  is overwritten each fetch, so`
+
+```
+Output from command in shell 4d6eb4:
+… (6 lines truncated)
+ create mode 100644 test/smaller-bites.test.js
+To github.com:bobbigmac/news.git
+   891bd8f..26f9c13  main -> main
+
+Exit code: 0
+
+`| tail -3` was parsed out (3 of 9 total lines shown).
+<truncation_notice>
+Full output written to: /tmp/devin-overflows-1000/31aaf939/content.txt
+</truncation_notice>
+```
+
+---
+
+<!-- r:0 m:hook:2c177eb3-5dd4-4ca6-af1e-0957eaa4094b:exec:3a7b82c2 h:990a76be -->
+### 2026-11-29 05:28:26 UTC tool `exec`
+
+`{"command": "date -u +\"now: %H:%M UTC\" && python3 -c \"\nnow = $(date -u +%H)*60 + $(date -u +%M)\nslots = [5*60+47, 8*60+53, 11*60+37, 14*60+41, 17*60+53, 21*60+29]\nnxt = min((s for s in slots if s > now), default=slots[0]+24*60)\nwait = nxt - now\nprint(f'next slot in {wait//60}h{wait%60:02d}m at {(nxt//60)%24:02d}:{nxt%60:02d} UTC (modulo GitHub lag)')\""}`
+
+```
+Output from command in shell 43582b:
+now: 05:28 UTC
+  File "<string>", line 2
+    now = 05*60 + 28
+          ^
+SyntaxError: leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers
+
+
+Exit code: 1
+```
+
+---
+
+<!-- r:0 m:hook:2c177eb3-5dd4-4ca6-af1e-0957eaa4094b:exec:6c9c15e5 h:0078a4c9 -->
+### 2026-11-29 05:28:29 UTC tool `exec`
+
+`{"command": "python3 -c \"\nnow = 5*60 + 28\nslots = [5*60+47, 8*60+53, 11*60+37, 14*60+41, 17*60+53, 21*60+29]\nnxt = min((s for s in slots if s > now), default=slots[0]+24*60)\nwait = nxt - now\nprint(f'next slot in {wait//60}h{wait%60:02d}m at {(nxt//60)%24:02d}:{nxt%60:02d} UTC (modulo GitHub lag)')\""}`
+
+```
+Output from command in shell d5908c:
+next slot in 0h19m at 05:47 UTC (modulo GitHub lag)
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:stop:2c177eb3-5dd4-4ca6-af1e-0957eaa4094b h:a8ea1f77 -->
+### 2026-11-29 05:28:38 UTC assistant
+
+Pushed and live — `26f9c13` on main. Convenient timing: **the first real test fires in 19 minutes** at the 05:47 UTC slot (the pre-breakfast catch-up), modulo however long GitHub defers it — which is itself part of what we're measuring.
+
+What to watch over the next 24h:
+
+- **Run durations** — should drop from the p50 26min range toward single-digit minutes once the backlog drains (the first few runs carry 120-story caps plus the sports backlog, so expect the first couple to be the heaviest)
+- **Cron lag** — whether lighter runs at odd minutes get treated better than the old hour-long round-number jobs
+- **Run-log entries on the site** — each now carries `llmMs`/`totalMs`/`storiesDeferred`/`misclusterEjections`, so the instrumentation is visible in the deployed infopanel
+- **Deferred count draining** — ~380 stories are in the rollover queue; should drain within a day at 120/run minus new intake
+- **Miscluster ejections** — watch for false positives; first live contact looked correct
+- **Sports stories appearing in the digest** — first lossless ingestion of the sports feeds since the boundary fix
+
+One thing to know: this push itself triggers a workflow run, but push-runs don't ingest by design — it just rebuilds and redeploys the site with the new client code (muted words included).
 
 ---
 
