@@ -43,6 +43,7 @@ export function splitClientDigest(publicDigest, now = Date.now()) {
   const envelope = {
     date: publicDigest.date,
     generated: publicDigest.generated,
+    editorialFilter: publicDigest.editorialFilter,
     sources: publicDigest.sources,
     pipelineStats: publicDigest.pipelineStats,
   };

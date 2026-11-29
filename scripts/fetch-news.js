@@ -330,111 +330,12 @@ async function main() {
     console.log(`Age filter: rejected ${beforeAgeFilter - newsItems.length} incoming stories older than ${MAX_PUBLISHED_AGE_DAYS} days`);
   }
 
-  // Pre-filter: reject stories by category or title pattern
-  const rejectCategories = (process.env.REJECT_CATEGORIES || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-  const rejectTitles = (process.env.REJECT_TITLES || '').split('|').map(s => s.trim()).filter(Boolean);
-  if (rejectCategories.length || rejectTitles.length) {
-    const rejectRegex = rejectTitles.length ? new RegExp(rejectTitles.join('|'), 'i') : null;
-    const matchesReject = (item) => {
-      const cat = Array.isArray(item.category) ? item.category.join(' ') : (item.category || '');
-      if (rejectCategories.length && rejectCategories.includes(cat.toLowerCase())) return true;
-      if (rejectRegex && rejectRegex.test(item.title || '')) return true;
-      return false;
-    };
-
-    // Filter incoming stories
-    const before = newsItems.length;
-    newsItems = newsItems.filter(item => !matchesReject(item));
-    console.log(`Pre-filter: removed ${before - newsItems.length} incoming stories (REJECT_CATEGORIES=${rejectCategories.join(',')}, REJECT_TITLES=${rejectTitles.join('|')})`);
-
-    // Purge existing stories from the store that match reject filters
-    const store = loadStoryStore();
-    let purged = 0;
-    const purgedIds = new Set();
-    for (const id of Object.keys(store.stories)) {
-      if (matchesReject(store.stories[id])) {
-        delete store.stories[id];
-        purged++;
-        purgedIds.add(id);
-      }
-    }
-    if (purged) {
-      console.log(`Retroactive purge: removed ${purged} existing stories from store`);
-      saveStoryStore(store);
-
-  // Append per-feed yield entries — ground truth for post-predictor scheduling.
-  if (feedYield.size) {
-    const yieldLogFile = join(CACHE_DIR, 'feed-yield-log.json');
-    let yieldLog = [];
-    try { yieldLog = JSON.parse(readFileSync(yieldLogFile, 'utf8')); } catch {}
-    for (const [feed, counts] of feedYield) {
-      yieldLog.push({ ts: now, feed, items: counts.items, newItems: counts.newItems });
-    }
-    writeFileSync(yieldLogFile, JSON.stringify(yieldLog));
-
-    // Scheduler state: actual fetch times + recent per-host yields (drives
-    // floor timing and big-event detection in schedule-fetch-pool)
-    const schedStateFile = join(CACHE_DIR, 'fetch-scheduler-state.json');
-    let schedState = { lastFetch: {}, recentYield: {} };
-    try { schedState = JSON.parse(readFileSync(schedStateFile, 'utf8')); } catch {}
-    if (!schedState.lastFetch) schedState.lastFetch = {};
-    if (!schedState.recentYield) schedState.recentYield = {};
-    const nowMs = Date.now();
-    for (const [feed, counts] of feedYield) {
-      schedState.lastFetch[feed] = nowMs;
-    }
-    // per-host yield events for big-event detection — keep a 7-day rolling tail
-    for (const item of newsItems) {
-      if (!item.url) continue;
-      let host = null;
-      try { host = new URL(item.url).hostname.replace(/^www\./, ''); } catch { continue; }
-      if (!schedState.recentYield[host]) schedState.recentYield[host] = [];
-      schedState.recentYield[host].push({ ts: nowMs, count: 1 });
-    }
-    const cutoff = nowMs - 7 * 86400000;
-    for (const host of Object.keys(schedState.recentYield)) {
-      schedState.recentYield[host] = schedState.recentYield[host].filter((y) => y.ts >= cutoff);
-      if (!schedState.recentYield[host].length) delete schedState.recentYield[host];
-    }
-    writeFileSync(schedStateFile, JSON.stringify(schedState));
-  }
-
-      // Also remove from summarised-ids so they don't linger
-      const summarisedIdsPath = join(CACHE_DIR, 'summarised-ids.json');
-      if (existsSync(summarisedIdsPath)) {
-        const summarisedIds = JSON.parse(readFileSync(summarisedIdsPath, 'utf8'));
-        const cleaned = summarisedIds.filter(id => store.stories[id]);
-        if (cleaned.length !== summarisedIds.length) {
-          writeFileSync(summarisedIdsPath, JSON.stringify(cleaned, null, 2));
-          console.log(`  Also removed ${summarisedIds.length - cleaned.length} purged IDs from summarised-ids`);
-        }
-      }
-    }
-
-    // Always purge from digest — stories may be in digest but not in store
-    const digestPath = join(CACHE_DIR, 'digest.json');
-    if (existsSync(digestPath)) {
-      const digest = JSON.parse(readFileSync(digestPath, 'utf8'));
-      let storiesPurged = 0;
-      for (const cluster of (digest.clusters || [])) {
-        if (!cluster.stories) continue;
-        cluster.stories = cluster.stories.filter(s => {
-          if (purgedIds.has(s.id)) { storiesPurged++; return false; }
-          if (rejectRegex && rejectRegex.test(s.title || '')) { storiesPurged++; return false; }
-          const cat = Array.isArray(s.category) ? s.category.join(' ') : (s.category || '');
-          if (rejectCategories.length && rejectCategories.includes(cat.toLowerCase())) { storiesPurged++; return false; }
-          return true;
-        });
-      }
-      const beforeClusters = digest.clusters.length;
-      digest.clusters = digest.clusters.filter(c => (c.stories || []).length > 0);
-      const clustersPurged = beforeClusters - digest.clusters.length;
-      if (storiesPurged || clustersPurged) {
-        writeFileSync(digestPath, JSON.stringify(digest, null, 2));
-        console.log(`  Digest purge: removed ${storiesPurged} stories, ${clustersPurged} empty clusters`);
-      }
-    }
-  }
+  // NO ingestion-layer content rejection — ever. Editorial filtering
+  // (REJECT_CATEGORIES/REJECT_TITLES) is a display concern enforced client-side
+  // at render time (build.js injects it into the digest as editorialFilter).
+  // Ingestion must be lossless: rejected-at-ingest data is unrecoverable, and
+  // the retroactive purge that used to live here actively destroyed store and
+  // digest content. Nothing is filtered out of the raw story stream.
 
   // Permanent publication trace — recorded before any culling, survives the
   // store's retention window. Feeds post-predictor per-source clock analysis.

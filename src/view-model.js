@@ -211,6 +211,30 @@ function collectCategoryOptions(clusters, categoryFilters) {
   );
 }
 
+// Editorial filter — display-layer enforcement of the owner's editorial line
+// (REJECT_CATEGORIES/REJECT_TITLES travelling in the digest). This is where
+// rejection belongs: rendering. Ingestion is lossless; the data exists in the
+// digest regardless, so nothing is ever unrecoverable.
+export function editorialRejects(cluster, editorialFilter) {
+  if (!editorialFilter) return false;
+  const cats = editorialFilter.categories || [];
+  if (cats.length) {
+    const cat = canonicalCategory(cluster.category).toLowerCase();
+    if (cats.some((c) => canonicalCategory(c).toLowerCase() === cat)) return true;
+  }
+  const pattern = editorialFilter.titlePattern;
+  if (pattern) {
+    try {
+      const re = new RegExp(pattern, 'i');
+      if (re.test(cluster.headline || '') || re.test(cluster.summary || '')) return true;
+      for (const story of cluster.stories || []) {
+        if (re.test(story.title || '')) return true;
+      }
+    } catch { /* malformed owner regex — fail open, never hide everything */ }
+  }
+  return false;
+}
+
 export function buildViewModel({
   clusters,
   digestSources = [],
@@ -220,8 +244,10 @@ export function buildViewModel({
   disabledSources = {},
   readState = {},
   isSignalVisible = () => true,
+  editorialFilter = null,
 }) {
-  const modeFiltered = filterByMode(clusters, settings.mode);
+  const editorialFiltered = clusters.filter((cluster) => !editorialRejects(cluster, editorialFilter));
+  const modeFiltered = filterByMode(editorialFiltered, settings.mode);
 
   const ageDays = parseInt(settings.ageLimit, 10) || 30;
   const ageCutoff = Date.now() - ageDays * 24 * 60 * 60 * 1000;

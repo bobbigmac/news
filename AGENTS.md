@@ -193,8 +193,19 @@ measurable going forward.
   Telegraph & Argus, Dorset/Bournemouth Echo, EDP24, The Argus, Derbyshire Times)
   + Isle of Man Today. Newsquest titles share one feed pattern: `host/news/rss/`.
 - **sports** (7 feeds) — Sports Illustrated, Bleacher Report, ESPN, MLB Trade Rumors,
-  The Race, Crash.net, Action Network. NOTE: `REJECT_CATEGORIES=Sports` in env
-  currently discards sports stories at ingestion — see TODO backlog decision.
+  The Race, Crash.net, Action Network.
+
+### Editorial filtering is display-layer only (boundary rule)
+
+`REJECT_CATEGORIES` / `REJECT_TITLES` are the owner's editorial line, enforced
+CLIENT-SIDE at render time — never at ingestion. Ingestion is lossless: anything
+rejected at ingest is unrecoverable, and the retroactive purge that once lived in
+fetch-news.js actively destroyed store/digest content (removed 2026-11-29).
+build.js injects both values into the digest as `editorialFilter`; the client
+(`editorialRejects` in src/view-model.js) hides matching clusters at render,
+canonicalising categories on both sides (owner config "Sports" matches canonical
+"Sport"). Malformed title regex fails open. The secrets/env vars still control
+the deployed editorial line — only the enforcement layer moved.
 - **digital** (19 feeds) — CNN RSS (edition + world), OCCRP, Bulwark, Asia Times,
   Positive News, Digital Spy, TVLine, TMZ, Hello!, Visual Capitalist, Construction
   Enquirer, plus US locals (PhillyVoice, Westword, KSTP, KXAN, Bangor Daily News)

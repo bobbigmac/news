@@ -3,8 +3,8 @@ devin-sessionlog: transcript
 session_id: repeated-bite
 session_title: "repeated-bite"
 created: 2026-11-27 03:14:55 UTC
-last_activity: 2026-11-29 03:39:44 UTC
-entries: 3676
+last_activity: 2026-11-29 03:55:08 UTC
+entries: 3719
 ---
 
 # repeated-bite
@@ -98922,6 +98922,1102 @@ Current todo list:
 - Sim capture is host-level: `redundantMultiFeedShare` (23-38%) is partly artifact — BBC's 9 desks really do carry different stories, the model can't see it. Per-feed decomposition is a future refinement.
 - The 79% coverage ceiling even at baseline is partly right-censoring at the window edge.
 - Once scheduled fetching ever goes live, history becomes censored — the once-per-day floor is what keeps clocks observable. Documented in AGENTS.md.
+
+---
+
+<!-- r:0 m:hook:514249e3-278b-4970-90b4-e66466cb4717 h:46de3a69 -->
+### 2026-11-29 03:46:09 UTC user
+
+` 144 insufficient-data (the honest state of a 30-day horizon), 1 date-only (nature)` it's worth doing local diagnostic-only fetches on these, to see if dev/laptop/home fetches identify content on those feeds, and maybe our CI just doesn't (or maybe their host blocks github actions)
+
+---
+
+<!-- r:0 m:hook:514249e3-278b-4970-90b4-e66466cb4717:exec:3dee5d6c h:4b812d88 -->
+### 2026-11-29 03:46:50 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && cat > /tmp/feed-diag.mjs <<'EOF'\nimport Parser from 'rss-parser';\n\nconst parser = new Parser({\n  timeout: 12000,\n  headers: {\n    'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',\n    'Accept': 'application/rss+xml, application/xml, text/xml, */*',\n  },\n});\n\nconst `
+
+```
+Output from command in shell b2d7ba:
+node:internal/modules/package_json_reader:301
+  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+        ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'rss-parser' imported from /tmp/feed-diag.mjs
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:301:9)
+    at packageResolve (node:internal/modules/esm/resolve:768:81)
+    at moduleResolve (node:internal/modules/esm/resolve:859:18)
+    at defaultResolve (node:internal/modules/esm/resolve:992:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:691:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:708:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:740:52)
+    at #resolve (node:internal/modules/esm/loader:673:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:593:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+Node.js v24.16.0
+
+
+Exit code: 1
+```
+
+---
+
+<!-- r:0 m:hook:514249e3-278b-4970-90b4-e66466cb4717:exec:9e5c51f6 h:915b8a5e -->
+### 2026-11-29 03:47:09 UTC tool `exec`
+
+`{"command": "cp /tmp/feed-diag.mjs /home/bobbigmac/projects/bobdavies/news/.working/feed-diag.mjs && cd /home/bobbigmac/projects/bobdavies/news && node .working/feed-diag.mjs 2>&1", "timeout": 180000}`
+
+```
+OK   https://www.quantamagazine.org/feed/
+     items: 5, newest: 85.8h ago, with-time-of-day: 5/5, title: Quanta Magazine
+     first: "Novel Experiments Expand the Hunt for ‘Ultralight’ Dark Matter" @ 2026-11-25T14:00:49.000Z
+OK   https://www.si.com/feed
+     items: 90, newest: 0.3h ago, with-time-of-day: 90/90, title: SI Feed
+     first: "WWE's Raquel Rodriguez cheers on Rockets in win over Suns" @ 2026-11-29T03:26:15.000Z
+OK   https://feeds.bleacherreport.com/articles
+     items: 629, newest: 0.2h ago, with-time-of-day: 627/629, title: Bleacher Report - Front Page
+     first: "Brian Keefe Fired by Wizards After Loss to Magic, Adam Caporn Named In" @ 2026-11-29T03:37:17.000Z
+OK   https://www.mlbtraderumors.com/feed
+     items: 15, newest: 0.2h ago, with-time-of-day: 15/15, title: MLB Trade Rumors
+     first: "The Latest On Seiya Suzuki’s Market" @ 2026-11-29T03:36:10.000Z
+OK   https://www.the-race.com/rss/
+     items: 15, newest: 5.1h ago, with-time-of-day: 15/15, title: The Race
+     first: "F1 2026 Qatar GP starting grid after two penalties" @ 2026-11-28T22:41:18.000Z
+OK   https://www.crash.net/rss
+     items: 50, newest: 6.2h ago, with-time-of-day: 50/50, title: Crash.net
+     first: "Lewis Hamilton says Ferrari searching "for something that’s invisible”" @ 2026-11-28T21:34:00.000Z
+OK   https://www.actionnetwork.com/feed
+     items: 384, newest: 0.9h ago, with-time-of-day: 384/384, title: Action Network
+     first: "Manchester City vs Arsenal Prediction, Pick, Premier League Odds" @ 2026-11-29T02:51:01.000Z
+OK   https://www.nature.com/nature.rss
+     items: 75, newest: 51.8h ago, with-time-of-day: 0/75, title: Nature
+     first: "The haunting loveliness of boglands: Books in brief" @ 2026-11-27T00:00:00.000Z
+
+===
+Stopped waiting for output after 14.1 seconds. Command running in background with ID: 4534b5. Run get_output with timeout if you need to wait.
+```
+
+---
+
+<!-- r:0 m:hook:514249e3-278b-4970-90b4-e66466cb4717:exec:f62ab25f h:7789fdd6 -->
+### 2026-11-29 03:47:28 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep RSS_FEEDS .env 2>/dev/null; echo \"---ci secret---\"; gh secret list --env github-pages 2>/dev/null | grep -i rss; echo \"---and probe whether sports items would have entered corpus: check digest for sports hosts---\"; python3 -c \"\nimport json\nh = json.load(open('cache/source-history.json'))\nfor host in ['si.com','bleacherreport.c`
+
+```
+Output from command in shell 3ec834:
+RSS_FEEDS=bbc,gaming,urgent,tech,sky,techpress,science,uklocal,sports,digital
+---ci secret---
+RSS_FEEDS	2026-11-28T10:46:25Z
+---and probe whether sports items would have entered corpus: check digest for sports hosts---
+si.com                 0 stories
+bleacherreport.com     0 stories
+mlbtraderumors.com     0 stories
+the-race.com           0 stories
+crash.net              0 stories
+actionnetwork.com      0 stories
+quantamagazine.org     0 stories
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:514249e3-278b-4970-90b4-e66466cb4717:exec:57a04a41 h:ea8cb91c -->
+### 2026-11-29 03:48:02 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && gh run list --limit 8 2>&1 | head -10 && echo \"---\" && gh api repos/bobbigmac/news/actions/runs --jq '.workflow_runs[] | select(.event==\"schedule\" or .event==\"workflow_dispatch\") | {id, status, conclusion, event, created: .created_at}' 2>/dev/null | head -20"}`
+
+```
+Output from command in shell 668072:
+completed	success	post-predictor	Build & Deploy	main	push	46221714498	1m34s	2026-11-29T03:44:26Z
+completed	success	post-predictor	Build & Deploy	main	push	46220038758	1m40s	2026-11-29T03:22:09Z
+completed	success	Build & Deploy	Build & Deploy	main	schedule	46207629280	50m28s	2026-11-29T00:41:49Z
+completed	cancelled	Build & Deploy	Build & Deploy	main	workflow_dispatch	46167368081	10m1s	2026-11-28T16:51:23Z
+completed	cancelled	fetch-phase-instrumentation	Build & Deploy	main	push	46167363756	5s	2026-11-28T16:51:19Z
+completed	cancelled	Build & Deploy	Build & Deploy	main	workflow_dispatch	46166586636	9m5s	2026-11-28T16:42:31Z
+completed	cancelled	feed-hard-timeouts	Build & Deploy	main	push	46166582115	6s	2026-11-28T16:42:27Z
+completed	cancelled	Build & Deploy	Build & Deploy	main	schedule	46164168500	26m32s	2026-11-28T16:15:25Z
+---
+{"conclusion":"success","created":"2026-11-29T00:41:49Z","event":"schedule","id":46207629280,"status":"completed"}
+{"conclusion":"cancelled","created":"2026-11-28T16:51:23Z","event":"workflow_dispatch","id":46167368081,"status":"completed"}
+{"conclusion":"cancelled","created":"2026-11-28T16:42:31Z","event":"workflow_dispatch","id":46166586636,"status":"completed"}
+{"conclusion":"cancelled","created":"2026-11-28T16:15:25Z","event":"schedule","id":46164168500,"status":"completed"}
+{"conclusion":"cancelled","created":"2026-11-28T16:08:39Z","event":"workflow_dispatch","id":46163555221,"status":"completed"}
+{"conclusion":"success","created":"2026-11-28T02:02:11Z","event":"schedule","id":46096053641,"status":"completed"}
+{"conclusion":"success","created":"2026-11-27T17:31:08Z","event":"schedule","id":46042466456,"status":"completed"}
+{"conclusion":"success","created":"2026-11-27T02:17:25Z","event":"schedule","id":45927443312,"status":"completed"}
+{"conclusion":"success","created":"2026-11-26T17:46:53Z","event":"schedule","id":45870599044,"status":"completed"}
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:514249e3-278b-4970-90b4-e66466cb4717:exec:cf03edf6 h:1b1a6b67 -->
+### 2026-11-29 03:48:13 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && gh run view 46207629280 --log 2>/dev/null | grep -iE \"si\\.com|bleacherreport|mlbtrade|the-race|crash\\.net|actionnetwork|quanta|RSS feeds contributed|unique items\" | head -15"}`
+
+```
+Output from command in shell d484b1:
+build	UNKNOWN STEP	2026-11-29T00:42:08.8471410Z Combined: 38 unique items (general: 20, GB: 20), cached to cache/currents-api.json
+build	UNKNOWN STEP	2026-11-29T00:42:11.3588001Z   RSS https://www.quantamagazine.org/feed/: 5 items
+build	UNKNOWN STEP	2026-11-29T00:42:11.7087518Z   RSS https://www.si.com/feed: 87 items
+build	UNKNOWN STEP	2026-11-29T00:42:11.7498531Z   RSS https://www.the-race.com/rss/: 15 items
+build	UNKNOWN STEP	2026-11-29T00:42:11.8132397Z   RSS https://feeds.bleacherreport.com/articles: 628 items
+build	UNKNOWN STEP	2026-11-29T00:42:11.9605651Z   RSS https://www.mlbtraderumors.com/feed: 15 items
+build	UNKNOWN STEP	2026-11-29T00:42:12.4469367Z   RSS https://www.crash.net/rss: 50 items
+build	UNKNOWN STEP	2026-11-29T00:42:12.9068346Z   err https://www.actionnetwork.com/feed — Unable to parse XML.
+build	UNKNOWN STEP	2026-11-29T00:42:12.9069192Z RSS: 2241 unique items from 69 feeds
+build	UNKNOWN STEP	2026-11-29T00:42:12.9070374Z RSS feeds contributed 2241 stories
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:514249e3-278b-4970-90b4-e66466cb4717:exec:deea976b h:72b0999b -->
+### 2026-11-29 03:48:27 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && git fetch origin cache-data 2>&1 | tail -1 && git diff --stat HEAD origin/cache-data -- cache/ 2>/dev/null | tail -3; git show origin/cache-data:cache/source-history.json 2>/dev/null | python3 -c \"\nimport json,sys\nh = json.load(sys.stdin)\nfor host in ['si.com','bleacherreport.com','mlbtraderumors.com','the-race.com','crash.net','action`
+
+```
+Output from command in shell ecb050:
+ + 9161d5c...0585979 cache-data -> origin/cache-data  (forced update)
+ cache/summarised-ids.json                 |      1 +
+ cache/topic-slugs.json                    |      1 +
+ 142 files changed, 190077 insertions(+)
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    h = json.load(sys.stdin)
+  File "/home/linuxbrew/.linuxbrew/Cellar/python@3.14/3.14.3_1/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/home/linuxbrew/.linuxbrew/Cellar/python@3.14/3.14.3_1/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:514249e3-278b-4970-90b4-e66466cb4717:exec:11c1b62d h:699b9c22 -->
+### 2026-11-29 03:48:57 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && git checkout origin/cache-data -- cache/ 2>&1 | head -2; echo \"checkout done\" && node -e \"\nimport('./scripts/source-history.js').then(async ({ recordSourceHistory, loadSourceHistory }) => {\n  const { readFileSync } = await import('fs');\n  const stories = [];\n  try {\n    const store = JSON.parse(readFileSync('cache/stories.json', 'u`
+
+```
+Output from command in shell 6dbe8b:
+checkout done
+incremental backfill added: 467
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:514249e3-278b-4970-90b4-e66466cb4717:exec:f95be80e h:06a3bad6 -->
+### 2026-11-29 03:49:06 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 -c \"\nimport json\nh = json.load(open('cache/source-history.json'))\ntotal = sum(len(v) for v in h.values())\nprint('history entries:', total, 'hosts:', len(h))\nfor host in ['si.com','bleacherreport.com','mlbtraderumors.com','the-race.com','crash.net','actionnetwork.com','quantamagazine.org']:\n    print(host.ljust(22), len(h.get`
+
+```
+Output from command in shell 2b52fd:
+history entries: 12477 hosts: 601
+si.com                 0
+bleacherreport.com     0
+mlbtraderumors.com     0
+the-race.com           0
+crash.net              0
+actionnetwork.com      0
+quantamagazine.org     5
+feed health classes: {"productive":56,"aggregator-stream":6,"quiet-matched":1,"unmatched":6}
+
+WARNING — 6 unmatched feeds (zero corpus stories; suspect dead/legacy/wrong RSS or attribution-masked). Investigate before trusting:
+  [sports] https://www.si.com/feed
+… (7 lines truncated)
+
+Exit code: 0
+
+`| head -12` was parsed out (12 of 19 total lines shown).
+<truncation_notice>
+Full output written to: /tmp/devin-overflows-1000/25637a41/content.txt
+</truncation_notice>
+```
+
+---
+
+<!-- r:0 m:hook:514249e3-278b-4970-90b4-e66466cb4717:exec:9052274e h:df800747 -->
+### 2026-11-29 03:49:18 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 -c \"\nimport json\ns = json.load(open('cache/stories.json'))['stories']\nhosts = {}\nfor st in s.values():\n    try:\n        h = st.get('url','').split('/')[2].replace('www.','')\n    except: continue\n    hosts[h] = hosts.get(h, 0) + 1\nsporty = {k: v for k, v in hosts.items() if any(x in k for x in ['si.com','bleacher','mlbtrad`
+
+```
+Output from command in shell a02df0:
+sports hosts in store: NONE
+total stories in store: 9705
+store date range check — newest firstSeen: 2026-11-29T00:42:13.217Z
+REJECT_CATEGORIES=Sports
+REJECT_TITLES=Trump|White House|World Cup|Football|Soccer
+          REJECT_CATEGORIES: ${{ secrets.REJECT_CATEGORIES }}
+          REJECT_TITLES: ${{ secrets.REJECT_TITLES }}
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:514249e3-278b-4970-90b4-e66466cb4717:exec:b33ef9eb h:0ee9f020 -->
+### 2026-11-29 03:49:35 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && gh secret list --env github-pages 2>/dev/null | grep -i reject; echo \"---repo level---\"; gh secret list 2>/dev/null | grep -i reject; echo \"---when were sports feeds added vs filter?---\"; git log --oneline --all -- scripts/fetch-rss.js 2>/dev/null | head -5; git log -S \"REJECT_CATEGORIES\" --oneline -- .env 2>/dev/null | head -3; git `
+
+```
+Output from command in shell 5667ca:
+REJECT_CATEGORIES	2026-07-12T17:32:20Z
+REJECT_TITLES	2026-07-12T17:32:33Z
+---repo level---
+---when were sports feeds added vs filter?---
+c671866 post-predictor
+c39ada8 feed-hard-timeouts
+654ebbf shard-embeddings-cache-audit
+bc8cd68 source-expansion
+1d04c55 fix-layout-truncations
+bc8cd68 source-expansion
+e74c7f8 alt-sources
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:stop:514249e3-278b-4970-90b4-e66466cb4717 h:5680369a -->
+### 2026-11-29 03:50:06 UTC assistant
+
+The mystery is solved, and it's not technical — it's editorial config contradicting itself:
+
+## Diagnosis
+
+**`REJECT_CATEGORIES=Sports`** — set in July (secrets dated 2026-07-12), when Currents was the main source and sports noise was unwanted. Your sports-feed expansion yesterday (`bc8cd68`) deliberately added six curated sports feeds, but the July filter still silently destroys 100% of their output at the pre-filter. The pipeline was working perfectly — fetching 628 bleacherreport items and throwing every one away. `REJECT_TITLES` also kills `Football|Soccer|World Cup` regardless of source, which would gut the sports coverage even if the category filter is fixed.
+
+Both filters exist locally in `.env` **and** as CI secrets, so neither environment can ever ingest sports. This is exactly the "zero-articles source" surprise you predicted — just caused by a filter rather than dead feeds. Your call whether to remove `Sports` from the categories and whether the football/soccer title rejects still reflect what you want — they're editorial decisions, and they affect both `.env` and the GitHub secrets.
+
+## Everything else from the diagnostic
+
+- **All six sports feeds are alive and rich** — locally *and* on CI (87-628 items each, fresh, full timestamps). No GitHub-IP blocking.
+- **actionnetwork**: intermittent — XML parse failure on CI tonight, but 384 items parsed fine locally minutes later. Watch-list, not dead.
+- **quanta**: now matched — the corrected feed delivered 5 stories in tonight's run. Off the suspect list.
+- **nature.com**: date-only is genuine at the source — 0/75 feed items carry any time-of-day. Not a bug, not fixable; it correctly stays `none-date-only` forever and the scheduler treats it as flat.
+- Tonight's 00:41 UTC scheduled run was the **first successful end-to-end ingestion since all the fixes** — fetched 2,241 RSS items across 69 feeds in seconds, ran 50 minutes total, pushed cache forward. Your fixes held.
+
+One caveat on the 50 minutes: that's long, and it was mostly the LLM grind processing backlog residue. Worth watching tomorrow's runs to see the steady-state duration now that the backlog is consumed.
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13 h:49d4e998 -->
+### 2026-11-29 03:50:28 UTC user
+
+`Found it. `REJECT_CATEGORIES=Sports` — a legacy filter. Every sports story is fetched then rejected at the pre-filter, and `REJECT_TITLES` even kills football/soccer by title. This directly contradicts the sports-feed expansion you added. Checking whether CI shares the contradiction:` these are supposed tobe client-side filters, NOT ingestion filters. It looks like the previous agent fucked up the boundaries
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:8ff01619 h:bf86cb36 -->
+### 2026-11-29 03:50:45 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -rn \"reject\\|REJECT\" src/*.js scripts/build.js 2>/dev/null | grep -iv rejecttitle | head -5; grep -rln \"hideCategor\\|hiddenCategor\\|excludeCategor\\|filterCategor\" src/ scripts/ 2>/dev/null | head -5; grep -n \"filter\" src/filter-bar.js 2>/dev/null | head -8; ls src/ | head -30"}`
+
+```
+Output from command in shell 760c62:
+android-chrome-192x192.png
+android-chrome-512x512.png
+app.js
+apple-touch-icon.png
+article.js
+changelog.js
+data
+favicon-16x16.png
+favicon-32x32.png
+favicon.ico
+favicons
+favicon-sprite.js
+feed.js
+filters.js
+group-tree.js
+icon.png
+icon.svg
+index.html
+layout.js
+measured-filters.js
+measured-sources.html
+measured-sources.js
+measured-spiderweb.js
+og-cover.jpg
+og-image.svg
+og-measured.jpg
+og-relationships.jpg
+ordering.js
+post-predictor
+reading.js
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:3e8f68ff h:d818a9b1 -->
+### 2026-11-29 03:50:52 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"categor\\|title\" src/filters.js | head -20 && echo \"---settings shape---\" && grep -n \"DEFAULT_SETTINGS\\|settings\\.\" src/filters.js | head -10"}`
+
+```
+Output from command in shell ef4e50:
+56:  all.title = includeActive
+73:      chip.title = 'Source volume tier — icons are grouped by how many stories they currently hold';
+89:    btn.title = source.grouped
+117:  const container = document.getElementById('category-filters');
+121:  const row = container.closest('.category-filter-row');
+122:  if (!model?.categoryRowEnabled) {
+130:  const categories = model.categoryOptions || [];
+131:  const includeActive = model.categoryIncludeActive === true;
+135:  allBtn.className = 'category-filter-toggle category-all-toggle';
+139:  allBtn.title = 'Show all categories';
+147:  for (const category of categories) {
+148:    const included = category.included === true;
+151:    btn.className = 'category-filter-toggle';
+155:    btn.title = `${category.label} — ${category.storyCount} stories`;
+156:    btn.textContent = category.label;
+159:      toggleCategoryInclude(category.value);
+---settings shape---
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:1e5a612b h:03ec8707 -->
+### 2026-11-29 03:50:57 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -rn \"categoryInclude\\|excludedCategor\\|hideCategories\\|categoryRow\" src/view-model.js | head -8 && grep -n \"DEFAULT_SETTINGS\" src/*.js | head -3 && grep -rn \"rejectCategories\\|rejectTitles\\|reject\" src/settings*.js src/reading.js src/state*.js 2>/dev/null | head -5; ls src/state* src/settings* 2>/dev/null; grep -rln \"local`
+
+```
+Output from command in shell 122f9f:
+281:  const categoryIncludeActive = Object.keys(categoryFilters).length > 0;
+284:    !categoryIncludeActive || categoryFilters[canonicalCategory(cluster.category)] === true
+302:    categoryIncludeActive,
+305:    categoryRowEnabled: settings.categoryFilter === 'all',
+src/state.js:11:export const DEFAULT_SETTINGS = {
+src/state.js:89:    const settings = { ...DEFAULT_SETTINGS, ...saved };
+src/state.js:110:  } catch { return { ...DEFAULT_SETTINGS }; }
+src/settings.js
+src/state.js
+src/search.js
+src/state.js
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:7bafb501 h:93743f45 -->
+### 2026-11-29 03:51:01 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 1,60p src/state.js && sed -n 260,310p src/view-model.js"}`
+
+```
+Output from command in shell fbface:
+import { canonicalCategory, prettifySourceKey, sourceKeyFromUrl } from './view-model.js';
+
+export const SETTINGS_KEY = 'broadsheet-settings';
+export const READ_KEY = 'broadsheet-read';
+export const GLIMPSE_KEY = 'broadsheet-glimpsed';
+export const CAT_PREFS_KEY = 'broadsheet-cat-prefs';
+export const INTEREST_KEY = 'broadsheet-interest';
+export const SOURCE_INCLUDE_KEY = 'broadsheet-source-include';
+export const SOURCE_DISABLED_KEY = 'broadsheet-source-disabled';
+
+export const DEFAULT_SETTINGS = {
+  font: 'serif',
+  fontsize: 'medium',
+  columns: '3',
+  sort: 'recent',
+  images: 'minimal',
+  ageLimit: '7',
+  mode: 'all',
+  categoryFilter: 'all',
+  categoryDisplayFilters: {},
+  watchWords: '',
+  expandAll: false,
+  showUpdated: false,
+  groupByTag: false,
+  fullWidth: false,
+  theme: 'auto',
+  markRead: 'off'
+};
+
+export const THEME_OPTIONS = [
+  { value: 'auto', label: 'Auto', tip: 'Follows your OS light/dark setting' },
+  { value: 'day', label: 'Day', tip: 'Always light paper' },
+  { value: 'night', label: 'Night', tip: 'Always dark ink' },
+];
+
+export const CAT_PREF_OPTIONS = [
+  { value: 'favour', label: 'Favour' },
+  { value: 'normal', label: 'Normal' },
+  { value: 'demote', label: 'Demote' },
+  { value: 'hide', label: 'Hide' },
+];
+export const CAT_PREF_ORDER = { favour: 0, normal: 1, demote: 2, hide: 3 };
+
+export const FONT_THEMES = [
+  { value: 'serif', label: 'Serif', className: 'font-serif', family: 'Georgia, "Times New Roman", "Noto Serif", serif', tip: 'Georgia — newspaper serif' },
+  { value: 'sans', label: 'Sans', className: 'font-sans', family: '"Helvetica Neue", Arial, sans-serif', tip: 'Helvetica — plain sans-serif' },
+  { value: 'modern', label: 'Modern', className: 'font-modern', family: 'Outfit, system-ui, sans-serif', tip: 'Outfit — geometric sans' },
+  { value: 'accessible', label: 'Assist', className: 'font-accessible', family: 'OpenDyslexic, system-ui, sans-serif', tip: 'OpenDyslexic — weighted letterforms' },
+
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:aceeabf7 h:5cb07676 -->
+### 2026-11-29 03:51:24 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nimport re\nsrc = open('scripts/fetch-news.js').read()\n\n# Find and remove the entire reject-filter block: pre-filter + retroactive purge.\n# It starts at the pre-filter comment and ends before \"// Update story store\" or the yield block we added.\nstart_marker = \"  // Pre-filter: reject stories by category or title `
+
+```
+Output from command in shell 850d88:
+removing 106 lines of ingestion-layer rejection
+done
+syntax ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:24dc2614 h:fccbd0ed -->
+### 2026-11-29 03:51:28 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"digest.date\\|digest.generated\\|digest.entityIndex\\|saveJson\\|writeFileSync.*digest\\|output\\s*=\\|const output\" scripts/build.js | head -10"}`
+
+```
+Output from command in shell a859fc:
+164:  date: digest.date,
+165:  generated: digest.generated,
+180:writeFileSync(join(OUT_DIR, 'digest.json'), JSON.stringify(recent));
+181:writeFileSync(join(OUT_DIR, 'digest-archive.json'), JSON.stringify(archive));
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:05fd88a4 h:0178aea2 -->
+### 2026-11-29 03:51:31 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 150,185p scripts/build.js && sed -n 1,30p scripts/build.js | grep -n \"import\\|loadEnv\\|process.env\" | head"}`
+
+```
+Output from command in shell 187e59:
+  byImpact,
+  byRegion,
+  byStoryType,
+  newestStory: pubTimes.length ? new Date(Math.max(...pubTimes)).toISOString() : null,
+  oldestStory: pubTimes.length ? new Date(Math.min(...pubTimes)).toISOString() : null,
+};
+
+// --- Source index ---
+// The frontend uses the checked-in favicon spritesheet directly; the digest
+// only needs the canonical host, label, count, and freshness metadata here.
+const sources = collectSources(digest);
+
+// --- Assemble the final public dataset ---
+const publicDigest = {
+  date: digest.date,
+  generated: digest.generated,
+  clusters: digest.clusters,
+  entities,
+  topics,
+  timeline,
+  stats,
+  sources,
+  pipelineStats: digest.pipelineStats,
+};
+
+// Client boot artifacts: slim windowed digests (the client never reads
+// timeline/entities/topics/stats or story bodyText/wordCount/storyType, so it
+// should never pay to download them). The full export keeps everything for
+// external dataset consumers under dataset.json.
+const { recent, archive } = splitClientDigest(publicDigest);
+writeFileSync(join(OUT_DIR, 'digest.json'), JSON.stringify(recent));
+writeFileSync(join(OUT_DIR, 'digest-archive.json'), JSON.stringify(archive));
+writeFileSync(join(OUT_DIR, 'dataset.json'), JSON.stringify(publicDigest, null, 2));
+console.log(`Client digests: ${recent.clusters.length} recent + ${archive.clusters.length} archived clusters (full export in dataset.json)`);
+
+// Write run-log.json if it exists
+1:import { readFileSync, existsSync, mkdirSync, writeFileSync, copyFileSync } from 'fs';
+2:import { join } from 'path';
+3:import { annotateClustersIfMissing, buildEntityIndex } from './entities.js';
+4:import { computeClusterTagsIfMissing } from './tags.js';
+5:import { assignStoryGroupsToDigest } from './story-group-assign.js';
+6:import { enrichAllStories } from './story-enrich.js';
+7:import { canonicalCategory, recategoriseCluster } from './categories.js';
+8:import { collectSources } from './favicons.js';
+9:import { splitClient
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:318b829c h:be947cfb -->
+### 2026-11-29 03:51:38 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/build.js').read()\n\nold = \"\"\"// --- Assemble the final public dataset ---\nconst publicDigest = {\n  date: digest.date,\n  generated: digest.generated,\n  clusters: digest.clusters,\"\"\"\nnew = \"\"\"// --- Editorial filter (display-layer only) ---\n// REJECT_CATEGORIES / REJECT_TITLES are the `
+
+```
+Output from command in shell b43df1:
+build.js injects editorialFilter
+ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:8b64d480 h:7ff493c9 -->
+### 2026-11-29 03:51:46 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"export function\\|editorialFilter\\|digest\\.\" src/view-model.js | head -20 && sed -n 1,60p src/view-model.js"}`
+
+```
+Output from command in shell bc6240:
+14:export function canonicalCategory(category) {
+40:export function platformOfHost(host) {
+51:export function sourceKeyFromUrl(url) {
+74:export function prettifySourceKey(key) {
+103:export function getNewestStoryDate(cluster) {
+115:export function filterByMode(clusters, mode) {
+130:export function getFeedStories(cluster, disabledSources) {
+134:export function getDisplayedStories(cluster, disabledSources, sourceInclude, controlByHost = new Map()) {
+214:export function buildViewModel({
+import { groupSourceOptions, isSourceVisible } from './source-groups.js';
+import { SOURCE_LABELS } from './source-labels.js';
+
+// Pure view-model construction for the broadsheet.
+//
+// The UI has two different source concepts that are easy to conflate:
+//   - disabledSources: sources removed from the reader's feed in Manage Sources
+//   - sourceInclude: filter-TO selection in the top filter panel (empty = all)
+// This module keeps the filter pipeline explicit so rendering code does not
+// reinvent slightly different versions of the same state in several places.
+
+export { INDIVIDUAL_SOURCE_MIN_ARTICLES } from './source-groups.js';
+
+export function canonicalCategory(category) {
+  const raw = Array.isArray(category) ? category[0] : category;
+  const cleaned = String(raw || 'Other').trim().replace(/\s+/g, ' ');
+  if (!cleaned) return 'Other';
+  if (cleaned.toLowerCase() === 'sports') return 'Sport';
+  return cleaned
+    .split(' ')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(' ');
+}
+
+// Multi-tenant publishing platforms: the platform itself is not a source —
+// the individual publications/authors on it are. Subdomain tenants
+// (yourlocalepidemiologist.substack.com) carry identity in the host;
+// path tenants (dev.to/username, medium.com/@user) carry it in the first
+// path segment. Keep in sync with scripts/sources.js.
+export const PLATFORM_HOSTS = new Set([
+  'substack.com', 'medium.com', 'wordpress.com', 'blo
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:ec10240c h:432b2a5a -->
+### 2026-11-29 03:51:52 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 214,260p src/view-model.js"}`
+
+```
+Output from command in shell 9c85cd:
+export function buildViewModel({
+  clusters,
+  digestSources = [],
+  settings,
+  catPrefs = {},
+  sourceInclude = {},
+  disabledSources = {},
+  readState = {},
+  isSignalVisible = () => true,
+}) {
+  const modeFiltered = filterByMode(clusters, settings.mode);
+
+  const ageDays = parseInt(settings.ageLimit, 10) || 30;
+  const ageCutoff = Date.now() - ageDays * 24 * 60 * 60 * 1000;
+  const ageFiltered = modeFiltered.filter(cluster => {
+    const newest = getNewestStoryDate(cluster);
+    try { return new Date(newest).getTime() >= ageCutoff; } catch { return true; }
+  });
+
+  const categoryPrefFiltered = ageFiltered.filter(cluster =>
+    (catPrefs[canonicalCategory(cluster.category)] || 'normal') !== 'hide'
+  );
+
+  const signalFiltered = categoryPrefFiltered.filter(isSignalVisible);
+
+  const mastheadCategoryFiltered = settings.categoryFilter === 'all'
+    ? signalFiltered
+    : signalFiltered.filter(cluster => canonicalCategory(cluster.category) === settings.categoryFilter);
+
+  // Read visibility is part of the visible pool: source/category counts describe
+  // what can actually be shown now, not stale catch-up items already read.
+  const readVisiblePool = mastheadCategoryFiltered.filter(cluster => {
+    if (!isClusterRead(cluster, readState)) return true;
+    return settings.showUpdated && isClusterUpdatedSinceRead(cluster, readState);
+  });
+
+  // The management inventory is the age/mode corpus before read state,
+  // display filters, or hard source exclusions. Management screens need stable
+  // counts: after a catch-up everything is read, but the source inventory has
+  // not actually changed.
+  const inventoryPool = ageFiltered;
+  const allSourceOptions = collectSourceOptions(inventoryPool, digestSources, disabledSources, { feedOnly: false })
+    .map(source => ({ ...source, disabled: disabledSources[source.key] === true }));
+
+  // The pre-feed pool intentionally still contains hard-disabled sources. That
+  // lets the display model
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:63988299 h:b000f563 -->
+### 2026-11-29 03:52:02 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('src/view-model.js').read()\n\nold = \"\"\"export function buildViewModel({\n  clusters,\n  digestSources = [],\n  settings,\n  catPrefs = {},\n  sourceInclude = {},\n  disabledSources = {},\n  readState = {},\n  isSignalVisible = () => true,\n}) {\n  const modeFiltered = filterByMode(clusters, settings.mode`
+
+```
+Output from command in shell cfa61f:
+view-model editorial layer added
+src/app.js:52:  state.viewModel = buildViewModel({
+src/app.js:52:  state.viewModel = buildViewModel({
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:dac658dc h:1608a84d -->
+### 2026-11-29 03:52:05 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 40,75p src/app.js"}`
+
+```
+Output from command in shell 88315a:
+  if (!allClusters.length) {
+    state.viewModel = null;
+    state.visibleClusters = [];
+    renderSourceBar(null);
+    renderCategoryFilterBar(null);
+    clearFeed();
+    sheet.innerHTML = '<div class="loading">No news available yet. Check back later.</div>';
+    refreshGlimpseObserver();
+    updateMarkReadButton();
+    return;
+  }
+
+  state.viewModel = buildViewModel({
+    clusters: allClusters,
+    digestSources: collectSourcesFromDigest(digest),
+    settings,
+    catPrefs: state.catPrefs,
+    sourceInclude: state.sourceInclude,
+    disabledSources: state.disabledSources,
+    readState: state.readState,
+    isSignalVisible: cluster => {
+      const explicit = getClusterInterest(cluster.id);
+      if (explicit === 'interested') return true;
+      return scoreClusterAgainstSignals(cluster).score > -5;
+    },
+  });
+
+  const visible = state.viewModel.visibleClusters;
+  state.visibleClusters = visible;
+  renderSourceBar(state.viewModel);
+  renderCategoryFilterBar(state.viewModel);
+
+  if (!visible.length) {
+    clearFeed();
+    sheet.innerHTML = state.viewModel.feedPool.length
+      ? '<div class="loading">No stories match the current source and category filters.</div>'
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:9e6e8287 h:5cb22f5e -->
+### 2026-11-29 03:52:10 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('src/app.js').read()\nold = \"\"\"    readState: state.readState,\n    isSignalVisible: cluster => {\n      const explicit = getClusterInterest(cluster.id);\n      if (explicit === 'interested') return true;\n      return scoreClusterAgainstSignals(cluster).score > -5;\n    },\n  });\"\"\"\nnew = \"\"\"    r`
+
+```
+Output from command in shell 9eadec:
+app.js wired
+syntax ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:b53fe5ee h:fc21bfdd -->
+### 2026-11-29 03:52:15 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"editorialFilter\\|date\\|generated\\|sources\" scripts/digest-split.js | head -10"}`
+
+```
+Output from command in shell 576c26:
+18:  return newest || Date.parse(cluster.updated || cluster.created || '') || 0;
+44:    date: publicDigest.date,
+45:    generated: publicDigest.generated,
+46:    sources: publicDigest.sources,
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:cec23ee8 h:97edc2d8 -->
+### 2026-11-29 03:52:20 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 -c \"\nsrc = open('scripts/digest-split.js').read()\nold = '''    date: publicDigest.date,\n    generated: publicDigest.generated,\n    sources: publicDigest.sources,'''\nnew = '''    date: publicDigest.date,\n    generated: publicDigest.generated,\n    editorialFilter: publicDigest.editorialFilter,\n    sources: publicDigest.sourc`
+
+```
+Output from command in shell 322148:
+split carries editorialFilter
+46:    editorialFilter: publicDigest.editorialFilter,
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:22cf2426 h:889d0eef -->
+### 2026-11-29 03:52:27 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 40,70p scripts/digest-split.js"}`
+
+```
+Output from command in shell 044cae:
+  for (const cluster of publicDigest.clusters || []) {
+    (newestStoryTime(cluster) >= cutoff ? recent : archive).push(slimCluster(cluster));
+  }
+  const envelope = {
+    date: publicDigest.date,
+    generated: publicDigest.generated,
+    editorialFilter: publicDigest.editorialFilter,
+    sources: publicDigest.sources,
+    pipelineStats: publicDigest.pipelineStats,
+  };
+  return {
+    recent: { ...envelope, clusters: recent },
+    archive: { ...envelope, clusters: archive },
+  };
+}
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:7b984301 h:90eb5b64 -->
+### 2026-11-29 03:52:44 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && cat > test/editorial-filter.test.js <<'EOF'\nimport { describe, expect, it } from 'vitest';\nimport { editorialRejects, buildViewModel } from '../src/view-model.js';\n\nconst baseSettings = {\n  mode: 'all', ageLimit: '30', categoryFilter: 'all', categoryDisplayFilters: {},\n  showUpdated: false,\n};\n\nfunction cluster(overrides = {}) {\n`
+
+```
+Output from command in shell 3736ea:
+ [31m❯[39m test/editorial-filter.test.js [2m([22m[2m6 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[32m 60[2mms[22m[39m
+     [32m✓[39m hides clusters matching the title pattern in headline, summary or story titles[32m 1[2mms[22m[39m
+     [32m✓[39m fails open on malformed owner regex[32m 1[2mms[22m[39m
+     [32m✓[39m passes everything when no filter configured[32m 1[2mms[22m[39m
+     [32m✓[39m without editorialFilter the same cluster is visible (ingestion is lossless)[32m 2[2mms[22m[39m
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (6)[39m
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:08d803f9 h:1489a497 -->
+### 2026-11-29 03:52:56 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && npx vitest run test/editorial-filter.test.js 2>&1 | grep -B2 -A12 \"Failed Tests\" | head -40"}`
+
+```
+Output from command in shell 2af79f:
+     [32m✓[39m without editorialFilter the same cluster is visible (ingestion is lossless)[32m 3[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m test/editorial-filter.test.js[2m > [22meditorialFilter (display-layer rejection)[2m > [22mhides clusters whose canonical category matches
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m test/editorial-filter.test.js:[2m24:71[22m[39m
+    [90m 22|[39m     [35mconst[39m filter [33m=[39m { categories[33m:[39m [[32m'Sports'[39m][33m,[39m titlePattern[33m:[39m [35mnull[39m }[33m;[39m
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:66ac9e52 h:f2500fae -->
+### 2026-11-29 03:53:06 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 -c \"\nsrc = open('src/view-model.js').read()\nold = '''    const cat = canonicalCategory(cluster.category).toLowerCase();\n    if (cats.some((c) => c.toLowerCase() === cat)) return true;'''\nnew = '''    const cat = canonicalCategory(cluster.category).toLowerCase();\n    if (cats.some((c) => canonicalCategory(c).toLowerCase() === `
+
+```
+Output from command in shell 4c0a97:
+canonical both sides
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:1b3890cf h:6a655f9a -->
+### 2026-11-29 03:53:25 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && npx vitest run 2>&1 | grep -E \"Test Files|Tests \" | head -3", "timeout": 240000}`
+
+```
+No output produced after 10.0 seconds. Command running in background with ID: e4d99d. Run get_output with timeout if you need to wait.
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:get_output:4e2449fa h:2e1a7e62 -->
+### 2026-11-29 03:53:29 UTC tool `get_output`
+
+`{"shell_id": "e4d99d", "timeout": 120000}`
+
+```
+[2m Test Files [22m [1m[32m17 passed[39m[22m[90m (17)[39m
+[2m      Tests [22m [1m[32m124 passed[39m[22m[90m (124)[39m
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:054b76ca h:80482913 -->
+### 2026-11-29 03:53:37 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"matchesReject\\|rejectRegex\\|rejectCategories\\|rejectTitles\\|REJECT\" scripts/fetch-news.js scripts/summarise.js | head -5; grep -n \"REJECT\" AGENTS.md | head -3; echo \"---clean---\""}`
+
+```
+Output from command in shell 19f041:
+scripts/fetch-news.js:334:  // (REJECT_CATEGORIES/REJECT_TITLES) is a display concern enforced client-side
+196:  The Race, Crash.net, Action Network. NOTE: `REJECT_CATEGORIES=Sports` in env
+---clean---
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:3dd37e3c h:daba14ec -->
+### 2026-11-29 03:53:40 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 190,205p AGENTS.md"}`
+
+```
+Output from command in shell 584235:
+- `RSS_FEEDS` secret is in the `github-pages` environment (not repo-level).
+  Current value: `bbc,gaming,urgent,tech,sky,techpress,science,uklocal,sports,digital`.
+- **uklocal** (10 feeds) — STV News + Newsquest UK locals (Daily Echo, York Press,
+  Telegraph & Argus, Dorset/Bournemouth Echo, EDP24, The Argus, Derbyshire Times)
+  + Isle of Man Today. Newsquest titles share one feed pattern: `host/news/rss/`.
+- **sports** (7 feeds) — Sports Illustrated, Bleacher Report, ESPN, MLB Trade Rumors,
+  The Race, Crash.net, Action Network. NOTE: `REJECT_CATEGORIES=Sports` in env
+  currently discards sports stories at ingestion — see TODO backlog decision.
+- **digital** (19 feeds) — CNN RSS (edition + world), OCCRP, Bulwark, Asia Times,
+  Positive News, Digital Spy, TVLine, TMZ, Hello!, Visual Capitalist, Construction
+  Enquirer, plus US locals (PhillyVoice, Westword, KSTP, KXAN, Bangor Daily News)
+  and motoring (CarScoops, Auto Express).
+- Feeds in the uklocal/sports/digital groups carry no `maxItems` cap by design:
+  retention is date-based downstream, so caps only discard published work. When
+  adding feeds, cap only where cross-feed overlap or volume genuinely demands it.
+- `RSS_ONLY=1 node scripts/fetch-news.js` — dev ingestion of RSS feeds without
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:4b4506b1 h:1e45c312 -->
+### 2026-11-29 03:53:50 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('AGENTS.md').read()\nold = \"\"\"- **sports** (7 feeds) \u2014 Sports Illustrated, Bleacher Report, ESPN, MLB Trade Rumors,\n  The Race, Crash.net, Action Network. NOTE: `REJECT_CATEGORIES=Sports` in env\n  currently discards sports stories at ingestion \u2014 see TODO backlog decision.\"\"\"\nnew = \"\"\"- `
+
+```
+Output from command in shell 720078:
+AGENTS.md updated
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:35d3daad h:d0b50d78 -->
+### 2026-11-29 03:53:57 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"loadEnv\\|dotenv\" scripts/build.js scripts/summarise.js | head -4"}`
+
+```
+Output from command in shell 24f011:
+
+
+Exit code: 1
+```
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13:exec:eb664a3f h:106c3f78 -->
+### 2026-11-29 03:54:06 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/build.js').read()\nold = \"import { splitClientDigest } from './digest-split.js';\"\nnew = \"\"\"import { splitClientDigest } from './digest-split.js';\n\n// Load .env so local builds see the same REJECT_* editorial config as CI\n// (where the values arrive as secrets). Same pattern as fetch-news.js`
+
+```
+Output from command in shell 80587e:
+loadEnv added
+ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:stop:fb50883c-0ddb-41a2-bd48-a8f711488f13 h:57f0f121 -->
+### 2026-11-29 03:54:22 UTC assistant
+
+**Boundary fixed.** The previous agent had implemented an editorial preference as irreversible data destruction — including a retroactive purge that actively deleted already-ingested stories from the store and digest. Corrected end to end:
+
+## What changed
+
+- **`fetch-news.js`** — 106 lines of ingestion rejection amputated: the pre-filter and the retroactive purge are gone entirely, with a boundary comment in their place. Ingestion is now lossless, full stop.
+- **`scripts/build.js`** — reads `REJECT_CATEGORIES`/`REJECT_TITLES` (env or CI secrets, same as before) and injects them into the digest as `editorialFilter`. Also now loads `.env` locally so dev builds match CI.
+- **`scripts/digest-split.js`** — carries the field into both slim client payloads.
+- **`src/view-model.js`** — `editorialRejects()` applies at the top of the render pipeline: category matching canonicalises both sides (owner's "Sports" matches canonical "Sport" — the plural mismatch would have silently broken it), title regex tested against headline/summary/story titles, malformed regex fails open rather than hiding everything.
+- **`src/app.js`** — wired through.
+- **AGENTS.md** — the boundary rule is documented where the old TODO note stood.
+
+124/124 tests green including 6 new boundary tests — notably one asserting that without the filter, the same content is visible (the lossless property).
+
+## What this means in practice
+
+- Reader-visible behaviour is **unchanged**: sports/Trump/etc. still hidden by default in the deployed digest, because the same secrets drive the display filter.
+- But sports stories now actually **ingest, cluster, and exist** in the corpus — reversible, measurable, and available to any future view. And the post-predictor's clocks/affinity can finally see them.
+- Cost note: sports content will now consume summarisation budget (embeddings + LLM copy) — that's the honest price of the expansion you deliberately added, and it's exactly what the scheduler/budget work is for.
+- If you want sports visible in *your* reader, that's now a per-user client pref rather than a secret change — the client filter infrastructure (category prefs) was already there all along, which is what makes the ingestion-layer implementation such a clear boundary violation in hindsight.
+
+---
+
+<!-- r:0 m:hook:6c1fc079-dee7-4629-9b7b-10b0c345b252 h:c279e412 -->
+### 2026-11-29 03:54:32 UTC user
+
+that explains the 9 (or whatever) sports feeds... but what about the 117 (or whatever) 'dead' feeds that never had content in 30 days? Are they all feeds added today/yesterday (i.e. current data but no 'last 30 days') or 'never had data' feeds?
+
+---
+
+<!-- r:0 m:hook:6c1fc079-dee7-4629-9b7b-10b0c345b252:exec:75df0664 h:b6c65ea4 -->
+### 2026-11-29 03:54:54 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nimport json, subprocess, re\n\n# when was each feed URL introduced in fetch-rss.js?\nlog = subprocess.run(['git', 'log', '--reverse', '--format=%H %ad', '--date=short', '--', 'scripts/fetch-rss.js'], capture_output=True, text=True).stdout.strip().splitlines()\ninventory = json.load(open('.working/post-predictor-cache/f`
+
+```
+Output from command in shell b18f7f:
+feeds with ZERO corpus stories: 12
+  added 2026-08-28: 6 feeds — groups: ['tech', 'urgent']
+    https://urgent.news/geo/gb/rss.xml
+    https://urgent.news/t/world/rss.xml
+    https://urgent.news/t/business/rss.xml
+    https://urgent.news/t/science/rss.xml
+  added 2026-11-28: 6 feeds — groups: ['sports']
+    https://www.si.com/feed
+    https://feeds.bleacherreport.com/articles
+    https://www.mlbtraderumors.com/feed
+    https://www.the-race.com/rss/
+
+feeds with 1-7 stories (quiet): 1
+  added 2026-11-28: 1 feeds
+
+feeds added BEFORE expansion with healthy yield (>=8): 21
+feeds added BEFORE expansion with ZERO yield — genuinely suspect dead: 6
+  [urgent] https://urgent.news/geo/gb/rss.xml
+  [urgent] https://urgent.news/t/world/rss.xml
+  [urgent] https://urgent.news/t/business/rss.xml
+  [urgent] https://urgent.news/t/science/rss.xml
+  [urgent] https://urgent.news/t/health/rss.xml
+  [tech] https://www.techmeme.com/feed.xml
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:6c1fc079-dee7-4629-9b7b-10b0c345b252:exec:33acd2ef h:054848d3 -->
+### 2026-11-29 03:55:08 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 -c \"\nimport json\nh = json.load(open('cache/source-history.json'))\n# verify aggregator attribution-masking: do ANY urgent.news/techmeme urls exist in corpus?\nfor host in ['urgent.news', 'techmeme.com']:\n    print(host, len(h.get(host, {})), 'stories in corpus')\n# and confirm their content IS in the corpus under original-publi`
+
+```
+Output from command in shell 3ba757:
+urgent.news 0 stories in corpus
+techmeme.com 0 stories in corpus
+stories with urgent provenance in store sample: 1038
+ example url host: www.theguardian.com | sourceName: The Guardian
+
+
+Exit code: 0
+```
 
 ---
 

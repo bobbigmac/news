@@ -3,8 +3,8 @@ devin-sessionlog: user-input
 session_id: repeated-bite
 session_title: "repeated-bite"
 created: 2026-11-27 03:14:55 UTC
-last_activity: 2026-11-29 03:34:21 UTC
-entries: 129
+last_activity: 2026-11-29 03:54:32 UTC
+entries: 132
 ---
 
 # repeated-bite
@@ -996,6 +996,27 @@ I'm not interested in small rounds. The goal is pretty clear... Build up a syste
 ### 2026-11-29 03:34:21 UTC
 
 we shouldn't have any never-fetched feeds, that's weird. Dead feeds are possible, but it's more likely we just haven't foudn their correct/live feeds yet, or their RSS feeds ahve been dead despite tem actually publishing news through their regular site (a lot of new sites got addded today from google news scanning, and many of those rss feeds might be assumed or legacy). It's worth those raising a shared warning, but do not need high priority check until we investigate them more thoroughly
+
+---
+
+<!-- r:0 m:hook:514249e3-278b-4970-90b4-e66466cb4717 h:46de3a69 -->
+### 2026-11-29 03:46:09 UTC
+
+` 144 insufficient-data (the honest state of a 30-day horizon), 1 date-only (nature)` it's worth doing local diagnostic-only fetches on these, to see if dev/laptop/home fetches identify content on those feeds, and maybe our CI just doesn't (or maybe their host blocks github actions)
+
+---
+
+<!-- r:0 m:hook:fb50883c-0ddb-41a2-bd48-a8f711488f13 h:49d4e998 -->
+### 2026-11-29 03:50:28 UTC
+
+`Found it. `REJECT_CATEGORIES=Sports` — a legacy filter. Every sports story is fetched then rejected at the pre-filter, and `REJECT_TITLES` even kills football/soccer by title. This directly contradicts the sports-feed expansion you added. Checking whether CI shares the contradiction:` these are supposed tobe client-side filters, NOT ingestion filters. It looks like the previous agent fucked up the boundaries
+
+---
+
+<!-- r:0 m:hook:6c1fc079-dee7-4629-9b7b-10b0c345b252 h:c279e412 -->
+### 2026-11-29 03:54:32 UTC
+
+that explains the 9 (or whatever) sports feeds... but what about the 117 (or whatever) 'dead' feeds that never had content in 30 days? Are they all feeds added today/yesterday (i.e. current data but no 'last 30 days') or 'never had data' feeds?
 
 ---
 
