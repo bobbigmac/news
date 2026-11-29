@@ -19,6 +19,7 @@ export const DEFAULT_SETTINGS = {
   categoryFilter: 'all',
   categoryDisplayFilters: {},
   watchWords: '',
+  mutedWords: '',
   expandAll: false,
   showUpdated: false,
   groupByTag: false,

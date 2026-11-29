@@ -173,6 +173,7 @@ export function initSettings() {
   const groupTagCheck = document.getElementById('setting-grouptag');
   const fullWidthCheck = document.getElementById('setting-fullwidth');
   const watchWordsInput = document.getElementById('setting-watchwords');
+  const mutedWordsInput = document.getElementById('setting-mutedwords');
   const markReadBtn = document.getElementById('setting-markread');
 
   function syncControls() {
@@ -213,6 +214,7 @@ export function initSettings() {
     groupTagCheck.checked = state.settings.groupByTag;
     fullWidthCheck.checked = state.settings.fullWidth;
     watchWordsInput.value = state.settings.watchWords || '';
+    mutedWordsInput.value = state.settings.mutedWords || '';
   }
 
   function updateCheckboxes() {
@@ -259,6 +261,17 @@ export function initSettings() {
     clearTimeout(watchTimer);
     watchTimer = setTimeout(() => {
       state.settings.watchWords = watchWordsInput.value;
+      saveSettings();
+      ui.refresh();
+    }, 400);
+  });
+
+  // Muted words — same debounce pattern; matching stories are hidden
+  let muteTimer = null;
+  mutedWordsInput.addEventListener('input', () => {
+    clearTimeout(muteTimer);
+    muteTimer = setTimeout(() => {
+      state.settings.mutedWords = mutedWordsInput.value;
       saveSettings();
       ui.refresh();
     }, 400);

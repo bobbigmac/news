@@ -1,28 +1,29 @@
 #!/usr/bin/env node
 /**
- * feed-health.mjs — cross-reference the feed inventory against the corpus to
- * classify which feeds actually produce stories we see, and which are suspect.
+ * feed-health.mjs — classify which feeds actually DELIVER stories to us.
  *
- * A feed with zero corpus attribution is NOT necessarily dead — many feeds in
- * the Google News expansion were assumed/legacy URLs, and some publishers
- * genuinely publish but their RSS is broken/bot-blocked while the site is
- * fine. This tool doesn't adjudicate causes (the live probe in cache-audit
- * does that); it raises the shared warning list for investigation and gives
- * the scheduler a per-feed evidence class so suspect feeds aren't prioritised
- * on empty assumptions.
+ * Feed health is a question about feeds, not URL hosts. Aggregators rewrite
+ * story URLs to original publishers (urgent.news, Techmeme), so host-matching
+ * systematically disconnects stories from the feed that delivered them — the
+ * wrong instrument for this question. The correct evidence, in order:
+ *
+ *   1. `feed` field on stories — exact feed URL persisted at ingest (added
+ *      2026-11-29; historical stories predate it, accumulates forward)
+ *   2. `feed-yield-log.json` — exact per-feed delivery counts per fetch
+ *      (same vintage, accumulates forward)
+ *   3. `plugin` group attribution on stories — group-level only (can't
+ *      distinguish desks within a group), but covers history
+ *
+ * Host-matching against source-history is retained as a SEPARATE informational
+ * field (publisher evidence — the host publishes into our corpus somehow),
+ * never as feed evidence.
  *
  * Classes:
- *   productive        — feed's host appears in source-history (stories flow)
- *   quiet-matched     — host appears but below profiling threshold (low volume)
- *   unmatched         — host has NO corpus stories at all: suspect feed.
- *                       investigation needed: dead RSS, wrong/legacy URL,
- *                       bot-blocked, or the publisher's stories only reach us
- *                       via aggregators (url attribution masks the feed's value)
- *
- * Note the aggregator caveat: a feed can be working fine yet unmatched when
- * its stories reach us re-hosted — Techmeme/urgent rewrite URLs to original
- * publishers, so their own hosts never appear in history. Those feeds are
- * classed aggregator-stream instead, measured by the yield log going forward.
+ *   delivering   — exact per-feed evidence (feed field or yield log entries)
+ *   group-active — no exact evidence yet, but the feed's plugin group has
+ *                  corpus stories (historical attribution, group granularity)
+ *   unmatched    — no evidence of any kind: suspect feed. Investigation
+ *                  needed: dead RSS, wrong/legacy URL, bot-blocked.
  *
  * Output: .working/post-predictor-cache/feed-health.json + console summary
  */
@@ -59,11 +60,14 @@ export function publishHostOf(feedUrl) {
 function main() {
   const inventory = JSON.parse(readFileSync(join(OUT, 'feed-inventory.json'), 'utf8'));
   const history = JSON.parse(readFileSync(join(CACHE, 'source-history.json'), 'utf8'));
+  const store = existsSync(join(CACHE, 'stories.json'))
+    ? JSON.parse(readFileSync(join(CACHE, 'stories.json'), 'utf8')).stories || {}
+    : {};
   const yieldLog = existsSync(join(CACHE, 'feed-yield-log.json'))
     ? JSON.parse(readFileSync(join(CACHE, 'feed-yield-log.json'), 'utf8'))
     : [];
 
-  // yield-log evidence per feed (accumulates from now forward)
+  // Exact per-feed evidence: yield log
   const yieldByFeed = new Map();
   for (const row of yieldLog) {
     if (!yieldByFeed.has(row.feed)) yieldByFeed.set(row.feed, { fetches: 0, items: 0, newItems: 0 });
@@ -73,16 +77,38 @@ function main() {
     acc.newItems += row.newItems;
   }
 
+  // Story-level evidence: exact `feed` field per feed, `plugin` per group
+  const feedStories = new Map();
+  const feedLastSeen = new Map();
+  const groupStories = new Map();
+  const groupLastSeen = new Map();
+  for (const story of Object.values(store)) {
+    const seen = Date.parse(story.firstSeen || story.published || 0) || 0;
+    if (story.feed) {
+      feedStories.set(story.feed, (feedStories.get(story.feed) || 0) + 1);
+      feedLastSeen.set(story.feed, Math.max(feedLastSeen.get(story.feed) || 0, seen));
+    }
+    if (story.plugin) {
+      groupStories.set(story.plugin, (groupStories.get(story.plugin) || 0) + 1);
+      groupLastSeen.set(story.plugin, Math.max(groupLastSeen.get(story.plugin) || 0, seen));
+    }
+  }
+
   const report = [];
   for (const feed of inventory) {
     const host = publishHostOf(feed.url);
-    const historyEntries = history[host] ? Object.keys(history[host]).length : 0;
+    // publisher evidence (informational only — says nothing about THIS feed)
+    const publisherStories = history[host] ? Object.keys(history[host]).length : 0;
+    // feed evidence, exact then group-level
+    const exactStories = feedStories.get(feed.url) || 0;
     const yld = yieldByFeed.get(feed.url) || null;
+    const grp = feed.pluginName || feed.group;
+    const grpStories = groupStories.get(grp) || 0;
+    const grpLast = groupLastSeen.get(grp) || 0;
 
     let cls;
-    if (AGGREGATOR_HOSTS.has(host)) cls = 'aggregator-stream';
-    else if (historyEntries >= 8) cls = 'productive';
-    else if (historyEntries > 0) cls = 'quiet-matched';
+    if (exactStories > 0 || (yld && yld.newItems > 0)) cls = 'delivering';
+    else if (grpStories > 0) cls = 'group-active';
     else cls = 'unmatched';
 
     report.push({
@@ -90,7 +116,11 @@ function main() {
       group: feed.group,
       host,
       class: cls,
-      corpusStories: historyEntries,
+      exactStories,
+      exactLastSeen: feedLastSeen.get(feed.url) ? new Date(feedLastSeen.get(feed.url)).toISOString() : null,
+      groupStories: grpStories,
+      groupLastSeen: grpLast ? new Date(grpLast).toISOString() : null,
+      publisherStories,
       yieldLog: yld,
     });
   }
@@ -109,7 +139,7 @@ function main() {
   console.log('feed health classes:', JSON.stringify(counts));
   const unmatched = payload.unmatchedFeeds;
   if (unmatched.length) {
-    console.log(`\nWARNING — ${unmatched.length} unmatched feeds (zero corpus stories; suspect dead/legacy/wrong RSS or attribution-masked). Investigate before trusting:`);
+    console.log(`\nWARNING — ${unmatched.length} unmatched feeds (no delivery evidence of any kind; suspect dead/legacy/wrong RSS). Investigate before trusting:`);
     for (const row of unmatched) console.log(`  [${row.group}] ${row.feed}`);
   }
   console.log('\nwrote .working/post-predictor-cache/feed-health.json');

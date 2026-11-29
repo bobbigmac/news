@@ -330,12 +330,12 @@ async function main() {
     console.log(`Age filter: rejected ${beforeAgeFilter - newsItems.length} incoming stories older than ${MAX_PUBLISHED_AGE_DAYS} days`);
   }
 
-  // NO ingestion-layer content rejection — ever. Editorial filtering
-  // (REJECT_CATEGORIES/REJECT_TITLES) is a display concern enforced client-side
-  // at render time (build.js injects it into the digest as editorialFilter).
-  // Ingestion must be lossless: rejected-at-ingest data is unrecoverable, and
-  // the retroactive purge that used to live here actively destroyed store and
-  // digest content. Nothing is filtered out of the raw story stream.
+  // NO ingestion-layer content rejection — ever. Ingestion must be lossless:
+  // rejected-at-ingest data is unrecoverable, and the retroactive purge that
+  // used to live here actively destroyed store and digest content. The digest
+  // is a neutral dataset with NO editorial line; readers filter their own view
+  // client-side (category hide prefs, muted words). REJECT_CATEGORIES /
+  // REJECT_TITLES env vars are legacy and now do nothing anywhere.
 
   // Permanent publication trace — recorded before any culling, survives the
   // store's retention window. Feeds post-predictor per-source clock analysis.

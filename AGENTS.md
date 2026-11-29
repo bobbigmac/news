@@ -131,11 +131,16 @@ per-source publication clocks and plans which feeds to fetch in each run slot.
    cycle phase folding. clockTrust: clocked / broad-rhythm / flat /
    insufficient-data / none-date-only. Wide-spread slots ARE flatness — trust
    classes are spread-gated.
-3. `node src/post-predictor/feed-health.mjs` — cross-references feed inventory vs
-   corpus. **unmatched feeds** (zero corpus stories) are a shared investigation
-   list: dead/legacy/wrong RSS, bot-blocking, or too-new-to-judge. They get
-   floor-rate-only scheduling, never priority. Feed hosts alias to publish hosts
-   (feeds.bbci.co.uk→bbc.co.uk etc) — use publishHostOf logic everywhere.
+3. `node src/post-predictor/feed-health.mjs` — measures feed health by DELIVERY
+   evidence, never URL hosts: exact `feed` field on stories + feed-yield-log
+   (both accumulate from 2026-11-29), `plugin` group attribution for history.
+   Host-matching is wrong for this question — aggregators rewrite story URLs to
+   original publishers, so it disconnects stories from their delivering feed.
+   Classes: delivering / group-active / unmatched. **unmatched** is the shared
+   investigation list (dead/legacy/wrong RSS, bot-blocking, too-new-to-judge):
+   floor-rate-only scheduling, never priority. Host-matching still applies for
+   PUBLISHER clocks (a different question): feed hosts alias to publish hosts
+   (feeds.bbci.co.uk→bbc.co.uk etc) — use publishHostOf logic there.
 4. `node src/post-predictor/schedule-fetch-pool.mjs` — writes `cache/fetch-schedule.json`,
    per-slot assignments from `schedule-config.json` (slots, fetchBudgetPerDay,
    minChecksPerDay floor).
@@ -195,17 +200,23 @@ measurable going forward.
 - **sports** (7 feeds) — Sports Illustrated, Bleacher Report, ESPN, MLB Trade Rumors,
   The Race, Crash.net, Action Network.
 
-### Editorial filtering is display-layer only (boundary rule)
+### The digest is a neutral dataset — no editorial line anywhere (boundary rule)
 
-`REJECT_CATEGORIES` / `REJECT_TITLES` are the owner's editorial line, enforced
-CLIENT-SIDE at render time — never at ingestion. Ingestion is lossless: anything
-rejected at ingest is unrecoverable, and the retroactive purge that once lived in
-fetch-news.js actively destroyed store/digest content (removed 2026-11-29).
-build.js injects both values into the digest as `editorialFilter`; the client
-(`editorialRejects` in src/view-model.js) hides matching clusters at render,
-canonicalising categories on both sides (owner config "Sports" matches canonical
-"Sport"). Malformed title regex fails open. The secrets/env vars still control
-the deployed editorial line — only the enforcement layer moved.
+The point of the site: the server gives the client ALL the news and the client
+does what it wants with it. There is no owner editorial line in the pipeline:
+
+- Ingestion is lossless — no content rejection, ever. The retroactive purge
+  that once lived in fetch-news.js actively destroyed store/digest content
+  (removed 2026-11-29).
+- build.js injects NO filtering config into the digest.
+- `REJECT_CATEGORIES` / `REJECT_TITLES` env vars are legacy and do nothing
+  anywhere. The corresponding CI secrets can be deleted.
+- Readers filter their OWN view client-side: category prefs (favour/normal/
+  demote/hide per category) and `mutedWords` (comma-separated substrings,
+  hide matching clusters) — both localStorage personal settings. One user's
+  settings never become another user's defaults.
+- Personal settings must never be baked into server config. Server config is
+  for what the site ingests; display preference belongs to each client.
 - **digital** (19 feeds) — CNN RSS (edition + world), OCCRP, Bulwark, Asia Times,
   Positive News, Digital Spy, TVLine, TMZ, Hello!, Visual Capitalist, Construction
   Enquirer, plus US locals (PhillyVoice, Westword, KSTP, KXAN, Bangor Daily News)

@@ -57,7 +57,6 @@ function renderDigest(digest, settings) {
     sourceInclude: state.sourceInclude,
     disabledSources: state.disabledSources,
     readState: state.readState,
-    editorialFilter: digest?.editorialFilter || null,
     isSignalVisible: cluster => {
       const explicit = getClusterInterest(cluster.id);
       if (explicit === 'interested') return true;

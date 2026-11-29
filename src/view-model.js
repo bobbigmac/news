@@ -211,28 +211,22 @@ function collectCategoryOptions(clusters, categoryFilters) {
   );
 }
 
-// Editorial filter — display-layer enforcement of the owner's editorial line
-// (REJECT_CATEGORIES/REJECT_TITLES travelling in the digest). This is where
-// rejection belongs: rendering. Ingestion is lossless; the data exists in the
-// digest regardless, so nothing is ever unrecoverable.
-export function editorialRejects(cluster, editorialFilter) {
-  if (!editorialFilter) return false;
-  const cats = editorialFilter.categories || [];
-  if (cats.length) {
-    const cat = canonicalCategory(cluster.category).toLowerCase();
-    if (cats.some((c) => canonicalCategory(c).toLowerCase() === cat)) return true;
-  }
-  const pattern = editorialFilter.titlePattern;
-  if (pattern) {
-    try {
-      const re = new RegExp(pattern, 'i');
-      if (re.test(cluster.headline || '') || re.test(cluster.summary || '')) return true;
-      for (const story of cluster.stories || []) {
-        if (re.test(story.title || '')) return true;
-      }
-    } catch { /* malformed owner regex — fail open, never hide everything */ }
-  }
-  return false;
+// Muted words — the reader's own personal hide-list (client-side setting,
+// comma-separated substrings). There is no server editorial line: the digest
+// is a neutral dataset and every reader filters their own view. Matching is
+// simple case-insensitive substring — no regex, so nothing can fail closed.
+export function mutedWordsRejects(cluster, mutedWords) {
+  const words = (mutedWords || '')
+    .split(',')
+    .map((w) => w.trim().toLowerCase())
+    .filter(Boolean);
+  if (!words.length) return false;
+  const haystack = [
+    cluster.headline || '',
+    cluster.summary || '',
+    ...(cluster.stories || []).map((s) => s.title || ''),
+  ].join(' ').toLowerCase();
+  return words.some((w) => haystack.includes(w));
 }
 
 export function buildViewModel({
@@ -244,10 +238,9 @@ export function buildViewModel({
   disabledSources = {},
   readState = {},
   isSignalVisible = () => true,
-  editorialFilter = null,
 }) {
-  const editorialFiltered = clusters.filter((cluster) => !editorialRejects(cluster, editorialFilter));
-  const modeFiltered = filterByMode(editorialFiltered, settings.mode);
+  const mutedFiltered = clusters.filter((cluster) => !mutedWordsRejects(cluster, settings.mutedWords));
+  const modeFiltered = filterByMode(mutedFiltered, settings.mode);
 
   const ageDays = parseInt(settings.ageLimit, 10) || 30;
   const ageCutoff = Date.now() - ageDays * 24 * 60 * 60 * 1000;

@@ -8,17 +8,6 @@ import { canonicalCategory, recategoriseCluster } from './categories.js';
 import { collectSources } from './favicons.js';
 import { splitClientDigest } from './digest-split.js';
 
-// Load .env so local builds see the same REJECT_* editorial config as CI
-// (where the values arrive as secrets). Same pattern as fetch-news.js.
-function loadEnv() {
-  const envPath = join(process.cwd(), '.env');
-  if (!existsSync(envPath)) return;
-  for (const line of readFileSync(envPath, 'utf8').split('\n')) {
-    const m = line.match(/^(\w+)=(.*)$/);
-    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
-  }
-}
-loadEnv();
 
 const CACHE_DIR = 'cache';
 const DIGEST_FILE = join(CACHE_DIR, 'digest.json');
@@ -171,21 +160,10 @@ const stats = {
 // only needs the canonical host, label, count, and freshness metadata here.
 const sources = collectSources(digest);
 
-// --- Editorial filter (display-layer only) ---
-// REJECT_CATEGORIES / REJECT_TITLES are the owner's editorial line, enforced
-// CLIENT-SIDE at render time — never at ingestion. Ingestion is lossless;
-// these values just travel with the digest so the client can hide matching
-// clusters by default. Readers' own filter prefs layer on top.
-const editorialFilter = {
-  categories: (process.env.REJECT_CATEGORIES || '').split(',').map((s) => s.trim()).filter(Boolean),
-  titlePattern: (process.env.REJECT_TITLES || '').trim() || null,
-};
-
 // --- Assemble the final public dataset ---
 const publicDigest = {
   date: digest.date,
   generated: digest.generated,
-  editorialFilter,
   clusters: digest.clusters,
   entities,
   topics,

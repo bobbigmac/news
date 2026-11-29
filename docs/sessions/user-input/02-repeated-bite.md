@@ -3,8 +3,8 @@ devin-sessionlog: user-input
 session_id: repeated-bite
 session_title: "repeated-bite"
 created: 2026-11-27 03:14:55 UTC
-last_activity: 2026-11-29 03:54:32 UTC
-entries: 132
+last_activity: 2026-11-29 04:05:32 UTC
+entries: 136
 ---
 
 # repeated-bite
@@ -1017,6 +1017,38 @@ we shouldn't have any never-fetched feeds, that's weird. Dead feeds are possible
 ### 2026-11-29 03:54:32 UTC
 
 that explains the 9 (or whatever) sports feeds... but what about the 117 (or whatever) 'dead' feeds that never had content in 30 days? Are they all feeds added today/yesterday (i.e. current data but no 'last 30 days') or 'never had data' feeds?
+
+---
+
+<!-- r:0 m:hook:b7108eba-de4a-4a7c-ad84-a87553be145f h:58878f1e -->
+### 2026-11-29 03:56:57 UTC
+
+`
+Reader-visible behaviour is unchanged: sports/Trump/etc. still hidden by default in the deployed digest, because the same secrets drive the display filter.` by deployed digest you mean the json dataset is being filtered IN the action? I said, those filters were ALWAYS supposed to be client side only. The digest should contain ALL news (I believe it's provided across time-sliced files for getting crrent news in front of the reader and letting longer-term views behind their ui toggles)
+
+---
+
+<!-- r:0 m:hook:d5c4f2ce-99f8-45c1-a4fc-e55112a83107 h:2aceb38b -->
+### 2026-11-29 03:59:34 UTC
+
+`The 6 "oldest" zero-yield feeds (urgent.news ×5 + techmeme, added August) are the opposite of dead — they're two of our most productive sources. Just verified: over 1,000 stories in the store arrived through urgent.news, but zero carry urgent.news URLs because both aggregators rewrite links to the original publisher. `I'm not asking our system to connect urls... I want to know which feeds are dead or not, and it doesn't matter to us if the link goes to a different domain... I care about "when do we check the feed", if our system is losing that connection, then something is wrong, because it's really not clear what is a dead feed or not if we're artificially disconnecting stories from their source feed 
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704 h:066f60fc -->
+### 2026-11-29 04:01:38 UTC
+
+`
+What travels with the digest is just the config — two values (`categories`, `titlePattern`) as an `editorialFilter` metadata field, so the client knows the editorial line. ` there isn't supposed to be an editorial 'line', it's literally the point of the site that we give the client the news and it does what it wants with it. MY (a single user) choice was to exclude Sports and Trump for ME only), NOT a global user default.
+
+It sounds like the previous agent put a LOT more of MY own chosen settigns INTO the server. When I only want those rules in my client, they're MY settings, not the server's settings.
+
+---
+
+<!-- r:0 m:hook:1ffad903-08b0-409d-8459-55410e4b1b41 h:8dd64e7e -->
+### 2026-11-29 04:05:32 UTC
+
+you can cleanup the env vars with my github cli (authed already), and make sure the mute words has a settings in the settings panel, iirc there's a watchwords list already, make it a neighbour of that. 
 
 ---
 

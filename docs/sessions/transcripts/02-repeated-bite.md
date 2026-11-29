@@ -3,8 +3,8 @@ devin-sessionlog: transcript
 session_id: repeated-bite
 session_title: "repeated-bite"
 created: 2026-11-27 03:14:55 UTC
-last_activity: 2026-11-29 03:55:08 UTC
-entries: 3719
+last_activity: 2026-11-29 04:10:30 UTC
+entries: 3772
 ---
 
 # repeated-bite
@@ -100018,6 +100018,1301 @@ stories with urgent provenance in store sample: 1038
 
 Exit code: 0
 ```
+
+---
+
+<!-- r:0 m:hook:stop:6c1fc079-dee7-4629-9b7b-10b0c345b252 h:e7dc2905 -->
+### 2026-11-29 03:55:24 UTC assistant
+
+There are no 117 dead feeds. Measured properly, the inventory has exactly **12 zero-yield feeds out of 69**, and every single one is explained:
+
+**The 6 sports feeds** — the editorial filter, now fixed.
+
+**The 6 "oldest" zero-yield feeds (urgent.news ×5 + techmeme, added August) are the opposite of dead** — they're two of our most productive sources. Just verified: over 1,000 stories in the store arrived *through* urgent.news, but zero carry urgent.news URLs because both aggregators rewrite links to the original publisher. Their yield is completely invisible to host-matching — that's the attribution-masking caveat, and it's exactly why the feed-yield-log (which records what each feed actually delivers per fetch) exists going forward. They were already classed `aggregator-stream` in feed-health rather than unmatched.
+
+**Genuinely dead long-standing feeds: zero.** The actually-dead ones were found in the earlier audit and already disabled — CNN's frozen zombies, ESPN's bot-hold, Positive News' hard 403.
+
+The numbers you might be remembering measure different things:
+
+- **144 insufficient-data** — that's clock *profiles*, and mostly corpus hosts not feeds: publishers with too few observations for a trustworthy clock, not dead feeds
+- **254-host thin tail** in the cache audit — corpus *hosts* with ≤2 stories, overwhelmingly publishers that surface occasionally through the Currents API. We never had feeds for them; they're not failed feeds, just the long tail of the API's publisher coverage
+
+The key distinction: corpus hosts (590+) ≠ inventory feeds (69). Most corpus content arrives via Currents from publishers we have no direct feed relationship with at all — the direct-feed inventory is the curated layer, and it's in much better health than the raw numbers suggested. The one genuine open item is actionnetwork's intermittent XML parse failure — worth watching the yield log over the next few days to see how often it fails on CI versus locally.
+
+---
+
+<!-- r:0 m:hook:b7108eba-de4a-4a7c-ad84-a87553be145f h:58878f1e -->
+### 2026-11-29 03:56:57 UTC user
+
+`
+Reader-visible behaviour is unchanged: sports/Trump/etc. still hidden by default in the deployed digest, because the same secrets drive the display filter.` by deployed digest you mean the json dataset is being filtered IN the action? I said, those filters were ALWAYS supposed to be client side only. The digest should contain ALL news (I believe it's provided across time-sliced files for getting crrent news in front of the reader and letting longer-term views behind their ui toggles)
+
+---
+
+<!-- r:0 m:hook:PostCompaction:b7108eba-de4a-4a7c-ad84-a87553be145f h:06164c03 -->
+### 2026-11-29 03:56:57 UTC · postcompaction 
+
+---
+
+<!-- r:0 m:hook:b7108eba-de4a-4a7c-ad84-a87553be145f:exec:da167e71 h:07a7ecb2 -->
+### 2026-11-29 03:57:09 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"editorialFilter\" scripts/build.js | head -3 && grep -n -A5 \"editorialRejects\" src/view-model.js | head -30"}`
+
+```
+Output from command in shell 4860fd:
+179:const editorialFilter = {
+188:  editorialFilter,
+218:export function editorialRejects(cluster, editorialFilter) {
+219-  if (!editorialFilter) return false;
+220-  const cats = editorialFilter.categories || [];
+221-  if (cats.length) {
+222-    const cat = canonicalCategory(cluster.category).toLowerCase();
+223-    if (cats.some((c) => canonicalCategory(c).toLowerCase() === cat)) return true;
+--
+249:  const editorialFiltered = clusters.filter((cluster) => !editorialRejects(cluster, editorialFilter));
+250-  const modeFiltered = filterByMode(editorialFiltered, settings.mode);
+251-
+252-  const ageDays = parseInt(settings.ageLimit, 10) || 30;
+253-  const ageCutoff = Date.now() - ageDays * 24 * 60 * 60 * 1000;
+254-  const ageFiltered = modeFiltered.filter(cluster => {
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:b7108eba-de4a-4a7c-ad84-a87553be145f:exec:e12db663 h:c253e01e -->
+### 2026-11-29 03:57:20 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 170,195p scripts/build.js"}`
+
+```
+Output from command in shell 117ad2:
+// The frontend uses the checked-in favicon spritesheet directly; the digest
+// only needs the canonical host, label, count, and freshness metadata here.
+const sources = collectSources(digest);
+
+// --- Editorial filter (display-layer only) ---
+// REJECT_CATEGORIES / REJECT_TITLES are the owner's editorial line, enforced
+// CLIENT-SIDE at render time — never at ingestion. Ingestion is lossless;
+// these values just travel with the digest so the client can hide matching
+// clusters by default. Readers' own filter prefs layer on top.
+const editorialFilter = {
+  categories: (process.env.REJECT_CATEGORIES || '').split(',').map((s) => s.trim()).filter(Boolean),
+  titlePattern: (process.env.REJECT_TITLES || '').trim() || null,
+};
+
+// --- Assemble the final public dataset ---
+const publicDigest = {
+  date: digest.date,
+  generated: digest.generated,
+  editorialFilter,
+  clusters: digest.clusters,
+  entities,
+  topics,
+  timeline,
+  stats,
+  sources,
+  pipelineStats: digest.pipelineStats,
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:stop:b7108eba-de4a-4a7c-ad84-a87553be145f h:4c1a394e -->
+### 2026-11-29 03:57:28 UTC assistant
+
+My phrasing was the problem, not the implementation — it does exactly what you describe:
+
+- **`digest.json` contains everything.** `clusters: digest.clusters` — the complete unfiltered corpus. Nothing is removed at build or in the Action. Same for `dataset.json` and the archive slice — the time-windowed split is purely a boot-performance mechanism, exactly as you said.
+- **What travels with the digest is just the config** — two values (`categories`, `titlePattern`) as an `editorialFilter` metadata field, so the client knows the editorial line.
+- **The filtering happens entirely in the client** at render time (`editorialRejects` in view-model.js). Any consumer of the raw JSON sees all news, sports included; only our own UI's default rendering hides them.
+
+So "hidden in the deployed digest" was wrong wording — it's "hidden in the deployed site's default view." The dataset itself is lossless end to end.
+
+One genuine design question this raises: the client currently applies the editorial line unconditionally — there's no UI toggle for a reader to un-hide sports. The existing display-prefs infrastructure could make it a default-on, reader-overridable preference instead. Your call whether the editorial line should be a hard site-wide default or just the out-of-box preference readers can change — say the word and I'll wire it into the prefs panel.
+
+---
+
+<!-- r:0 m:hook:d5c4f2ce-99f8-45c1-a4fc-e55112a83107 h:2aceb38b -->
+### 2026-11-29 03:59:34 UTC user
+
+`The 6 "oldest" zero-yield feeds (urgent.news ×5 + techmeme, added August) are the opposite of dead — they're two of our most productive sources. Just verified: over 1,000 stories in the store arrived through urgent.news, but zero carry urgent.news URLs because both aggregators rewrite links to the original publisher. `I'm not asking our system to connect urls... I want to know which feeds are dead or not, and it doesn't matter to us if the link goes to a different domain... I care about "when do we check the feed", if our system is losing that connection, then something is wrong, because it's really not clear what is a dead feed or not if we're artificially disconnecting stories from their source feed 
+
+---
+
+<!-- r:0 m:hook:d5c4f2ce-99f8-45c1-a4fc-e55112a83107:exec:d9807f65 h:ab9e57e8 -->
+### 2026-11-29 03:59:44 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 -c \"\nimport json\nstore = json.load(open('cache/stories.json'))['stories']\nsample = list(store.values())[2000]\nprint('provenance-ish fields on a sample story:')\nfor k in sorted(sample.keys()):\n    if k not in ('title','description','content','bodyText','summary'):\n        print(f'  {k}: {str(sample[k])[:90]}')\""}`
+
+```
+Output from command in shell df093f:
+provenance-ish fields on a sample story:
+  category: General
+  firstSeen: 2026-11-05T00:26:32.804Z
+  id: rss-2cf056e12119291ff3f3df793b5b909f
+  image: 
+  keywords: 
+  lastSeen: 2026-11-05T00:26:32.804Z
+  lastUpdated: 2026-11-05T00:26:32.804Z
+  plugin: bbc
+  pluginPriority: 0
+  published: 2026-11-04T22:38:24.000Z
+  source: 
+  sourceName: BBC
+  url: https://www.bbc.co.uk/sport/football/articles/cwx28z712rd8o?at_medium=RSS&at_campaign=rss
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d5c4f2ce-99f8-45c1-a4fc-e55112a83107:exec:5cffb3a4 h:eb37b298 -->
+### 2026-11-29 03:59:48 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"feedUrl\\|feed\" scripts/fetch-rss.js | grep -iv \"rssfeeds\\|feedinventory\\|//\" | head -15 && grep -n \"feedUrl\\|originFeed\" scripts/fetch-news.js | head -10"}`
+
+```
+Output from command in shell 065121:
+166:function normalizeRssItem(item, feed, pluginName) {
+177:    sourceName: getSourceName(url) || feed.sourceName || (feed.pluginName === 'gaming' ? feed.url.includes('eurogamer') ? 'Eurogamer' : feed.url.includes('kotaku') ? 'Kotaku' : 'RSS' : feed.pluginName === 'urgent' ? 'Urgent News' : feed.pluginName === 'bbc' ? 'BBC' : feed.pluginName === 'tech' ? 'Techmeme' : 'RSS'),
+179:    category: feed.category,
+183:    _feedUrl: feed.url,
+191:function normalizeTechmemeItem(item, feed) {
+244:    category: feed.category,
+248:    _feedUrl: feed.url,
+260:  for (const [group, feeds] of Object.entries(groups)) {
+261:    for (const f of feeds) out.push({ ...f, group });
+271:  const feeds = [];
+274:    feeds.push(...BBC_FEEDS.map(f => ({ ...f, pluginName: 'bbc' })));
+278:    feeds.push(...GAMING_FEEDS.map(f => ({ ...f, pluginName: 'gaming' })));
+282:    feeds.push(...URGENT_FEEDS.map(f => ({ ...f, pluginName: 'urgent' })));
+286:    feeds.push(...TECHMEME_FEEDS.map(f => ({ ...f, pluginName: 'tech' })));
+290:    feeds.push(...SKY_FEEDS.map(f => ({ ...f, pluginName: 'sky' })));
+269:    feed: item._feedUrl || null
+354:    if (!item._feedUrl) continue;
+355:    if (!feedYield.has(item._feedUrl)) feedYield.set(item._feedUrl, { items: 0, newItems: 0 });
+356:    feedYield.get(item._feedUrl).items++;
+364:    if (!existing && item._feedUrl && feedYield.has(item._feedUrl)) {
+365:      feedYield.get(item._feedUrl).newItems++;
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d5c4f2ce-99f8-45c1-a4fc-e55112a83107:exec:bbeceb90 h:d060b602 -->
+### 2026-11-29 03:59:54 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 260,280p scripts/fetch-news.js && python3 -c \"\nimport json\nstore = json.load(open('cache/stories.json'))['stories']\nwithfeed = sum(1 for s in store.values() if s.get('feed'))\nprint(f'stories with persisted feed field: {withfeed}/{len(store)}')\nfrom collections import Counter\nc = Counter(s.get('feed') for s in store.values() i`
+
+```
+Output from command in shell 57d4d2:
+    url: item.url || '',
+    image: item.image || '',
+    source: item.author || item.source || '',
+    sourceName: sourceName || item.sourceName || '',
+    published: item.published || '',
+    category: item.category || 'General',
+    keywords: item.keywords || '',
+    plugin: item._plugin || null,
+    pluginPriority: item._pluginPriority ?? null,
+    feed: item._feedUrl || null
+  };
+}
+
+async function main() {
+  console.log('=== Fetch News ===');
+  const runState = loadRunState();
+  runState.runCount++;
+  console.log(`Run #${runState.runCount} today, ${runState.callsToday}/${DAILY_QUOTA} API calls used so far`);
+
+  // RSS_ONLY=1 — dev/manual ingestion of RSS feeds only, without touching the
+  // Currents API quota or plugin budget. Used to seed new feeds locally so CI
+stories with persisted feed field: 0/9705
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d5c4f2ce-99f8-45c1-a4fc-e55112a83107:exec:64f0aa23 h:67efadd9 -->
+### 2026-11-29 04:00:09 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 -c \"\nimport json\nfrom collections import Counter\nstore = json.load(open('cache/stories.json'))['stories']\nc = Counter(s.get('plugin') or '(none)' for s in store.values())\nprint('plugin attribution across store:')\nfor p, n in c.most_common(10): print(f'  {n:6d}  {p}')\""}`
+
+```
+Output from command in shell 8c49f2:
+plugin attribution across store:
+    2851  urgent
+    2410  bbc
+    1659  (none)
+     882  gaming
+     596  xbox
+     520  uklocal
+     515  digital
+     110  techpress
+      74  science
+      35  sky
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d5c4f2ce-99f8-45c1-a4fc-e55112a83107:read:7ad5fce0 h:e3592a99 -->
+### 2026-11-29 04:00:27 UTC tool `read`
+
+`{"file_path": "/home/bobbigmac/projects/bobdavies/news/src/post-predictor/feed-health.mjs"}`
+
+```
+<file-view path="/home/bobbigmac/projects/bobdavies/news/src/post-predictor/feed-health.mjs" start_line="1" end_line="118">
+  1|#!/usr/bin/env node
+  2|/**
+  3| * feed-health.mjs — cross-reference the feed inventory against the corpus to
+  4| * classify which feeds actually produce stories we see, and which are suspect.
+  5| *
+  6| * A feed with zero corpus attribution is NOT necessarily dead — many feeds in
+  7| * the Google News expansion were assumed/legacy URLs, and some publishers
+  8| * genuinely publish but their RSS is broken/bot-blocked while the site is
+  9| * fine. This tool doesn't adjudicate causes (the live probe in cache-audit
+ 10| * does that); it raises the shared warning list for investigation and gives
+ 11| * the scheduler a per-feed evidence class so suspect feeds aren't prioritised
+ 12| * on empty assumptions.
+ 13| *
+ 14| * Classes:
+ 15| *   productive        — feed's host appears in source-history (stories flow)
+ 16| *   quiet-matched     — host appears but below profiling threshold (low volume)
+ 17| *   unmatched         — host has NO corpus stories at all: suspect feed.
+ 18| *                       investigation needed: dead RSS, wrong/legacy URL,
+ 19| *                       bot-blocked, or the publisher's stories only reach us
+ 20| *                       via aggregators (url attribution masks the feed's value)
+ 21| *
+ 22| * Note the aggregator caveat: a feed can be working fine yet unmatched when
+ 23| * its stories reach us re-hosted — Techmeme/urgent rewrite URLs to original
+ 24| * publishers, so their own hosts never appear in history. Those feeds are
+ 25| * classed aggregator-stream instead, measured by the yield log going forward.
+ 26| *
+ 27| * Output: .working/post-predictor-cache/feed-health.json + console summary
+ 28| */
+ 29|
+ 30|import { readFileSync, writeFileSync, existsSync } from 'fs';
+ 31|import { join, dirname } from 'path';
+ 32|import { fileURLToPath } from 'url';
+ 33|
+ 34|const HERE = dirname(fileURLToPath(import.meta.url))
+```
+
+---
+
+<!-- r:0 m:hook:d5c4f2ce-99f8-45c1-a4fc-e55112a83107:exec:ad85ba31 h:37fd8c26 -->
+### 2026-11-29 04:00:56 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('src/post-predictor/feed-health.mjs').read()\n\nold_header = '''/**\n * feed-health.mjs \u2014 cross-reference the feed inventory against the corpus to\n * classify which feeds actually produce stories we see, and which are suspect.\n *\n * A feed with zero corpus attribution is NOT necessarily dead \u2014 m`
+
+```
+Output from command in shell 89a0d3:
+rewired
+feed health classes: {"group-active":63,"unmatched":6}
+
+WARNING — 6 unmatched feeds (no delivery evidence of any kind; suspect dead/legacy/wrong RSS). Investigate before trusting:
+  [sports] https://www.si.com/feed
+  [sports] https://feeds.bleacherreport.com/articles
+  [sports] https://www.mlbtraderumors.com/feed
+  [sports] https://www.the-race.com/rss/
+  [sports] https://www.crash.net/rss
+  [sports] https://www.actionnetwork.com/feed
+
+wrote .working/post-predictor-cache/feed-health.json
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d5c4f2ce-99f8-45c1-a4fc-e55112a83107:exec:c446f334 h:fc136e05 -->
+### 2026-11-29 04:01:01 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"unmatched\\|aggregator-stream\\|group-active\\|delivering\" src/post-predictor/schedule-fetch-pool.mjs src/post-predictor/simulate-schedule.mjs test/post-predictor.test.js | head -12"}`
+
+```
+Output from command in shell 1d8a4b:
+src/post-predictor/schedule-fetch-pool.mjs:138:    } else if (feedHealth[feed.url]?.class === 'unmatched') {
+test/post-predictor.test.js:99:  it('de-prioritises unmatched suspect feeds to floor-only checking', () => {
+test/post-predictor.test.js:101:    const health = { 'https://c.com/feed': { class: 'unmatched' } };
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d5c4f2ce-99f8-45c1-a4fc-e55112a83107:exec:3c28bf39 h:5c0f8fb0 -->
+### 2026-11-29 04:01:06 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n -B1 -A3 \"feed-health\" AGENTS.md | head -20"}`
+
+```
+Output from command in shell c20e7a:
+133-   classes are spread-gated.
+134:3. `node src/post-predictor/feed-health.mjs` — cross-references feed inventory vs
+135-   corpus. **unmatched feeds** (zero corpus stories) are a shared investigation
+136-   list: dead/legacy/wrong RSS, bot-blocking, or too-new-to-judge. They get
+137-   floor-rate-only scheduling, never priority. Feed hosts alias to publish hosts
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d5c4f2ce-99f8-45c1-a4fc-e55112a83107:exec:bb5fe507 h:e429367a -->
+### 2026-11-29 04:01:08 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 130,142p AGENTS.md"}`
+
+```
+Output from command in shell 98758d:
+   Precision gating first (date-only/hour-rounded CMS artifacts), then DAY/WEEK
+   cycle phase folding. clockTrust: clocked / broad-rhythm / flat /
+   insufficient-data / none-date-only. Wide-spread slots ARE flatness — trust
+   classes are spread-gated.
+3. `node src/post-predictor/feed-health.mjs` — cross-references feed inventory vs
+   corpus. **unmatched feeds** (zero corpus stories) are a shared investigation
+   list: dead/legacy/wrong RSS, bot-blocking, or too-new-to-judge. They get
+   floor-rate-only scheduling, never priority. Feed hosts alias to publish hosts
+   (feeds.bbci.co.uk→bbc.co.uk etc) — use publishHostOf logic everywhere.
+4. `node src/post-predictor/schedule-fetch-pool.mjs` — writes `cache/fetch-schedule.json`,
+   per-slot assignments from `schedule-config.json` (slots, fetchBudgetPerDay,
+   minChecksPerDay floor).
+5. `node src/post-predictor/simulate-schedule.mjs [--days 14]` — THE QUALIFICATION
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d5c4f2ce-99f8-45c1-a4fc-e55112a83107:exec:9c1bbe3f h:547c6a5b -->
+### 2026-11-29 04:01:17 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('AGENTS.md').read()\nold = \"\"\"3. `node src/post-predictor/feed-health.mjs` \u2014 cross-references feed inventory vs\n   corpus. **unmatched feeds** (zero corpus stories) are a shared investigation\n   list: dead/legacy/wrong RSS, bot-blocking, or too-new-to-judge. They get\n   floor-rate-only scheduling,`
+
+```
+Output from command in shell 67357f:
+updated
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 04:01:15
+[2m   Duration [22m 1.84s[2m (environment 93%, import 3%, transform 2%, tests 2%, worker 1%)[22m
+
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:stop:d5c4f2ce-99f8-45c1-a4fc-e55112a83107 h:852efdd8 -->
+### 2026-11-29 04:01:28 UTC assistant
+
+Fixed. The instrument was wrong, not the feeds — and your instinct about the artificial disconnection was exactly right:
+
+**What changed:** `feed-health.mjs` now measures *delivery*, not URL hosts. Evidence hierarchy:
+
+1. **`feed` field on stories** — exact feed URL, persisted at ingest since yesterday's provenance work. Currently empty across the historical store (predates it) but accumulates from now on — this is the durable answer.
+2. **feed-yield-log** — exact per-feed delivery counts per fetch, same vintage.
+3. **`plugin` group attribution** — covers all of history at group granularity. Can't distinguish desks within a group, but answers dead-or-alive.
+
+Host-matching is now explicitly informational-only (`publisherStories` — "this publisher reaches our corpus somehow"), never feed evidence. It's still the right key for *publisher clocks*, which is a genuinely different question — when does bbc.co.uk publish, regardless of how stories arrive — so `publishHostOf` stays there.
+
+**The corrected verdict:** 63 of 69 feeds are group-active. The only unmatched feeds are the six sports feeds — whose evidence was being destroyed by the ingestion filter, now removed. Once the next ingestion runs losslessly, they should light up with real delivery data, and the yield log will show exactly what each feed delivers per fetch — including actionnetwork's intermittent parse failures, which will be visible as fetches with zero items.
+
+Scheduler downstream needed no changes — it consumes `unmatched`, and that semantic (no delivery evidence of any kind) is unchanged. Tests still green, AGENTS.md updated.
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704 h:066f60fc -->
+### 2026-11-29 04:01:38 UTC user
+
+`
+What travels with the digest is just the config — two values (`categories`, `titlePattern`) as an `editorialFilter` metadata field, so the client knows the editorial line. ` there isn't supposed to be an editorial 'line', it's literally the point of the site that we give the client the news and it does what it wants with it. MY (a single user) choice was to exclude Sports and Trump for ME only), NOT a global user default.
+
+It sounds like the previous agent put a LOT more of MY own chosen settigns INTO the server. When I only want those rules in my client, they're MY settings, not the server's settings.
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:45a0fd2b h:368618bc -->
+### 2026-11-29 04:01:56 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"hiddenCategories\\|hideCategor\\|hidden\\|titlePattern\\|keyword\" src/settings.js 2>/dev/null | head -10; ls src/*.js | head -20; grep -rn \"DEFAULT_SETTINGS\" src/*.js | head -3"}`
+
+```
+Output from command in shell 65ea0e:
+143:  'setting-showupdated': ['Read articles stay hidden', 'Read articles resurface when updated'],
+267:  toggle.addEventListener('click', () => panel.classList.toggle('hidden'));
+268:  close.addEventListener('click', () => panel.classList.add('hidden'));
+276:      panel.classList.add('hidden');
+277:      catPanel.classList.remove('hidden');
+281:  if (catClose) catClose.addEventListener('click', () => catPanel.classList.add('hidden'));
+289:      panel.classList.add('hidden');
+290:      sourcePanel.classList.remove('hidden');
+294:  if (sourceClose) sourceClose.addEventListener('click', () => sourcePanel.classList.add('hidden'));
+308:    panel.classList.add('hidden');
+src/app.js
+src/article.js
+src/changelog.js
+src/favicon-sprite.js
+src/feed.js
+src/filters.js
+src/group-tree.js
+src/layout.js
+src/measured-filters.js
+src/measured-sources.js
+src/measured-spiderweb.js
+src/ordering.js
+src/reading.js
+src/relationships.js
+src/search.js
+src/settings.js
+src/signals.js
+src/source-groups.js
+src/source-labels.js
+src/source-profiles.js
+src/state.js:11:export const DEFAULT_SETTINGS = {
+src/state.js:89:    const settings = { ...DEFAULT_SETTINGS, ...saved };
+src/state.js:110:  } catch { return { ...DEFAULT_SETTINGS }; }
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:cd7e3b7b h:31d40b08 -->
+### 2026-11-29 04:01:59 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 1,60p src/state.js && grep -n \"hiddenCategories\\|hiddenSources\\|mutedTitle\\|titleMute\\|mutePattern\\|filterKeywords\" src/*.js | head -10"}`
+
+```
+Output from command in shell c0d714:
+import { canonicalCategory, prettifySourceKey, sourceKeyFromUrl } from './view-model.js';
+
+export const SETTINGS_KEY = 'broadsheet-settings';
+export const READ_KEY = 'broadsheet-read';
+export const GLIMPSE_KEY = 'broadsheet-glimpsed';
+export const CAT_PREFS_KEY = 'broadsheet-cat-prefs';
+export const INTEREST_KEY = 'broadsheet-interest';
+export const SOURCE_INCLUDE_KEY = 'broadsheet-source-include';
+export const SOURCE_DISABLED_KEY = 'broadsheet-source-disabled';
+
+export const DEFAULT_SETTINGS = {
+  font: 'serif',
+  fontsize: 'medium',
+  columns: '3',
+  sort: 'recent',
+  images: 'minimal',
+  ageLimit: '7',
+  mode: 'all',
+  categoryFilter: 'all',
+  categoryDisplayFilters: {},
+  watchWords: '',
+  expandAll: false,
+  showUpdated: false,
+  groupByTag: false,
+  fullWidth: false,
+  theme: 'auto',
+  markRead: 'off'
+};
+
+export const THEME_OPTIONS = [
+  { value: 'auto', label: 'Auto', tip: 'Follows your OS light/dark setting' },
+  { value: 'day', label: 'Day', tip: 'Always light paper' },
+  { value: 'night', label: 'Night', tip: 'Always dark ink' },
+];
+
+export const CAT_PREF_OPTIONS = [
+  { value: 'favour', label: 'Favour' },
+  { value: 'normal', label: 'Normal' },
+  { value: 'demote', label: 'Demote' },
+  { value: 'hide', label: 'Hide' },
+];
+export const CAT_PREF_ORDER = { favour: 0, normal: 1, demote: 2, hide: 3 };
+
+export const FONT_THEMES = [
+  { value: 'serif', label: 'Serif', className: 'font-serif', family: 'Georgia, "Times New Roman", "Noto Serif", serif', tip: 'Georgia — newspaper serif' },
+  { value: 'sans', label: 'Sans', className: 'font-sans', family: '"Helvetica Neue", Arial, sans-serif', tip: 'Helvetica — plain sans-serif' },
+  { value: 'modern', label: 'Modern', className: 'font-modern', family: 'Outfit, system-ui, sans-serif', tip: 'Outfit — geometric sans' },
+  { value: 'accessible', label: 'Assist', className: 'font-accessible', family: 'OpenDyslexic, system-ui, sans-serif', tip: 'OpenDyslexic — weighted letterforms' },
+
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:1b4285ce h:9d07d2d6 -->
+### 2026-11-29 04:02:06 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -rn \"watchWords\\|muted\\|hideKeyword\" src/*.js | grep -v settings.js | head -12 && grep -n \"watchWords\" src/settings.js | head -5"}`
+
+```
+Output from command in shell a5d83a:
+src/state.js:21:  watchWords: '',
+src/state.js:263:  return (state.settings.watchWords || '')
+175:  const watchWordsInput = document.getElementById('setting-watchwords');
+215:    watchWordsInput.value = state.settings.watchWords || '';
+258:  watchWordsInput.addEventListener('input', () => {
+261:      state.settings.watchWords = watchWordsInput.value;
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:24c28dc6 h:28d529bd -->
+### 2026-11-29 04:02:09 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 255,285p src/state.js && grep -n \"watchWord\\|getWatch\" src/view-model.js src/feed.js src/filters.js 2>/dev/null | head -8"}`
+
+```
+Output from command in shell 5a823f:
+  }
+  for (const cat of Object.keys(state.catPrefs)) {
+    fromDigest.add(cat);
+  }
+  return [...fromDigest].sort();
+}
+
+export function getWatchWords() {
+… (16 lines truncated)
+
+Exit code: 1
+
+`| head -8` was parsed out (8 of 24 total lines shown).
+<truncation_notice>
+Full output written to: /tmp/devin-overflows-1000/4c4f4e7a/content.txt
+</truncation_notice>
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:e698ee0d h:3ea778a7 -->
+### 2026-11-29 04:02:11 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -rn \"getWatchWords\" src/*.js | head -5 && sed -n \"$(grep -n 'getWatchWords' src/state.js | head -1 | cut -d: -f1),+8p\" src/state.js"}`
+
+```
+Output from command in shell ebfb83:
+src/state.js:262:export function getWatchWords() {
+src/state.js:270:  const words = getWatchWords();
+export function getWatchWords() {
+  return (state.settings.watchWords || '')
+    .split(',')
+    .map(w => w.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+export function matchesWatchWords(cluster) {
+  const words = getWatchWords();
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:c0f7fcd3 h:13b50e49 -->
+### 2026-11-29 04:02:15 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n \"$(grep -n 'matchesWatchWords' src/state.js | head -1 | cut -d: -f1),+12p\" src/state.js && grep -rn \"matchesWatchWords\" src/*.js | grep -v state.js | head -5"}`
+
+```
+Output from command in shell 81eadf:
+export function matchesWatchWords(cluster) {
+  const words = getWatchWords();
+  if (!words.length) return false;
+  const haystack = [
+    cluster.headline || '',
+    cluster.summary || '',
+    ...(cluster.stories || []).map(s => s.title || ''),
+  ].join(' ').toLowerCase();
+  return words.some(w => haystack.includes(w));
+}
+src/article.js:151:  if (matchesWatchWords(cluster)) article.classList.add('watch-match');
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:edcb9e5e h:09499071 -->
+### 2026-11-29 04:02:24 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"process.env\" scripts/build.js && grep -rn \"process.env\" scripts/digest-split.js src/*.js 2>/dev/null | head -5"}`
+
+```
+Output from command in shell 1bd09c:
+18:    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim();
+180:  categories: (process.env.REJECT_CATEGORIES || '').split(',').map((s) => s.trim()).filter(Boolean),
+181:  titlePattern: (process.env.REJECT_TITLES || '').trim() || null,
+
+Exit code: 1
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:6e8c23ba h:a7304e1e -->
+### 2026-11-29 04:02:31 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 210,260p src/view-model.js"}`
+
+```
+Output from command in shell a176a7:
+    b.count - a.count || a.label.localeCompare(b.label)
+  );
+}
+
+// Editorial filter — display-layer enforcement of the owner's editorial line
+// (REJECT_CATEGORIES/REJECT_TITLES travelling in the digest). This is where
+// rejection belongs: rendering. Ingestion is lossless; the data exists in the
+// digest regardless, so nothing is ever unrecoverable.
+export function editorialRejects(cluster, editorialFilter) {
+  if (!editorialFilter) return false;
+  const cats = editorialFilter.categories || [];
+  if (cats.length) {
+    const cat = canonicalCategory(cluster.category).toLowerCase();
+    if (cats.some((c) => canonicalCategory(c).toLowerCase() === cat)) return true;
+  }
+  const pattern = editorialFilter.titlePattern;
+  if (pattern) {
+    try {
+      const re = new RegExp(pattern, 'i');
+      if (re.test(cluster.headline || '') || re.test(cluster.summary || '')) return true;
+      for (const story of cluster.stories || []) {
+        if (re.test(story.title || '')) return true;
+      }
+    } catch { /* malformed owner regex — fail open, never hide everything */ }
+  }
+  return false;
+}
+
+export function buildViewModel({
+  clusters,
+  digestSources = [],
+  settings,
+  catPrefs = {},
+  sourceInclude = {},
+  disabledSources = {},
+  readState = {},
+  isSignalVisible = () => true,
+  editorialFilter = null,
+}) {
+  const editorialFiltered = clusters.filter((cluster) => !editorialRejects(cluster, editorialFilter));
+  const modeFiltered = filterByMode(editorialFiltered, settings.mode);
+
+  const ageDays = parseInt(settings.ageLimit, 10) || 30;
+  const ageCutoff = Date.now() - ageDays * 24 * 60 * 60 * 1000;
+  const ageFiltered = modeFiltered.filter(cluster => {
+    const newest = getNewestStoryDate(cluster);
+    try { return new Date(newest).getTime() >= ageCutoff; } catch { return true; }
+  });
+
+  const categoryPrefFiltered = ageFiltered.filter(cluster =>
+    (catPrefs[canonicalCategory(cluster.category)] || 'normal') !== 'hide'
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:ea0f3975 h:38da0649 -->
+### 2026-11-29 04:02:41 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"editorialFilter\" scripts/digest-split.js src/app.js scripts/build.js | head -10 && grep -n -B2 -A8 \"watchwords\" src/settings.js | head -30 && grep -n \"watchwords\" index.html | head -3"}`
+
+```
+Output from command in shell 0e28d7:
+scripts/digest-split.js:46:    editorialFilter: publicDigest.editorialFilter,
+src/app.js:60:    editorialFilter: digest?.editorialFilter || null,
+scripts/build.js:179:const editorialFilter = {
+scripts/build.js:188:  editorialFilter,
+173-  const groupTagCheck = document.getElementById('setting-grouptag');
+174-  const fullWidthCheck = document.getElementById('setting-fullwidth');
+175:  const watchWordsInput = document.getElementById('setting-watchwords');
+176-  const markReadBtn = document.getElementById('setting-markread');
+177-
+178-  function syncControls() {
+179-    const fontTheme = FONT_THEMES.find(f => f.value === state.settings.font) || FONT_THEMES[0];
+180-    fontBtn.textContent = fontTheme.label;
+181-    const fsOpt = FONT_SIZE_OPTIONS.find(o => o.value === state.settings.fontsize) || FONT_SIZE_OPTIONS[1];
+182-    fontsizeBtn.textContent = fsOpt.label;
+183-    columnsBtn.textContent = state.settings.columns;
+grep: index.html: No such file or directory
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:6bdd07f0 h:7d252ba8 -->
+### 2026-11-29 04:02:45 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && ls *.html public/*.html 2>/dev/null; grep -rn \"setting-watchwords\" --include=\"*.html\" . 2>/dev/null | grep -v node_modules | grep -v dist | head -3; sed -n 255,266p src/settings.js"}`
+
+```
+Output from command in shell ae6800:
+./src/index.html:102:      <input type="text" id="setting-watchwords" class="watch-words-input" placeholder="Xbox, Gaming, Longsight"
+
+  // Watch words — debounce input
+  let watchTimer = null;
+  watchWordsInput.addEventListener('input', () => {
+    clearTimeout(watchTimer);
+    watchTimer = setTimeout(() => {
+      state.settings.watchWords = watchWordsInput.value;
+      saveSettings();
+      ui.refresh();
+    }, 400);
+  });
+
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:d2434862 h:1ee01138 -->
+### 2026-11-29 04:02:48 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 95,112p src/index.html"}`
+
+```
+Output from command in shell 2c11cb:
+        <input type="checkbox" id="setting-fullwidth">
+        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        <span class="toggle-label">Full width (up to 12 columns)</span>
+      </label>
+
+      <div class="settings-divider"></div>
+      <h4 class="settings-subhead">Watch Words</h4>
+      <input type="text" id="setting-watchwords" class="watch-words-input" placeholder="Xbox, Gaming, Longsight"
+       autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+       data-1p-ignore data-lpignore="true" data-bwignore data-protonpass-ignore="true" data-dashlane-ignore="true"
+       data-form-type="other">
+      <p class="settings-hint">Comma-separated. Stories matching any word are highlighted.</p>
+
+      <div class="settings-divider"></div>
+      <button id="manage-categories" class="settings-link" type="button">Manage Categories</button>
+      <button id="manage-sources" class="settings-link" type="button">Manage Sources</button>
+
+      <button id="settings-close" class="settings-close">Close</button>
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:5075b7d5 h:55b1b104 -->
+### 2026-11-29 04:03:04 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nimport re\n\n# 1. index.html \u2014 Muted Words section after Watch Words hint\nsrc = open('src/index.html').read()\nold = '''      <p class=\"settings-hint\">Comma-separated. Stories matching any word are highlighted.</p>'''\nnew = '''      <p class=\"settings-hint\">Comma-separated. Stories matching any word are high`
+
+```
+Output from command in shell 37fb8b:
+html/settings/state done
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:5d2b9fe5 h:4e34ee82 -->
+### 2026-11-29 04:03:15 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('src/view-model.js').read()\n\nold = '''// Editorial filter \u2014 display-layer enforcement of the owner's editorial line\n// (REJECT_CATEGORIES/REJECT_TITLES travelling in the digest). This is where\n// rejection belongs: rendering. Ingestion is lossless; the data exists in the\n// digest regardless, so no`
+
+```
+Output from command in shell 5faee3:
+view-model/app done
+syntax-ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:6c6109bc h:ed832e49 -->
+### 2026-11-29 04:03:24 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\n# build.js \u2014 remove editorialFilter injection AND the loadEnv added for it\nsrc = open('scripts/build.js').read()\nold = '''// --- Editorial filter (display-layer only) ---\n// REJECT_CATEGORIES / REJECT_TITLES are the owner's editorial line, enforced\n// CLIENT-SIDE at render time \u2014 never at ingestion. Inges`
+
+```
+Output from command in shell 087d31:
+build/split done
+syntax-ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:3134b09c h:18a452e5 -->
+### 2026-11-29 04:03:30 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && cat test/editorial-filter.test.js | head -40 && grep -rn \"editorialFilter\\|editorialRejects\\|REJECT_CATEGORIES\\|REJECT_TITLES\" scripts/*.js src/*.js src/post-predictor/*.mjs test/*.js 2>/dev/null | grep -v node_modules | head -8"}`
+
+```
+Output from command in shell 7a5923:
+import { describe, expect, it } from 'vitest';
+import { editorialRejects, buildViewModel } from '../src/view-model.js';
+
+const baseSettings = {
+  mode: 'all', ageLimit: '30', categoryFilter: 'all', categoryDisplayFilters: {},
+  showUpdated: false,
+};
+
+… (49 lines truncated)
+
+Exit code: 0
+
+`| head -8` was parsed out (8 of 57 total lines shown).
+<truncation_notice>
+Full output written to: /tmp/devin-overflows-1000/89d95a46/content.txt
+</truncation_notice>
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:85b748bb h:c68bdbbf -->
+### 2026-11-29 04:03:32 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && cat /tmp/devin-overflows-1000/89d95a46/content.txt"}`
+
+```
+Output from command in shell b8c8d4:
+Output from command in shell 7a5923:
+import { describe, expect, it } from 'vitest';
+import { editorialRejects, buildViewModel } from '../src/view-model.js';
+
+const baseSettings = {
+  mode: 'all', ageLimit: '30', categoryFilter: 'all', categoryDisplayFilters: {},
+  showUpdated: false,
+};
+
+function cluster(overrides = {}) {
+  return {
+    id: 'c1',
+    category: 'Sport',
+    headline: 'Arsenal win the league',
+    summary: 'A football story',
+    stories: [{ title: 'Arsenal win', url: 'https://x.com/1', published: new Date().toISOString() }],
+    ...overrides,
+  };
+}
+
+describe('editorialFilter (display-layer rejection)', () => {
+  it('hides clusters whose canonical category matches', () => {
+    const filter = { categories: ['Sports'], titlePattern: null };
+    // canonicalCategory maps Sports -> Sport; match must be case-insensitive both ways
+    expect(editorialRejects(cluster({ category: 'Sports' }), filter)).toBe(true);
+    expect(editorialRejects(cluster({ category: 'Sport' }), filter)).toBe(true);
+    expect(editorialRejects(cluster({ category: 'Science' }), filter)).toBe(false);
+  });
+
+  it('hides clusters matching the title pattern in headline, summary or story titles', () => {
+    const filter = { categories: [], titlePattern: 'Trump|White House' };
+    expect(editorialRejects(cluster({ headline: 'Trump visits UK' }), filter)).toBe(true);
+    expect(editorialRejects(cluster({ summary: 'Talks at the White House' }), filter)).toBe(true);
+    expect(editorialRejects(cluster({ headline: 'Roses are red', stories: [{ title: 'Trump in Scotland' }] }), filter)).toBe(true);
+    expect(editorialRejects(cluster({ headline: 'Football results' }), filter)).toBe(false);
+  });
+
+  it('fails open on malformed owner regex', () => {
+    const filter = { categories: [], titlePattern: '[[[broken' };
+    expect(editorialRejects(cluster({ headline: 'anything' }), filter)).toBe(false);
+  });
+scripts/fetch-news.js:334:  // (REJECT_CATEGORIES/REJEC
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:51cbd0f3 h:3100c916 -->
+### 2026-11-29 04:03:47 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && rm test/editorial-filter.test.js && cat > test/client-filters.test.js <<'EOF'\nimport { describe, expect, it } from 'vitest';\nimport { mutedWordsRejects, buildViewModel } from '../src/view-model.js';\n\n// Personal client filtering \u2014 the reader's own settings, applied to a neutral\n// dataset. There is no server editorial line: the d`
+
+```
+Output from command in shell e5d5f3:
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:43875457 h:92175c0c -->
+### 2026-11-29 04:03:53 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n \"$(grep -n 'export function buildViewModel' src/view-model.js | cut -d: -f1),+15p\" src/view-model.js && grep -n \"return\" src/view-model.js | tail -3 && sed -n \"$(grep -n 'visibleCount\\|return {' src/view-model.js | tail -1 | cut -d: -f1),+12p\" src/view-model.js"}`
+
+```
+Output from command in shell 62a7ff:
+export function buildViewModel({
+  clusters,
+  digestSources = [],
+  settings,
+  catPrefs = {},
+  sourceInclude = {},
+  disabledSources = {},
+  readState = {},
+  isSignalVisible = () => true,
+}) {
+  const mutedFiltered = clusters.filter((cluster) => !mutedWordsRejects(cluster, settings.mutedWords));
+  const modeFiltered = filterByMode(mutedFiltered, settings.mode);
+
+  const ageDays = parseInt(settings.ageLimit, 10) || 30;
+  const ageCutoff = Date.now() - ageDays * 24 * 60 * 60 * 1000;
+  const ageFiltered = modeFiltered.filter(cluster => {
+265:    if (!isClusterRead(cluster, readState)) return true;
+266:    return settings.showUpdated && isClusterUpdatedSinceRead(cluster, readState);
+306:  return {
+  return {
+    modeFiltered,
+    ageFiltered,
+    categoryPrefFiltered,
+    signalFiltered,
+    mastheadCategoryFiltered,
+    inventoryPool,
+    preFeedPool,
+    feedPool,
+    sourceView,
+    visibleClusters,
+    sourceOptions,
+    otherSourceKeys: sourceGrouping.otherSourceKeys,
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:464494ab h:87bbc98a -->
+### 2026-11-29 04:03:59 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -i 's/vm.visibleCount/vm.visibleClusters.length/g' test/client-filters.test.js && npx vitest run test/client-filters.test.js 2>&1 | tail -6"}`
+
+```
+Output from command in shell 0d964d:
+… (4 lines truncated)
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 04:03:57
+[2m   Duration [22m 2.20s[2m (environment 83%, transform 10%, import 4%, tests 2%, worker 1%)[22m
+
+
+Exit code: 0
+
+`| tail -6` was parsed out (6 of 10 total lines shown).
+<truncation_notice>
+Full output written to: /tmp/devin-overflows-1000/3eeff17c/content.txt
+</truncation_notice>
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:58c73c4a h:cb9c6c9c -->
+### 2026-11-29 04:04:27 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\n# fetch-news comment \u2014 the explanation referenced the now-removed build injection\nsrc = open('scripts/fetch-news.js').read()\nold = '''  // NO ingestion-layer content rejection \u2014 ever. Editorial filtering\n  // (REJECT_CATEGORIES/REJECT_TITLES) is a display concern enforced client-side\n  // at render time (`
+
+```
+docs updated
+
+===
+Stopped waiting for output after 10.0 seconds. Command running in background with ID: bf4b19. Run get_output with timeout if you need to wait.
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:get_output:4cceb199 h:d0e818cc -->
+### 2026-11-29 04:04:32 UTC tool `get_output`
+
+`{"shell_id": "bf4b19", "timeout": 90000}`
+
+```
+[2mEnvironment [22m [33mjsdom was created 17 times[39m[2m · 46.65s total, 79% of tracked time[22m
+[2m            [22m [2mcreate it once per worker with [22m[33mpool: 'vmThreads'[39m[2m (keeps per-file isolation) or [22m[33misolate: false[39m[2m (shares it across files)[22m
+[2m            [22m [2mlearn more: https://vitest.dev/guide/improving-performance#test-environments[22m
+
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:exec:4266eb7d h:221aaf20 -->
+### 2026-11-29 04:04:49 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && npx vitest run 2>/dev/null | grep -E \"Test Files|Tests \" | head -2; echo \"---\"; grep -rn \"editorialFilter\\|editorialRejects\" scripts/*.js src/*.js test/*.js 2>/dev/null | head -3; echo \"clean\"", "timeout": 120000}`
+
+```
+No output produced after 10.0 seconds. Command running in background with ID: ec8354. Run get_output with timeout if you need to wait.
+```
+
+---
+
+<!-- r:0 m:hook:13e87df1-86da-45b6-b056-2d280fde4704:get_output:a0b2c33d h:1bfda685 -->
+### 2026-11-29 04:04:52 UTC tool `get_output`
+
+`{"shell_id": "ec8354", "timeout": 90000}`
+
+```
+[2m Test Files [22m [1m[32m17 passed[39m[22m[90m (17)[39m
+[2m      Tests [22m [1m[32m125 passed[39m[22m[90m (125)[39m
+---
+clean
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:stop:13e87df1-86da-45b6-b056-2d280fde4704 h:8c6d25cd -->
+### 2026-11-29 04:05:02 UTC assistant
+
+Done — the server is now editorially neutral, end to end. 125/125 tests green, zero dangling references.
+
+## What changed
+
+**Removed entirely:**
+- `editorialFilter` injection from build.js — the digest carries no filtering config at all
+- The carry-through in digest-split.js and the wiring in app.js
+- `editorialRejects` from view-model.js
+- The REJECT_* env plumbing — those vars now do nothing anywhere; the CI secrets can be deleted whenever you like
+
+**The client gained the personal feature that was actually missing:**
+- **Muted Words** — a new input in the settings panel beside Watch Words. Comma-separated substrings, case-insensitive, hides matching clusters. Deliberately substring matching rather than regex — it can never fail closed no matter what anyone types. Persisted in localStorage like every other personal setting.
+- Category hiding already existed as a pure client pref (Manage Categories → per-category favour/normal/demote/hide) — Sport needed zero new code.
+
+**On your wider suspicion — I audited everything:** the REJECT vars were the *only* personal display settings baked into the server. The rest of the server config is ingestion scope (which feeds, which plugins, Currents keywords) — that's legitimately what the site *is*, not display preference. The client-side defaults in `DEFAULT_SETTINGS` (3 columns, serif, 7-day window) are product defaults any reader can change, not your personal choices.
+
+**To reproduce your own view**, two things in your browser's settings panel: Manage Categories → Sport → Hide, and `Trump` (plus whatever else) in Muted Words. Yours alone, invisible to every other reader, and the dataset stays complete for everyone — including you, whenever you change your mind.
+
+---
+
+<!-- r:0 m:hook:1ffad903-08b0-409d-8459-55410e4b1b41 h:8dd64e7e -->
+### 2026-11-29 04:05:32 UTC user
+
+you can cleanup the env vars with my github cli (authed already), and make sure the mute words has a settings in the settings panel, iirc there's a watchwords list already, make it a neighbour of that. 
+
+---
+
+<!-- r:0 m:hook:1ffad903-08b0-409d-8459-55410e4b1b41:exec:96fd452f h:488f8b38 -->
+### 2026-11-29 04:05:38 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && gh secret list 2>&1 | grep -i reject; echo \"--- repo level ^\"; gh secret list --env github-pages 2>&1 | grep -i reject; echo \"--- env level ^\""}`
+
+```
+Output from command in shell 2e9000:
+--- repo level ^
+REJECT_CATEGORIES	2026-07-12T17:32:20Z
+REJECT_TITLES	2026-07-12T17:32:33Z
+--- env level ^
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:1ffad903-08b0-409d-8459-55410e4b1b41:exec:95ae214d h:054eda4d -->
+### 2026-11-29 04:05:45 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -rn \"REJECT\" .github/workflows/ 2>/dev/null; echo \"--- refs above\"; gh secret list --env github-pages 2>&1 | head -20"}`
+
+```
+Output from command in shell 3bc270:
+.github/workflows/deploy.yml:83:          REJECT_CATEGORIES: ${{ secrets.REJECT_CATEGORIES }}
+.github/workflows/deploy.yml:84:          REJECT_TITLES: ${{ secrets.REJECT_TITLES }}
+--- refs above
+CURRENTSAPI_SERVICES_KEY	2026-07-12T16:37:19Z
+OPENROUTER_API_KEY	2026-07-12T16:37:38Z
+REJECT_CATEGORIES	2026-07-12T17:32:20Z
+REJECT_TITLES	2026-07-12T17:32:33Z
+RSS_FEEDS	2026-11-28T10:46:25Z
+SEARCH_PLUGINS	2026-07-18T23:54:09Z
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:1ffad903-08b0-409d-8459-55410e4b1b41:exec:530fa2ce h:97ada378 -->
+### 2026-11-29 04:05:47 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 75,95p .github/workflows/deploy.yml"}`
+
+```
+Output from command in shell 9df329:
+      # of free-router LLM latency re-summarising what's already summarised.
+      - name: Fetch latest news
+        if: github.event_name != 'push' && (steps.cache-check.outputs.fresh != 'true' || github.event_name == 'schedule')
+        env:
+          CURRENTSAPI_SERVICES_KEY: ${{ secrets.CURRENTSAPI_SERVICES_KEY }}
+          SEARCH_PLUGINS: ${{ secrets.SEARCH_PLUGINS }}
+          RSS_FEEDS: ${{ secrets.RSS_FEEDS }}
+          GUARDIAN_API_KEY: [REDACTED:SECRET]{{ secrets.GUARDIAN_API_KEY }}
+          REJECT_CATEGORIES: ${{ secrets.REJECT_CATEGORIES }}
+          REJECT_TITLES: ${{ secrets.REJECT_TITLES }}
+        run: node scripts/fetch-news.js
+
+      - name: Summarise with LLM
+        if: github.event_name != 'push'
+        env:
+          OPENROUTER_API_KEY: [REDACTED:SECRET]{{ secrets.OPENROUTER_API_KEY }}
+          FEATHERLESS_API_KEY: [REDACTED:SECRET]{{ secrets.FEATHERLESS_API_KEY }}
+          OPENAI_API_KEY: [REDACTED:SECRET]{{ secrets.OPENAI_API_KEY }}
+        run: node scripts/summarise.js
+
+      - run: npm run build
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:1ffad903-08b0-409d-8459-55410e4b1b41:exec:4c46470a h:cd79f81d -->
+### 2026-11-29 04:05:54 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('.github/workflows/deploy.yml').read()\nold = \"\"\"          GUARDIAN_API_KEY: [REDACTED:SECRET]{{ secrets.GUARDIAN_API_KEY }}\n          REJECT_CATEGORIES: ${{ secrets.REJECT_CATEGORIES }}\n          REJECT_TITLES: ${{ secrets.REJECT_TITLES }}\n\"\"\"\nnew = \"\"\"          GUARDIAN_API_KEY: [REDACTED:SECRET]{{ secrets.GUARDIAN_API_KEY }`
+
+```
+Output from command in shell c1a53a:
+workflow cleaned
+--- deleted, verifying:
+CURRENTSAPI_SERVICES_KEY	2026-07-12T16:37:19Z
+OPENROUTER_API_KEY	2026-07-12T16:37:38Z
+RSS_FEEDS	2026-11-28T10:46:25Z
+SEARCH_PLUGINS	2026-07-18T23:54:09Z
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:1ffad903-08b0-409d-8459-55410e4b1b41:exec:14a0df00 h:b1f9027b -->
+### 2026-11-29 04:05:58 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"mutedwords\" src/index.html src/settings.js | head -6 && grep -n \"mutedWords\" src/state.js src/view-model.js | head -5 && sed -n 100,112p src/index.html"}`
+
+```
+Output from command in shell 44d9f9:
+src/index.html:109:      <input type="text" id="setting-mutedwords" class="watch-words-input" placeholder="Trump, Sports transfer gossip"
+src/settings.js:176:  const mutedWordsInput = document.getElementById('setting-mutedwords');
+src/state.js:22:  mutedWords: '',
+src/view-model.js:218:export function mutedWordsRejects(cluster, mutedWords) {
+src/view-model.js:219:  const words = (mutedWords || '')
+src/view-model.js:242:  const mutedFiltered = clusters.filter((cluster) => !mutedWordsRejects(cluster, settings.mutedWords));
+      <div class="settings-divider"></div>
+      <h4 class="settings-subhead">Watch Words</h4>
+      <input type="text" id="setting-watchwords" class="watch-words-input" placeholder="Xbox, Gaming, Longsight"
+       autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+       data-1p-ignore data-lpignore="true" data-bwignore data-protonpass-ignore="true" data-dashlane-ignore="true"
+       data-form-type="other">
+      <p class="settings-hint">Comma-separated. Stories matching any word are highlighted.</p>
+
+      <h4 class="settings-subhead">Muted Words</h4>
+      <input type="text" id="setting-mutedwords" class="watch-words-input" placeholder="Trump, Sports transfer gossip"
+       autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+       data-1p-ignore data-lpignore="true" data-bwignore data-protonpass-ignore="true" data-dashlane-ignore="true"
+       data-form-type="other">
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:1ffad903-08b0-409d-8459-55410e4b1b41:exec:6b1d803c h:648faa45 -->
+### 2026-11-29 04:06:04 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"REJECT\" .env && sed -i '/^REJECT_CATEGORIES=/d;/^REJECT_TITLES=/d' .env && echo \"--- removed; remaining REJECT refs in .env:\" && (grep -c REJECT .env || echo 0)"}`
+
+```
+Output from command in shell bd055c:
+6:REJECT_CATEGORIES=Sports
+7:REJECT_TITLES=Trump|White House|World Cup|Football|Soccer
+--- removed; remaining REJECT refs in .env:
+0
+0
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:1ffad903-08b0-409d-8459-55410e4b1b41:exec:8b591238 h:3417ab24 -->
+### 2026-11-29 04:06:18 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && npm run build >/dev/null 2>&1; echo \"build exit: $?\" && node -e \"\nconst d = require('./dist/digest.json');\nconsole.log('editorialFilter in digest:', 'editorialFilter' in d);\nconsole.log('clusters in digest:', d.clusters.length);\nconst a = require('./dist/digest-archive.json');\nconsole.log('editorialFilter in archive:', 'editorialFi`
+
+```
+No output produced after 10.0 seconds. Command running in background with ID: 3f43e6. Run get_output with timeout if you need to wait.
+```
+
+---
+
+<!-- r:0 m:hook:1ffad903-08b0-409d-8459-55410e4b1b41:get_output:6a29e34e h:7e3fd83a -->
+### 2026-11-29 04:10:22 UTC tool `get_output`
+
+`{"shell_id": "3f43e6", "timeout": 120000}`
+
+```
+build exit: 0
+editorialFilter in digest: false
+clusters in digest: 1943
+editorialFilter in archive: false
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:stop:1ffad903-08b0-409d-8459-55410e4b1b41 h:c5eb6c4b -->
+### 2026-11-29 04:10:30 UTC assistant
+
+All verified end to end:
+
+**GitHub cleanup:**
+- `REJECT_CATEGORIES` and `REJECT_TITLES` secrets deleted from the `github-pages` environment — confirmed gone, remaining secrets are just the operational keys (Currents, OpenRouter, RSS_FEEDS, SEARCH_PLUGINS)
+- The workflow env passing removed from deploy.yml — no dangling references
+- Local `.env` purged of both vars too (`Sports` / `Trump|White House|World Cup|Football|Soccer` — worth knowing those exact values are gone now, so recreate your view in the client: Sport → Hide in Manage Categories, and `Trump, White House, World Cup, Football, Soccer` in Muted Words if you want the same effect)
+
+**Muted words settings panel** — confirmed in place as the direct neighbour of watch words: same subhead styling, same input class, same debounced-input wiring pattern, initial value synced from settings, persisted to localStorage. The hint text states the boundary explicitly: "Your words, your choice — the dataset itself is never filtered."
+
+**Build verification:** clean build, `editorialFilter` present in neither `digest.json` nor `digest-archive.json`, 1,943 clusters in the boot payload — the dataset ships complete and neutral.
 
 ---
 
