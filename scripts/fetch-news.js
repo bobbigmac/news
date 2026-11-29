@@ -16,7 +16,7 @@ const MAX_PUBLISHED_AGE_DAYS = 90;
 const RUN_STATE_FILE = join(CACHE_DIR, 'run-state.json');
 const DAILY_QUOTA = 20;
 const FIXED_CALLS_PER_RUN = 2;
-const RUNS_PER_DAY = 3;
+const RUNS_PER_DAY = 6;
 
 function loadEnv() {
   const envPath = join(process.cwd(), '.env');

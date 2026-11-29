@@ -3,8 +3,8 @@ devin-sessionlog: user-input
 session_id: repeated-bite
 session_title: "repeated-bite"
 created: 2026-11-27 03:14:55 UTC
-last_activity: 2026-11-29 04:05:32 UTC
-entries: 136
+last_activity: 2026-11-29 05:27:51 UTC
+entries: 139
 ---
 
 # repeated-bite
@@ -1049,6 +1049,27 @@ It sounds like the previous agent put a LOT more of MY own chosen settigns INTO 
 ### 2026-11-29 04:05:32 UTC
 
 you can cleanup the env vars with my github cli (authed already), and make sure the mute words has a settings in the settings panel, iirc there's a watchwords list already, make it a neighbour of that. 
+
+---
+
+<!-- r:0 m:hook:9fd1a485-dd3f-4676-907b-6ff6a7bf1b70 h:8990a2fe -->
+### 2026-11-29 04:11:54 UTC
+
+okay, so coming back to our scheduler improvemeents. We need to consider github actions allowed runtime/usage, since we're on free. Look at how much per day we currently run our full ingestion (I think it's 3, usually, but often gets deferred)
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f h:41ceccae -->
+### 2026-11-29 05:00:49 UTC
+
+I _expect_ the schedule to start anytime, don't mix-up the direction here... we are NOT saying the scheduler can predict individual publishing windows for every feed... we're saying "RIGHT NOW: these feeds probably have fresh content, and these other feeds probably do not" (or at least, "do not have content we care about enough yet, given our higher priorities for this window). Github KNOWS our ingestion runner takes an hour every time, that's why they know to defer it, so we want to get the flexibility of a) setting at quieter times, like off the hour and off common cron-job times others pick, to increase our chance of running somewhere near the time we picked, whatever time that is, and b) to make individual runs faster/lighter by doing twice as many runs, while we CAN inex major sources that publish a LOT more often, so our own publication can be someone expects to find recent news (like checking breakfast, lunch and dinnertimes CAN get new stories, even if they mostly come from distinct sources). Iirc, our 20/day was logged before I discovered i can just pay them ten bucks to unlock a permanent 1000/day (and we did a lot of per-model quality research). In theory, if our inidivudal runs run faster/lighter, they will let those slots actually run, instead of constantly pushing them back further and further... hour-long runs is part of the problem here, and iirc we did some speed testing with paid runs on openrouter and found they don't get any faster if we pay for them, but SOME models are faster than others, and the amount of content we give them DOES affect ingestion/response time, so being responsble about the information we give to the model can also imrpove overall response time, so smaller batches (even if we have to add a backfill/corrections/reallocation task as a new LLM step) should still improve response times and bring our overall runtime down. Basically, take smaller bites, but do so more often. Build those changes
+
+---
+
+<!-- r:0 m:hook:2c177eb3-5dd4-4ca6-af1e-0957eaa4094b h:65e2a240 -->
+### 2026-11-29 05:27:51 UTC
+
+okay good. push everything so we get a few new real runs in over the next 24hrs
 
 ---
 

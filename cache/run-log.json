@@ -1,5 +1,27 @@
 [
   {
+    "timestamp": "2026-11-29T05:23:51.927Z",
+    "provider": "OpenRouter",
+    "model": "openrouter/free",
+    "storiesProcessed": 60,
+    "storiesAdded": 1,
+    "clustersCreated": 1,
+    "clustersUpdated": 35,
+    "totalClusters": 6567,
+    "llmCalls": 35,
+    "llmFailed": 0,
+    "skippedMinor": 0,
+    "chunks": 35,
+    "chunksFailed": 0,
+    "skipped": false,
+    "storiesDeferred": 383,
+    "misclusterEjections": 6,
+    "embedMs": 778,
+    "clusterMs": 775,
+    "llmMs": 170437,
+    "totalMs": 419015
+  },
+  {
     "timestamp": "2026-11-29T01:31:13.777Z",
     "provider": "OpenRouter",
     "model": "openrouter/free",
@@ -149,23 +171,6 @@
     "chunks": 33,
     "chunksFailed": 0,
     "filteredTooShort": 22,
-    "skipped": false
-  },
-  {
-    "timestamp": "2026-11-19T16:50:00.459Z",
-    "provider": "OpenRouter",
-    "model": "openrouter/free",
-    "storiesProcessed": 159,
-    "storiesAdded": 159,
-    "clustersCreated": 106,
-    "clustersUpdated": 31,
-    "totalClusters": 5926,
-    "llmCalls": 21,
-    "llmFailed": 1,
-    "skippedMinor": 14,
-    "chunks": 21,
-    "chunksFailed": 1,
-    "filteredTooShort": 11,
     "skipped": false
   }
 ]

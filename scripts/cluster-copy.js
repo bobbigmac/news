@@ -9,14 +9,19 @@ export function wordCount(text) {
 }
 
 // Build the story object sent to the LLM (text for comprehension) and the
-// metadata object stored on the cluster (for the frontend). Text is never
-// truncated — the LLM is asked for length-controlled output, and stored
-// copy must be the full source text, not a mangled prefix of it.
+// metadata object stored on the cluster (for the frontend). Prompt text is
+// truncated at PROMPT_TEXT_CAP — prompt size directly affects response time,
+// and the corpus tail runs to 89k chars/story (p50 is only 299, p90 817, so
+// the cap only cuts pathological cases). Title+description lead the join, so
+// truncation lands on article body, which is the right thing to sacrifice.
+// Stored copy (description/content) remains full and untruncated.
+export const PROMPT_TEXT_CAP = 1000;
 export function prepareStoryForLLM(story) {
   const title = toPlainText(story.title || '');
   const desc = toPlainText(story.description || '');
   const content = toPlainText(story.content || '');
-  const combined = [title, desc, content].filter(Boolean).join(' — ');
+  let combined = [title, desc, content].filter(Boolean).join(' — ');
+  if (combined.length > PROMPT_TEXT_CAP) combined = combined.slice(0, PROMPT_TEXT_CAP) + '…';
   return {
     id: story.id,
     text: combined,
@@ -171,4 +176,24 @@ export function mergeIntoCluster(cluster, prepared) {
     if (!existingIds.has(s.id)) { cluster.stories.push(makeStoryData(s)); added++; }
   }
   return added;
+}
+
+// Resolve advisory miscluster indices (from copy-prompt responses) to story
+// ids. The prompt numbers stories sorted by published desc (see storyLines in
+// prompts.js) — this mirrors that ordering. Pure and tolerant: garbage input
+// resolves to an empty set. `currentStoryCount` guards against emptying the
+// cluster (never returns more ids than currentStoryCount - 1).
+export function resolveMisclusteredIds(prepared, parsed, currentStoryCount) {
+  const out = new Set();
+  const indices = Array.isArray(parsed?.misclustered) ? parsed.misclustered : [];
+  const valid = [...new Set(indices.filter((n) => Number.isInteger(n) && n >= 1 && n <= prepared.length))];
+  if (!valid.length) return out;
+  const maxEject = currentStoryCount - 1;
+  if (maxEject < 1) return out;
+  const promptOrder = [...prepared].sort((a, b) => (b.published || '').localeCompare(a.published || ''));
+  for (const n of valid.slice(0, maxEject)) {
+    const story = promptOrder[n - 1];
+    if (story && story.id) out.add(story.id);
+  }
+  return out;
 }

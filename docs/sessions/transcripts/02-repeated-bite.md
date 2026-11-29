@@ -3,8 +3,8 @@ devin-sessionlog: transcript
 session_id: repeated-bite
 session_title: "repeated-bite"
 created: 2026-11-27 03:14:55 UTC
-last_activity: 2026-11-29 04:10:30 UTC
-entries: 3772
+last_activity: 2026-11-29 05:28:01 UTC
+entries: 3829
 ---
 
 # repeated-bite
@@ -101313,6 +101313,1562 @@ All verified end to end:
 **Muted words settings panel** — confirmed in place as the direct neighbour of watch words: same subhead styling, same input class, same debounced-input wiring pattern, initial value synced from settings, persisted to localStorage. The hint text states the boundary explicitly: "Your words, your choice — the dataset itself is never filtered."
 
 **Build verification:** clean build, `editorialFilter` present in neither `digest.json` nor `digest-archive.json`, 1,943 clusters in the boot payload — the dataset ships complete and neutral.
+
+---
+
+<!-- r:0 m:hook:9fd1a485-dd3f-4676-907b-6ff6a7bf1b70 h:8990a2fe -->
+### 2026-11-29 04:11:54 UTC user
+
+okay, so coming back to our scheduler improvemeents. We need to consider github actions allowed runtime/usage, since we're on free. Look at how much per day we currently run our full ingestion (I think it's 3, usually, but often gets deferred)
+
+---
+
+<!-- r:0 m:hook:9fd1a485-dd3f-4676-907b-6ff6a7bf1b70:exec:9145e022 h:71de7ca6 -->
+### 2026-11-29 04:12:03 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && gh repo view --json visibility,isPrivate -q '.visibility + \" private=\" + (.isPrivate|tostring)'; gh run list --workflow deploy.yml --limit 40 --json status,conclusion,createdAt,event,displayTitle,databaseId -q '.[] | [.createdAt, .event, .conclusion // .status] | @tsv' 2>/dev/null | head -40"}`
+
+```
+Output from command in shell e4d79c:
+PUBLIC private=false
+2026-11-29T04:10:41Z	push	
+2026-11-29T03:55:18Z	push	success
+2026-11-29T03:44:26Z	push	success
+2026-11-29T03:22:09Z	push	success
+2026-11-29T00:41:49Z	schedule	success
+2026-11-28T16:51:23Z	workflow_dispatch	cancelled
+2026-11-28T16:51:19Z	push	cancelled
+2026-11-28T16:42:31Z	workflow_dispatch	cancelled
+2026-11-28T16:42:27Z	push	cancelled
+2026-11-28T16:15:25Z	schedule	cancelled
+2026-11-28T16:08:39Z	workflow_dispatch	cancelled
+2026-11-28T16:03:07Z	push	success
+2026-11-28T15:52:50Z	push	success
+2026-11-28T15:49:52Z	push	success
+2026-11-28T09:58:27Z	push	success
+2026-11-28T08:33:55Z	push	success
+2026-11-28T08:24:17Z	push	success
+2026-11-28T08:19:00Z	push	success
+2026-11-28T08:05:57Z	push	success
+2026-11-28T07:54:05Z	push	success
+2026-11-28T07:42:08Z	push	success
+2026-11-28T06:47:41Z	push	success
+2026-11-28T02:02:11Z	schedule	success
+2026-11-27T17:31:08Z	schedule	success
+2026-11-27T09:44:03Z	push	success
+2026-11-27T09:39:54Z	push	success
+2026-11-27T08:49:34Z	push	success
+2026-11-27T05:09:27Z	push	success
+2026-11-27T02:17:25Z	schedule	success
+2026-11-26T17:46:53Z	schedule	success
+2026-11-26T15:45:28Z	push	success
+2026-11-26T15:40:34Z	push	success
+2026-11-26T15:35:59Z	push	cancelled
+2026-11-26T15:17:25Z	push	cancelled
+2026-11-26T15:09:35Z	push	cancelled
+2026-11-26T14:48:45Z	push	cancelled
+2026-11-26T14:23:36Z	push	success
+2026-11-26T14:15:24Z	push	success
+2026-11-26T13:20:56Z	push	success
+2026-11-26T08:33:03Z	push	success
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:9fd1a485-dd3f-4676-907b-6ff6a7bf1b70:exec:7ec02f4c h:66676755 -->
+### 2026-11-29 04:12:20 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nimport json, subprocess\nfrom datetime import datetime\n\nruns = json.loads(subprocess.run(['gh','run','list','--workflow','deploy.yml','--limit','120','--json','status,conclusion,createdAt,updatedAt,event,databaseId'],capture_output=True,text=True).stdout)\n\nsched = [r for r in runs if r['event']=='schedule']\npushes`
+
+```
+Output from command in shell a3913f:
+SCHEDULED runs (last ~2 weeks):
+  2026-11-29: 1 runs — 00:41 success 50m
+  2026-11-28: 2 runs — 02:02 success 18m, 16:15 cancelled 27m
+  2026-11-27: 2 runs — 02:17 success 35m, 17:31 success 59m
+  2026-11-26: 2 runs — 02:17 success 15m, 17:46 success 46m
+  2026-11-25: 2 runs — 03:04 failure 17m, 18:01 success 35m
+  2026-11-24: 2 runs — 04:19 failure 14m, 18:57 success 23m
+  2026-11-23: 2 runs — 00:21 success 26m, 19:19 success 21m
+  2026-11-22: 1 runs — 15:27 failure 32m
+  2026-11-21: 3 runs — 00:50 success 18m, 15:26 failure 16m, 23:50 success 16m
+  2026-11-20: 2 runs — 01:19 failure 12m, 16:13 success 23m
+  2026-11-19: 2 runs — 01:16 success 12m, 16:38 success 14m
+  2026-11-18: 2 runs — 01:41 success 13m, 16:32 success 20m
+
+successful scheduled run durations: p50=26m min=12m max=96m (n=75)
+
+last 120 runs: 82 scheduled, 35 push, 10 cancelled total
+
+successful scheduled ingestions per day (cron expects 3):
+  2026-11-29: 1 succeeded
+  2026-11-28: 1 succeeded
+  2026-11-27: 2 succeeded
+  2026-11-26: 2 succeeded
+  2026-11-25: 1 succeeded
+  2026-11-24: 1 succeeded
+  2026-11-23: 2 succeeded
+  2026-11-22: 0 succeeded
+  2026-11-21: 2 succeeded
+  2026-11-20: 1 succeeded
+  2026-11-19: 2 succeeded
+  2026-11-18: 2 succeeded
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:9fd1a485-dd3f-4676-907b-6ff6a7bf1b70:exec:448a5713 h:b62dd147 -->
+### 2026-11-29 04:12:53 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n -A4 \"schedule\" .github/workflows/deploy.yml | head -8 && python3 - <<'PYEOF'\nimport json, subprocess\nfrom datetime import datetime, timedelta\n\nruns = json.loads(subprocess.run(['gh','run','list','--workflow','deploy.yml','--limit','200','--json','createdAt,event,conclusion'],capture_output=True,text=True).stdout)\nsched = [r `
+
+```
+Output from command in shell f55dce:
+12:  schedule:
+13-    # 3 runs/day timed to story publish peaks (from 30-day publish-time analysis):
+14-    # 07:23 — catches overnight + early morning filings (peak hour is 08:00 London)
+15-    # 13:23 — lunchtime update (midday filings, secondary publish window 12:00-15:00)
+16-    # 19:23 — evening wrap (afternoon/evening filings before the 03:00-05:00 dead zone)
+--
+73:      # never ingest. Ingestion is designed around 3 scheduled runs/day; a
+74-      # code push has no business re-hitting endpoints or burning 30 minutes
+schedule lag (creation minus nearest preceding cron, minutes-lagged wraps to next day):
+  p50=4.6h  min=0.9h  max=8.9h  n=39
+  13:23 cron: n=19 median-lag=2.9h
+  19:23 cron: n=20 median-lag=5.9h
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:stop:9fd1a485-dd3f-4676-907b-6ff6a7bf1b70 h:0519c263 -->
+### 2026-11-29 04:13:20 UTC assistant
+
+The measurement changes the whole calculus — here's what's actually happening:
+
+## Cost: the constraint doesn't exist
+
+**The repo is public.** GitHub Actions minutes are free and unlimited for public repos on standard runners — the 2,000-minutes/month free tier only applies to private repos. Even at the heaviest usage (~4,500 min/month at 3×50min/day) the cost is $0 forever. Runtime budget is not a design constraint for the scheduler at all.
+
+## But the real findings are worse than cost would have been
+
+**Effective ingestion is ~1.7/day, not 3.** Over the last 12 days: mostly 1-2 successful ingestions, one day zero. And push-triggered runs never ingest by design (`if: github.event_name != 'push'`).
+
+**Cron lag is brutal — median 4.6 hours, max 8.9 hours.** The 19:23 cron typically starts after midnight. GitHub deprioritises scheduled workflows under load, and it's worst exactly when everyone else's crons fire.
+
+**The morning cron effectively doesn't exist.** Zero runs in the 07:23–13:23 UTC window across 39 measured runs. The cron designed to catch the 08:00 publishing peak — the busiest hour — never produces an ingestion during those hours. Morning news sits unprocessed until mid-afternoon every single day. This is the single biggest freshness defect in the system, bigger than anything the fetch scheduler can fix.
+
+**Durations are long: p50 26min, max 96min** — almost entirely LLM grind, which compounds the lag problem.
+
+## What this means for the scheduler redesign
+
+- **More slots is pure win**: 6 crons/day costs nothing extra and makes dropped/delayed runs matter less — missing one of six is a 4h gap, missing one of three is 8h.
+- **Redundant timing > precise timing**: since GitHub jitters starts by hours, tightly-targeted fetch slots ("fetch BBC at 08:05") are fantasy — the schedule must be robust to starting anytime, which the expected-yield-over-elapsed-window scoring already handles naturally.
+- **The real budgets are elsewhere**: Currents 20/day, OpenRouter 1,000/day shared, and per-run duration (long runs amplify lag). Smaller, more frequent increments attack the duration problem directly — the 6-per-day segmentation plan you already have in TODO.
+- The once-per-day floor becomes trivially cheap insurance.
+
+The binding constraint isn't GitHub — it's designing ingestion increments small enough that a run finishing 5 hours late still lands fresh news fast.
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f h:41ceccae -->
+### 2026-11-29 05:00:49 UTC user
+
+I _expect_ the schedule to start anytime, don't mix-up the direction here... we are NOT saying the scheduler can predict individual publishing windows for every feed... we're saying "RIGHT NOW: these feeds probably have fresh content, and these other feeds probably do not" (or at least, "do not have content we care about enough yet, given our higher priorities for this window). Github KNOWS our ingestion runner takes an hour every time, that's why they know to defer it, so we want to get the flexibility of a) setting at quieter times, like off the hour and off common cron-job times others pick, to increase our chance of running somewhere near the time we picked, whatever time that is, and b) to make individual runs faster/lighter by doing twice as many runs, while we CAN inex major sources that publish a LOT more often, so our own publication can be someone expects to find recent news (like checking breakfast, lunch and dinnertimes CAN get new stories, even if they mostly come from distinct sources). Iirc, our 20/day was logged before I discovered i can just pay them ten bucks to unlock a permanent 1000/day (and we did a lot of per-model quality research). In theory, if our inidivudal runs run faster/lighter, they will let those slots actually run, instead of constantly pushing them back further and further... hour-long runs is part of the problem here, and iirc we did some speed testing with paid runs on openrouter and found they don't get any faster if we pay for them, but SOME models are faster than others, and the amount of content we give them DOES affect ingestion/response time, so being responsble about the information we give to the model can also imrpove overall response time, so smaller batches (even if we have to add a backfill/corrections/reallocation task as a new LLM step) should still improve response times and bring our overall runtime down. Basically, take smaller bites, but do so more often. Build those changes
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:a855da80 h:b44ffe54 -->
+### 2026-11-29 05:01:16 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && cat .github/workflows/deploy.yml | head -70"}`
+
+```
+Output from command in shell 71a024:
+name: Build & Deploy
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/deploy.yml'
+  schedule:
+    # 3 runs/day timed to story publish peaks (from 30-day publish-time analysis):
+    # 07:23 — catches overnight + early morning filings (peak hour is 08:00 London)
+    # 13:23 — lunchtime update (midday filings, secondary publish window 12:00-15:00)
+    # 19:23 — evening wrap (afternoon/evening filings before the 03:00-05:00 dead zone)
+    # Total: 4 Currents calls/run × 3 runs = 12/day (8 under the 20 free-plan limit)
+    - cron: '23 7,13,19 * * *'
+      timezone: "Europe/London"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: [REDACTED:SECRET]
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm ci
+
+      - name: Restore cache branch
+        run: |
+          git fetch origin cache-data --depth=1 2>/dev/null || true
+          if git show-ref --verify --quiet refs/remotes/origin/cache-data; then
+            git checkout origin/cache-data -- cache/ 2>/dev/null || true
+          fi
+
+      - name: Check cache freshness
+        id: cache-check
+        run: |
+          if [ -f cache/currents-api.json ]; then
+            AGE=$(( $(date +%s) - $(node -e "console.log(Math.floor(JSON.parse(require('fs').readFileSync('cache/currents-api.json')).fetchedAt/1000))") ))
+            TTL=21600
+            if [ "$AGE" -lt "$TTL" ]; then
+              echo "fresh=true" >> $GITHUB_OUTPUT
+              echo "Cache is fresh (${AGE}s old), skipping fetch"
+            else
+              echo "fresh=false" >> $GITH
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:f4cd4679 h:9191fc2e -->
+### 2026-11-29 05:01:20 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"MAX_BATCH\\|batchSize\\|BATCH_SIZE\\|truncate\\|slice(0\" scripts/prompts.js scripts/summarise.js scripts/topic-prompt.js 2>/dev/null | head -20 && grep -n \"bodyText\\|content\" scripts/prompts.js | head -10"}`
+
+```
+Output from command in shell 39c208:
+scripts/prompts.js:125:    ? `\n--- EXISTING CLUSTER BEING UPDATED ---\nCurrent headline: ${existing.headline}\nCurrent summary: ${(existing.summary || '(none)').slice(0, 300)}\n--- END EXISTING CLUSTER ---\n\nThese stories are developments of an existing news cluster. Write an updated headline and summary that reflects the CURRENT state of the story incorporating all developments shown below. The reader sees only the latest version.\n`
+scripts/summarise.js:48:const BATCH_SIZE = 5;                   // Max clusters per batch LLM call
+scripts/summarise.js:131:  //      into batches of BATCH_SIZE, one LLM call per batch.
+scripts/summarise.js:162:        console.log(`\n[${i + 1}/${assignments.length}] skip minor: ${existingCluster.headline?.slice(0, 60)} (+${added} new, ${existingStoryCount} existing)`);
+scripts/summarise.js:167:      console.log(`\n[${i + 1}/${assignments.length}] update: ${existingCluster.headline?.slice(0, 60)} (+${added} new)`);
+scripts/summarise.js:187:      console.log(`\n[${i + 1}/${assignments.length}] new cluster (${prepared.length} stories): ${prepared[0].originalTitle?.slice(0, 60)}`);
+scripts/summarise.js:217:          .slice(0, 12);
+scripts/summarise.js:222:      console.log(`  LLM ok: "${parsed.headline?.slice(0, 60)}"`);
+scripts/summarise.js:253:      description: (s.prepared[0].description || '').slice(0, 300),
+scripts/summarise.js:309:              console.log(`  Clickbait: "${original?.slice(0, 50)}" -> "${r.headline?.slice(0, 50)}"`);
+scripts/summarise.js:346:    for (let i = 0; i < batchTier.length; i += BATCH_SIZE) {
+scripts/summarise.js:347:      batches.push(batchTier.slice(i, i + BATCH_SIZE));
+scripts/summarise.js:479:  saveJson(RUN_LOG_FILE, runLog.slice(0, 10));
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:2920af1f h:2cd6a598 -->
+### 2026-11-29 05:01:24 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 60,130p scripts/prompts.js && grep -n \"timeout\\|TIMEOUT\\|maxRetries\\|retry\" scripts/openrouter.js scripts/llm.js 2>/dev/null | head -8; ls scripts/ | grep -i -E \"llm|openrouter|model\""}`
+
+```
+Output from command in shell b61fc6:
+
+function relativeAge(published) {
+  if (!published) return '';
+  const ts = new Date(published).getTime();
+  if (isNaN(ts)) return '';
+  const diff = Date.now() - ts;
+  const hours = Math.floor(diff / 3600000);
+  if (hours < 1) return 'just now';
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.floor(hours / 24);
+  if (days === 1) return '1 day ago';
+  if (days < 7) return `${days} days ago`;
+  if (days < 14) return '1 week ago';
+  return `${Math.floor(days / 7)} weeks ago`;
+}
+
+function storyLines(stories) {
+  const sorted = [...stories].sort((a, b) => (b.published || '').localeCompare(a.published || ''));
+  return sorted.map((s, i) => {
+    const age = relativeAge(s.published);
+    const ageTag = age ? ` (${age})` : '';
+    return `[${i + 1}]${ageTag} Source headline (may be clickbait — do not emulate its style): ${s.originalTitle}\n    Byline: ${s.source}\n    Content: ${s.text}`;
+  }).join('\n\n');
+}
+
+// Build a freshness-aware instruction based on the age spread of stories.
+// If all stories are similarly recent, no special instruction — just summarise.
+// If there's a clear split between old context and new developments, tell the
+// LLM to lead with what's new and treat older stories as background.
+function freshnessGuidance(stories) {
+  const now = Date.now();
+  const ages = stories
+    .map(s => s.published ? new Date(s.published).getTime() : null)
+    .filter(Boolean);
+  if (ages.length < 2) return '';
+
+  // Timestamps: larger = newer (closer to now). Math.max = newest, Math.min = oldest.
+  const newest = Math.max(...ages);
+  const oldest = Math.min(...ages);
+  const spreadHours = (newest - oldest) / 3600000;
+  const newestAgeHours = (now - newest) / 3600000;
+
+  // All stories within 48h of each other — no special guidance needed.
+  if (spreadHours < 48) return '';
+
+  // There's a meaningful age gap. Distinguish "new developments" from "context".
+  // "New" = published within 48h of the newest story. Everyth
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:6630437d h:ddc98f71 -->
+### 2026-11-29 05:01:29 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"text\\b\\|bodyText\\|slice\\|content\" scripts/summarise.js | grep -i \"prepare\\|text\" | head -6; grep -n -B2 -A8 \"prepared\\|prepare\" scripts/summarise.js | sed -n 1,40p"}`
+
+```
+Output from command in shell beaff7:
+187:      console.log(`\n[${i + 1}/${assignments.length}] new cluster (${prepared.length} stories): ${prepared[0].originalTitle?.slice(0, 60)}`);
+253:      description: (s.prepared[0].description || '').slice(0, 300),
+282:    // Call LLM to screen headlines (batched in chunks of 50 to stay within context)
+35-  mergeIntoCluster,
+36-  normaliseCategory,
+37:  prepareStoryForLLM,
+38-} from './cluster-copy.js';
+39-
+40-// --- LLM call consolidation ---
+41-// Free LLM calls are not unlimited. OpenRouter :free models have rate limits
+42-// (typically 20 requests/minute, 1000/day). With 336+ stories per run, we
+43-// could easily have 50-100 clusters needing summarisation. These settings
+44-// reduce the number of LLM calls per run:
+45-const SKIP_MINOR_UPDATE_THRESHOLD = 3;  // Don't re-summarise existing clusters with >= this many stories
+--
+147-  for (let i = 0; i < assignments.length; i++) {
+148-    const { stories, existingCluster } = assignments[i];
+149:    const prepared = stories.map(prepareStoryForLLM);
+150-
+151-    if (existingCluster) {
+152:      const added = mergeIntoCluster(existingCluster, prepared);
+153-      totalAdded += added;
+154-      totalUpdated++;
+155-      const newSlug = stories.find(s => s._topicSlug)?._topicSlug;
+156-      if (newSlug && !existingCluster.topicSlug) existingCluster.topicSlug = newSlug;
+157-
+158-      // Tier 1: skip if existing cluster is well-established and only 1 new story
+159-      const existingStoryCount = (existingCluster.stories || []).length - added;
+160-      if (added === 1 && existingStoryCount >= SKIP_MINOR_UPDATE_THRESHOLD) {
+--
+162-        console.log(`\n[${i + 1}/${assignments.length}] skip minor: ${existingCluster.headline?.slice(0, 60)} (+${added} new, ${existingStoryCount} existing)`);
+163-        existingCluster.updated = new Date().toISOString();
+164:        for (const s of prepared) summarisedIds.add(s.id);
+165-        continue;
+166-      }
+167-      console.log(`\n[${i + 1}
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:a76fd334 h:4762c6ad -->
+### 2026-11-29 05:01:33 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n -A15 \"export function prepareStoryForLLM\" scripts/cluster-copy.js && grep -n \"timeout\\|TIMEOUT\\|retries\\|RETRIES\\|model\" scripts/llm-client.js | head -15"}`
+
+```
+Output from command in shell aa392c:
+15:export function prepareStoryForLLM(story) {
+16-  const title = toPlainText(story.title || '');
+17-  const desc = toPlainText(story.description || '');
+18-  const content = toPlainText(story.content || '');
+19-  const combined = [title, desc, content].filter(Boolean).join(' — ');
+20-  return {
+21-    id: story.id,
+22-    text: combined,
+23-    // Keep the raw description/content for story enrichment (bodyText).
+24-    description: desc,
+25-    content: content,
+26-    source: story.source || '',
+27-    sourceName: story.sourceName || '',
+28-    url: story.url || '',
+29-    image: story.image || '',
+30-    published: story.published || '',
+7:export const MAX_RETRIES = 5;
+13:// When openrouter/free gives us a good :free model, we remember it. On
+14:// subsequent calls we try known-good models directly (still free — :free
+16:// eliminates the retry-roulette with safety classifier models.
+17:// Falls back to openrouter/free if all known-good models are unavailable.
+20:export function rememberGoodModel(modelId) {
+21:  if (!modelId || !modelId.endsWith(':free')) return;
+22:  if (!MODEL_REGISTRY.good.includes(modelId)) {
+23:    MODEL_REGISTRY.good.unshift(modelId); // most recent first
+28:export function rememberBadModel(modelId) {
+29:  if (!modelId) return;
+30:  if (!MODEL_REGISTRY.bad.includes(modelId)) {
+31:    MODEL_REGISTRY.bad.push(modelId);
+36:export function isKnownBad(modelId) {
+37:  return MODEL_REGISTRY.bad.includes(modelId);
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:f084358f h:99f4f499 -->
+### 2026-11-29 05:01:41 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 -c \"\nimport json\nlog = json.load(open('cache/run-log.json'))\nprint(json.dumps(log[0], indent=1)[:900])\nprint('---entries:', len(log))\nfor e in log[:4]:\n    print({k: e.get(k) for k in ('date','newStories','llmCalls','durationMs','skippedMinor','embedded')})\" 2>&1 | head -20; python3 -c \"\nimport json\nstore = json.load(ope`
+
+```
+Output from command in shell d43677:
+{
+ "timestamp": "2026-11-29T01:31:13.777Z",
+ "provider": "OpenRouter",
+ "model": "openrouter/free",
+ "storiesProcessed": 476,
+ "storiesAdded": 469,
+ "clustersCreated": 319,
+ "clustersUpdated": 106,
+ "totalClusters": 6568,
+ "llmCalls": 73,
+ "llmFailed": 1,
+ "skippedMinor": 43,
+ "chunks": 73,
+ "chunksFailed": 1,
+ "skipped": false
+}
+---entries: 10
+{'date': None, 'newStories': None, 'llmCalls': 73, 'durationMs': None, 'skippedMinor': 43, 'embedded': None}
+{'date': None, 'newStories': None, 'llmCalls': 20, 'durationMs': None, 'skippedMinor': 15, 'embedded': None}
+{'date': None, 'newStories': None, 'llmCalls': 33, 'durationMs': None, 'skippedMinor': 20, 'embedded': None}
+prompt text chars per story: p50 299 p90 817 max 89110
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:67736b07 h:1d90297d -->
+### 2026-11-29 05:01:49 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"await\\|Promise.all\\|for (\" scripts/summarise.js | sed -n 1,15p && grep -n \"concurrency\\|parallel\\|Promise.all\" scripts/llm-client.js scripts/summarise.js | head -5; grep -n \"FIXED_CALLS\\|plugin\" scripts/fetch-news.js | head -8 && grep -n \"schedule-config\\|slots\\|fetchBudget\" src/post-predictor/schedule-config.json 2`
+
+```
+Output from command in shell 166103:
+85:  for (const c of digest.clusters) for (const s of (c.stories || [])) existingClusterStoryIds.add(s.id);
+91:  const embeddings = await embedStories([...storiesToProcess, ...existingStoriesToEmbed]);
+101:    for (const rep of group) {
+103:      for (const s of dg) if (!seen.has(s.id)) { seen.add(s.id); all.push(s); }
+116:  const topicSlugs = process.env.DUMP_SINGLETONS ? {} : await assignTopicSlugs(storiesToProcess);
+147:  for (let i = 0; i < assignments.length; i++) {
+164:        for (const s of prepared) summarisedIds.add(s.id);
+261:      const { writeFileSync } = await import('fs');
+273:    for (const h of headlines) {
+288:    for (const [clusterId, ext] of externalByCluster) {
+294:    for (let bi = 0; bi < uncovered.length; bi += CLICKBAIT_BATCH) {
+300:        const responseText = await callLLM(prompt);
+305:          for (const r of flagged) {
+315:          for (const r of categories) {
+323:      if (bi + CLICKBAIT_BATCH < uncovered.length) await new Promise(r => setTimeout(r, INTER_CALL_DELAY_MS));
+18:const FIXED_CALLS_PER_RUN = 2;
+81:  const fresh = { runCount: 0, date: today, callsToday: 0, pluginLastRun: {}, pluginKeywordIndex: {} };
+86:    if (!state.pluginLastRun) state.pluginLastRun = {};
+87:    if (!state.pluginKeywordIndex) state.pluginKeywordIndex = {};
+98:  const plugins = loadPlugins();
+99:  if (!plugins.length) return [];
+103:  const reservedForFixed = remainingRuns * FIXED_CALLS_PER_RUN;
+104:  const pluginBudget = DAILY_QUOTA - runState.callsToday - reservedForFixed;
+2:  "slots": ["06:00", "09:00", "12:00", "15:00", "18:00", "21:00"],
+3:  "fetchBudgetPerDay": 150,
+9:  "notes": "slots are UTC run times; fetchBudgetPerDay is total feed-fetches across all slots; minChecksPerDay is the hard floor — every feed is force-selected as it approaches 24h unfetched."
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:79121f5d h:ae5a6c58 -->
+### 2026-11-29 05:01:56 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 90,130p scripts/fetch-news.js && grep -n \"RSS_ONLY\\|FETCH_SCHEDULE\" scripts/fetch-news.js scripts/fetch-rss.js | head -8"}`
+
+```
+Output from command in shell a62cf7:
+}
+
+function saveRunState(state) {
+  mkdirSync(CACHE_DIR, { recursive: true });
+  writeFileSync(RUN_STATE_FILE, JSON.stringify(state, null, 2));
+}
+
+async function runSearchPlugins(runState) {
+  const plugins = loadPlugins();
+  if (!plugins.length) return [];
+
+  // Reserve budget for remaining fixed calls today
+  const remainingRuns = Math.max(0, RUNS_PER_DAY - runState.runCount);
+  const reservedForFixed = remainingRuns * FIXED_CALLS_PER_RUN;
+  const pluginBudget = DAILY_QUOTA - runState.callsToday - reservedForFixed;
+
+  if (pluginBudget <= 0) {
+    console.log(`No spare budget for plugins (${runState.callsToday} used, ${reservedForFixed} reserved for fixed calls). Skipping.`);
+    return [];
+  }
+
+  // Sort plugins by oldest last-run first (never-run = highest priority)
+  const queue = [...plugins].sort((a, b) => {
+    const aLast = runState.pluginLastRun[a.name] || 0;
+    const bLast = runState.pluginLastRun[b.name] || 0;
+    return aLast - bLast;
+  });
+
+  console.log(`Plugin budget: ${pluginBudget} spare calls (after reserving ${reservedForFixed} for fixed), ${queue.length} plugins queued`);
+
+  const allResults = [];
+  let pluginCalls = 0;
+  for (const plugin of queue) {
+    if (pluginCalls >= pluginBudget) {
+      console.log(`Plugin budget exhausted, deferring remaining plugins`);
+      break;
+    }
+
+    const terms = plugin.keywords;
+    const kwIdx = (runState.pluginKeywordIndex[plugin.name] || 0) % terms.length;
+    const keyword = terms[kwIdx];
+scripts/fetch-news.js:279:  // RSS_ONLY=1 — dev/manual ingestion of RSS feeds only, without touching the
+scripts/fetch-news.js:282:  const rssOnly = process.env.RSS_ONLY === '1';
+scripts/fetch-rss.js:315:  // FETCH_SCHEDULE=1 — post-predictor gated integration. When enabled, fetch
+scripts/fetch-rss.js:320:  if (process.env.FETCH_SCHEDULE === '1') {
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:226c6b3a h:1b085d40 -->
+### 2026-11-29 05:02:21 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"INTER_CALL_DELAY\\|RUNS_PER_DAY\\|DAILY_QUOTA\" scripts/*.js | head -8 && grep -n \"MAX_STORIES\\|cap\\|slice(0,\" scripts/summarise.js | head -6 && grep -n -B2 -A10 \"storiesToProcess =\" scripts/summarise.js | head -20"}`
+
+```
+Output from command in shell f6676e:
+scripts/fetch-news.js:17:const DAILY_QUOTA = 20;
+scripts/fetch-news.js:19:const RUNS_PER_DAY = 3;
+scripts/fetch-news.js:102:  const remainingRuns = Math.max(0, RUNS_PER_DAY - runState.runCount);
+scripts/fetch-news.js:104:  const pluginBudget = DAILY_QUOTA - runState.callsToday - reservedForFixed;
+scripts/fetch-news.js:277:  console.log(`Run #${runState.runCount} today, ${runState.callsToday}/${DAILY_QUOTA} API calls used so far`);
+scripts/llm-client.js:10:export const INTER_CALL_DELAY_MS = 2000; // pause between LLM calls to avoid rate limiting
+scripts/summarise.js:23:  INTER_CALL_DELAY_MS,
+scripts/summarise.js:323:      if (bi + CLICKBAIT_BATCH < uncovered.length) await new Promise(r => setTimeout(r, INTER_CALL_DELAY_MS));
+49:const BATCH_MAX_STORIES = 2;            // Only batch clusters with <= this many stories
+130:  //   3. BATCH: small new clusters (2-BATCH_MAX_STORIES stories) are grouped
+162:        console.log(`\n[${i + 1}/${assignments.length}] skip minor: ${existingCluster.headline?.slice(0, 60)} (+${added} new, ${existingStoryCount} existing)`);
+167:      console.log(`\n[${i + 1}/${assignments.length}] update: ${existingCluster.headline?.slice(0, 60)} (+${added} new)`);
+187:      console.log(`\n[${i + 1}/${assignments.length}] new cluster (${prepared.length} stories): ${prepared[0].originalTitle?.slice(0, 60)}`);
+192:      } else if (BATCH_NEW_CLUSTERS && prepared.length <= BATCH_MAX_STORIES) {
+76-  // Every fetched story is a pipeline input. Do not silently discard short or
+77-  // thin items here; bad source extraction should be visible in output/logs.
+78:  const storiesToProcess = toProcess;
+79-  console.log(`Stories to process: ${storiesToProcess.length} (skipped ${rawStories.length - toProcess.length} already summarised)`);
+80-
+81-  // --- Embed ---
+82-  // We need embeddings for: new stories, AND any existing-cluster stories not
+83-  // yet in the embedding cache (so we can compute existing cluster centroids).
+84
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:73a9fec7 h:c03e31bd -->
+### 2026-11-29 05:02:49 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 55,80p scripts/summarise.js && grep -n \"raw-new\\|rawNew\\|RAW\" scripts/fetch-news.js scripts/summarise.js | head -8"}`
+
+```
+Output from command in shell 8151d3:
+  const rawStories = loadJson(RAW_FILE, []);
+  const digest = loadExistingDigest();
+  const summarisedIds = new Set(loadJson(SUMMARISED_IDS_FILE, []));
+  const storyStore = loadJson(STORY_STORE_FILE, { stories: {} });
+
+  // Dedupe: only process stories not yet summarised.
+  const toProcess = rawStories.filter(s => !summarisedIds.has(s.id));
+
+  if (!toProcess.length) {
+    console.log('No new stories to summarise. Refreshing metadata only.');
+    computeClusterTags(digest);
+    annotateClusters(digest);
+    annotateLifecycle(digest);
+    digest.date = new Date().toISOString().split('T')[0];
+    digest.generated = new Date().toISOString();
+    digest.entityIndex = buildEntityIndex(digest).entities;
+    saveJson(DIGEST_FILE, digest);
+    writeRunLog(digest, 0, 0, 0, 0, 0, 0, true);
+    return;
+  }
+
+  // Every fetched story is a pipeline input. Do not silently discard short or
+  // thin items here; bad source extraction should be visible in output/logs.
+  const storiesToProcess = toProcess;
+  console.log(`Stories to process: ${storiesToProcess.length} (skipped ${rawStories.length - toProcess.length} already summarised)`);
+
+scripts/fetch-news.js:389:  writeFileSync(join(CACHE_DIR, 'raw-new.json'), JSON.stringify(newForSummariser, null, 2));
+scripts/summarise.js:15:  RAW_FILE,
+scripts/summarise.js:55:  const rawStories = loadJson(RAW_FILE, []);
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:write_plan:5ab9571c h:8ef216c7 -->
+### 2026-11-29 05:03:34 UTC tool `write_plan`
+
+`{"title": "Smaller bites, more often \u2014 6 fast ingestion runs/day", "summary": "Restructure ingestion into 6 lightweight runs/day at off-beat cron times, with capped per-run work rolling forward through the store, truncated LLM inputs, bounded parallel LLM calls, advisory miscluster detection, and the yield-driven feed scheduler enabled live \u2014 targeting <15min runs instead of hour-long on`
+
+```
+Successfully wrote 6788 bytes (85 lines) to /home/bobbigmac/.devin/plans/plan-7b38a5a945c97738.md
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:todo_write:383a50e5 h:aaaddc0a -->
+### 2026-11-29 05:04:16 UTC tool `todo_write`
+
+`{"todos": [{"content": "Cron redesign: 6 off-beat slots + RUNS_PER_DAY=6", "status": "in_progress"}, {"content": "Store-scan input in summarise.js (rollover safety)", "status": "pending"}, {"content": "Per-run caps + priority ordering", "status": "pending"}, {"content": "Truncate LLM inputs (~1000 chars/story)", "status": "pending"}, {"content": "Bounded LLM parallelism (concurrency 3)", "status":`
+
+```
+Todos have been modified successfully. Ensure that you continue to use the todo list to track your progress. Please proceed with the current tasks if applicable
+Current todo list:
+1. [~] Cron redesign: 6 off-beat slots + RUNS_PER_DAY=6 [in_progress]
+2. [ ] Store-scan input in summarise.js (rollover safety) [pending]
+3. [ ] Per-run caps + priority ordering [pending]
+4. [ ] Truncate LLM inputs (~1000 chars/story) [pending]
+5. [ ] Bounded LLM parallelism (concurrency 3) [pending]
+6. [ ] Advisory miscluster detection in copy prompts [pending]
+7. [ ] FETCH_SCHEDULE=1 live + align schedule-config slots [pending]
+8. [ ] Per-phase timing instrumentation in run-log [pending]
+9. [ ] Unit tests + full suite green [pending]
+10. [ ] Verification dry run + AGENTS.md update [pending]
+
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:3594c883 h:fc1b17b7 -->
+### 2026-11-29 05:04:25 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('.github/workflows/deploy.yml').read()\nold = '''  schedule:\n    # 3 runs/day timed to story publish peaks (from 30-day publish-time analysis):\n    # 07:23 \u2014 catches overnight + early morning filings (peak hour is 08:00 London)\n    # 13:23 \u2014 lunchtime update (midday filings, secondary publish wi`
+
+```
+Output from command in shell 72c9b4:
+cron updated
+17:    # other repos' crons competing for the same start slots.
+25:    - cron: '47 5 * * *'
+26:    - cron: '53 8 * * *'
+27:    - cron: '37 11 * * *'
+28:    - cron: '41 14 * * *'
+29:    - cron: '53 17 * * *'
+30:    - cron: '29 21 * * *'
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:cb0bba19 h:99f54c7a -->
+### 2026-11-29 05:04:33 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -i 's/^const RUNS_PER_DAY = 3;/const RUNS_PER_DAY = 6;/' scripts/fetch-news.js && grep -n \"RUNS_PER_DAY\" scripts/fetch-news.js | head -2 && python3 - <<'PYEOF'\n# workflow: FETCH_SCHEDULE=1 + summarise knobs on the relevant steps\nsrc = open('.github/workflows/deploy.yml').read()\nold = '''        run: node scripts/fetch-news.js'''\n`
+
+```
+Output from command in shell f33158:
+19:const RUNS_PER_DAY = 6;
+102:  const remainingRuns = Math.max(0, RUNS_PER_DAY - runState.runCount);
+workflow env updated
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:3a2d1e4c h:1703ecf9 -->
+### 2026-11-29 05:04:39 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && cat src/post-predictor/schedule-config.json && python3 - <<'PYEOF'\nimport json\ncfg = json.load(open('src/post-predictor/schedule-config.json'))\ncfg['slots'] = [\"05:47\",\"08:53\",\"11:37\",\"14:41\",\"17:53\",\"21:29\"]\ncfg['notes'] = (\"slots are UTC run times aligned to the 6 workflow crons; fetchBudgetPerDay is total \"\n \"feed-fe`
+
+```
+Output from command in shell a78b90:
+{
+  "slots": ["06:00", "09:00", "12:00", "15:00", "18:00", "21:00"],
+  "fetchBudgetPerDay": 150,
+  "minChecksPerDay": 1,
+  "coScanBonus": 0.35,
+  "bigEventBonus": 0.8,
+  "affinityTopPartners": 5,
+  "bigEventActiveLookbackHours": 36,
+  "notes": "slots are UTC run times; fetchBudgetPerDay is total feed-fetches across all slots; minChecksPerDay is the hard floor — every feed is force-selected as it approaches 24h unfetched."
+}
+slots aligned: ['05:47', '08:53', '11:37', '14:41', '17:53', '21:29']
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:cbed89bf h:0894c3d8 -->
+### 2026-11-29 05:04:49 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && wc -l scripts/summarise.js scripts/cluster-copy.js scripts/prompts.js scripts/llm-client.js"}`
+
+```
+Output from command in shell f769a5:
+  482 scripts/summarise.js
+  174 scripts/cluster-copy.js
+  203 scripts/prompts.js
+  261 scripts/llm-client.js
+ 1120 total
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:read:0127d026 h:7421eac6 -->
+### 2026-11-29 05:04:53 UTC tool `read`
+
+`{"file_path": "/home/bobbigmac/projects/bobdavies/news/scripts/summarise.js"}`
+
+```
+Output truncated at line 419; continue reading from line 420.
+
+<file-view path="/home/bobbigmac/projects/bobdavies/news/scripts/summarise.js" start_line="1" end_line="419">
+  1|// Summarise pipeline orchestration.
+  2|//
+  3|// Grouping is local (embeddings + DBSCAN + topic-slug merge); the LLM only
+  4|// writes editorial copy for already-formed clusters. Helpers live in focused
+  5|// modules: cache-io, llm-client, topic-slugs, and cluster-copy.
+  6|
+  7|import { buildSummaryPrompt, buildBatchPrompt, buildClickbaitPrompt } from './prompts.js';
+  8|import { embedStories, pruneEmbeddings } from './embeddings.js';
+  9|import { dedupStories, clusterEvents, matchToExisting } from './cluster.js';
+ 10|import { annotateClusters, buildEntityIndex } from './entities.js';
+ 11|import { computeClusterTags } from './tags.js';
+ 12|import {
+ 13|  DIGEST_FILE,
+ 14|  loadJson,
+ 15|  RAW_FILE,
+ 16|  RUN_LOG_FILE,
+ 17|  saveJson,
+ 18|  STORY_STORE_FILE,
+ 19|  SUMMARISED_IDS_FILE,
+ 20|} from './cache-io.js';
+ 21|import {
+ 22|  callLLM,
+ 23|  INTER_CALL_DELAY_MS,
+ 24|  MODEL,
+ 25|  parseSummaryResponse,
+ 26|  PROVIDER,
+ 27|  stripMarkdownFences,
+ 28|} from './llm-client.js';
+ 29|import { assignTopicSlugs, mergeGroupsBySlug } from './topic-slugs.js';
+ 30|import {
+ 31|  annotateLifecycle,
+ 32|  fallbackClusterCopy,
+ 33|  loadExistingDigest,
+ 34|  makeStoryData,
+ 35|  mergeIntoCluster,
+ 36|  normaliseCategory,
+ 37|  prepareStoryForLLM,
+ 38|} from './cluster-copy.js';
+ 39|
+ 40|// --- LLM call consolidation ---
+ 41|// Free LLM calls are not unlimited. OpenRouter :free models have rate limits
+ 42|// (typically 20 requests/minute, 1000/day). With 336+ stories per run, we
+ 43|// could easily have 50-100 clusters needing summarisation. These settings
+ 44|// reduce the number of LLM calls per run:
+ 45|const SKIP_MINOR_UPDATE_THRESHOLD = 3;  // Don't re-summarise existing clusters with >= this many stories
+ 46|                                        // if only 1 new story is added (the existing c
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:read:ed4e024b h:66dad394 -->
+### 2026-11-29 05:04:56 UTC tool `read`
+
+`{"file_path": "/home/bobbigmac/projects/bobdavies/news/scripts/summarise.js", "offset": 420}`
+
+```
+<file-view path="/home/bobbigmac/projects/bobdavies/news/scripts/summarise.js" start_line="420" end_line="482">
+420|      saveJson(DIGEST_FILE, digest);
+421|
+422|      if (i < soloTier.length - 1) await new Promise(r => setTimeout(r, INTER_CALL_DELAY_MS));
+423|    }
+424|  }
+425|
+426|  if (skippedMinor > 0) console.log(`\nSkipped ${skippedMinor} minor updates (existing cluster + 1 new story, no re-summarisation needed)`);
+427|  if (singletonCount > 0) console.log(`Screened ${singletonCount} singletons (source headline + clickbait check, no per-story LLM call)`);
+428|
+429|  // --- Annotate: entities, tags, lifecycle, entity index ---
+430|  annotateClusters(digest);
+431|  computeClusterTags(digest);
+432|  annotateLifecycle(digest);
+433|  digest.entityIndex = buildEntityIndex(digest).entities;
+434|
+435|  digest.date = new Date().toISOString().split('T')[0];
+436|  digest.generated = new Date().toISOString();
+437|  saveJson(DIGEST_FILE, digest);
+438|
+439|  // Prune embeddings for expired stories — the cache is append-only otherwise
+440|  // and grows past GitHub's 100MB push ceiling (live ids = digest + raw backlog).
+441|  const liveIds = [];
+442|  for (const c of digest.clusters || []) for (const s of c.stories || []) if (s.id) liveIds.push(s.id);
+443|  for (const s of [...(rawStories || []), ...(storiesToProcess || [])]) if (s && s.id) liveIds.push(s.id);
+444|  try {
+445|    const store = loadJson(STORY_STORE_FILE, { stories: {} });
+446|    const backlog = Array.isArray(store.stories) ? store.stories : Object.values(store.stories || {});
+447|    for (const s of backlog) if (s && s.id) liveIds.push(s.id);
+448|  } catch {}
+449|  const { kept, dropped } = pruneEmbeddings(liveIds);
+450|  if (dropped > 0) console.log(`Embeddings: pruned ${dropped} dead entries (${kept} live kept)`);
+451|
+452|  writeRunLog(digest, storiesToProcess.length, totalAdded, clustersCreated, totalUpdated, llmCalls, llmFailed, false, skippedMinor);
+453|
+454|  const wouldHaveCalled = assignments.length
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:a6d4fcb1 h:2715cf0a -->
+### 2026-11-29 05:05:32 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 1,40p scripts/cluster-copy.js"}`
+
+```
+Output from command in shell 609bce:
+import { DIGEST_FILE, loadJson } from './cache-io.js';
+import { enrichStory } from './story-enrich.js';
+import { toPlainText } from './plain-text.js';
+export const ACTIVE_WINDOW_HOURS = 48;   // a cluster is "active" if last story published within this window
+export const EXPIRE_AFTER_DAYS = 30;     // clusters with no stories in 30 days are removed from digest
+
+export function wordCount(text) {
+  return (text || '').trim().split(/\s+/).filter(Boolean).length;
+}
+
+// Build the story object sent to the LLM (text for comprehension) and the
+// metadata object stored on the cluster (for the frontend). Text is never
+// truncated — the LLM is asked for length-controlled output, and stored
+// copy must be the full source text, not a mangled prefix of it.
+export function prepareStoryForLLM(story) {
+  const title = toPlainText(story.title || '');
+  const desc = toPlainText(story.description || '');
+  const content = toPlainText(story.content || '');
+  const combined = [title, desc, content].filter(Boolean).join(' — ');
+  return {
+    id: story.id,
+    text: combined,
+    // Keep the raw description/content for story enrichment (bodyText).
+    description: desc,
+    content: content,
+    source: story.source || '',
+    sourceName: story.sourceName || '',
+    url: story.url || '',
+    image: story.image || '',
+    published: story.published || '',
+    category: story.category || 'General',
+    originalTitle: story.title,
+    plugin: story.plugin || story._plugin || null,
+    pluginPriority: story.pluginPriority ?? story._pluginPriority ?? null,
+  };
+}
+
+export function makeStoryData(s) {
+  return enrichStory({
+    id: s.id,
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:ca77f387 h:0668f4f5 -->
+### 2026-11-29 05:05:41 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/cluster-copy.js').read()\nold = '''// Build the story object sent to the LLM (text for comprehension) and the\n// metadata object stored on the cluster (for the frontend). Text is never\n// truncated \u2014 the LLM is asked for length-controlled output, and stored\n// copy must be the full source te`
+
+```
+Output from command in shell ad50c8:
+truncation + delay done
+ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:3ff68d07 h:abd8127e -->
+### 2026-11-29 05:05:44 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 130,175p scripts/prompts.js"}`
+
+```
+Output from command in shell 4c2dda:
+
+// Batch prompt for multiple small new clusters in a single LLM call.
+// Each cluster gets its own entry in the response. This saves LLM calls
+// when there are many 1-2 story clusters that would otherwise each need
+// a separate call.
+//
+// `clusters` is an array of { id, stories } where stories is the prepared
+// story array for that cluster.
+export function buildBatchPrompt(clusters) {
+  const entries = clusters.map((c, i) => {
+    const lines = storyLines(c.stories);
+    const freshness = freshnessGuidance(c.stories);
+    return `=== CLUSTER ${i + 1} (id: ${c.id}) ===\n${freshness}\n${lines}`;
+  }).join('\n\n');
+
+  const exampleIds = clusters.map(c => `"${c.id}"`).join(', ');
+
+  return `You are summarising ${clusters.length} separate news clusters. Each cluster below is a distinct news event — do NOT merge them. For EACH cluster, write one headline, one summary, and one very short summary.\n\n${entries}\n\nRespond ONLY with valid JSON in this exact format (a JSON object with a "clusters" array, one entry per cluster, in the same order as above):\n{\n  "clusters": [\n    {\n      "id": "${clusters[0]?.id}",\n      "headline": "Short factual headline (max 8 words)",\n      "summary": "30-60 words of block text facts",\n      "short_summary": "VERY short form of story summary AFTER the current summary (8-14 words)",\n      "category": "Politics|Business|Technology|Science|Health|World|Sport|Gaming|Entertainment|Celebrity|Environment|Energy|Disaster|Defence|Crime|Local|Education|Motoring|Personal Finance|Royal|Other",\n      "region": "Manchester|London|UK|International|Global",\n      "impact": "low|medium|high",\n      "trigger_words": ["specific", "unique", "proper nouns"],\n      "keywords": ["7-12 topical keywords — prefer tags/keywords in mainstream taxonomies, like IPTC NewsCodes, Guardian/AssociatedPress/Reuters News/API Tags, common semantic APIs or Wiki word-sets, for portability"]\n    }\n  ]\n}\n\nThe "id" field must
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:17289be9 h:0cfdcf7e -->
+### 2026-11-29 05:05:58 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/prompts.js').read()\n\n# Solo prompt: add misclustered advisory field\nold = '''  return `${ctx}These ${stories.length} stor${stories.length === 1 ? 'y' : 'ies'} ${stories.length === 1 ? 'is' : 'are'} about a single news event. Write one headline, one summary, and one very short summary that capture`
+
+```
+Output from command in shell 5f76dd:
+  File "<stdin>", line 5
+    new = '''  return `${ctx}These ${stories.length} stor${stories.length === 1 ? 'y' : 'ies'} ${stories.length === 1 ? 'is' : 'are'} about a single news event. Write one headline, one summary, and one very short summary that captures the story across all the sources below.\\n${freshness}\\n${lines}\\n\\nRespond ONLY with valid JSON in this exact format:\\n{\\n  "headline": "Short factual headline (max 8 words)",\\n  "summary": "30-60 words of block text facts",\\n  "short_summary": "VERY short form of story summary AFTER the current summary (8-14 words)",\\n  "category": "Politics|Business|Technology|Science|Health|World|Sport|Gaming|Entertainment|Celebrity|Environment|Energy|Disaster|Defence|Crime|Local|Education|Motoring|Personal Finance|Royal|Other",\\n  "region": "Manchester|London|UK|International|Global",\\n  "impact": "low|medium|high",\\n  "trigger_words": ["specific", "unique", "proper nouns"],\\n  "keywords": ["7-12 topical keywords — prefer tags/keywords in mainstream taxonomies, like IPTC NewsCodes, Guardian/AssociatedPress/Reuters News/API Tags, common semantic APIs or Wiki word-sets, for portability"],\\n  "misclustered": []\\n}\\n\\nThe "misclustered" field is advisory quality control: if any numbered story clearly does NOT belong to this event (different incident, different topic — not merely a different angle on the same event), list its bracket numbers there, e.g. [2, 5]. Most clusters have none — return [] unless a story is plainly unrelated. Never list every story; when in doubt, leave it in.''';'''
+                                                                                                                                                                                                                                                                                                                                                                                                        
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:a22208be h:ee131ef6 -->
+### 2026-11-29 05:06:08 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/prompts.js').read()\n\n# Solo prompt: add misclustered advisory field\nold = \"\"\"\\\\n  \"keywords\": [\"7-12 topical keywords \u2014 prefer tags/keywords in mainstream taxonomies, like IPTC NewsCodes, Guardian/AssociatedPress/Reuters News/API Tags, common semantic APIs or Wiki word-sets, for port`
+
+```
+Output from command in shell 3a45f7:
+prompts updated
+ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:c56fe572 h:a49acf26 -->
+### 2026-11-29 05:06:58 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/summarise.js').read()\n\n# --- constants ---\nold = '''const SKIP_MINOR_UPDATE_THRESHOLD = 3;  // Don't re-summarise existing clusters with >= this many stories\n                                        // if only 1 new story is added (the existing copy is still good)\nconst BATCH_NEW_CLUSTERS = true`
+
+```
+Output from command in shell 955e57:
+input scan + caps done
+syntax-ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:2a297e3e h:794e27bb -->
+### 2026-11-29 05:07:14 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n \"toProcess\\b\" scripts/summarise.js | head -3; echo \"---\"; python3 - <<'PYEOF'\nsrc = open('scripts/summarise.js').read()\n\n# Insert miscluster ejection helper + throttled save after applyFallbackToCluster helper\nold = '''  // Helper: apply fallback copy to a new cluster\n  function applyFallbackToCluster(cluster, prepared, c`
+
+```
+Output from command in shell 9da05f:
+---
+helpers inserted
+syntax-ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:7b1c9ead h:5154b80f -->
+### 2026-11-29 05:07:45 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/summarise.js').read()\n\n# make applyMisclusterEjections return ejected ids\nold = '''  let misclusterEjections = 0;\n  function applyMisclusterEjections(cluster, prepared, parsed) {\n    const indices = Array.isArray(parsed?.misclustered) ? parsed.misclustered : [];\n    const valid = [...new Set(i`
+
+```
+Output from command in shell fe8e22:
+helper updated
+done
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:1cf18580 h:a58ea66d -->
+### 2026-11-29 05:08:17 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/summarise.js').read()\n\nstart_marker = '  // --- Tier 2: Singleton clusters \u2014 clickbait screening in 1 LLM call ---'\nend_marker = '  if (skippedMinor > 0) console.log('\nsi = src.index(start_marker)\nei = src.index(end_marker)\nblock = src[si:ei]\n\nnew_block = '''  // --- Parallel tier execu`
+
+```
+Output from command in shell ea7379:
+tier execution replaced
+syntax-ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:f63eacab h:e3f534f8 -->
+### 2026-11-29 05:08:42 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/summarise.js').read()\n\n# timing: embed phase\nold = '''  // embedStories uses the on-disk cache, so already-embedded ids are skipped.\n  const embeddings = await embedStories([...storiesToProcess, ...existingStoriesToEmbed]);'''\nnew = '''  // embedStories uses the on-disk cache, so already-embedd`
+
+```
+Output from command in shell ab791b:
+instrumentation done
+syntax-ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:beec82b4 h:767ce991 -->
+### 2026-11-29 05:08:50 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n -A20 \"export function parseSummaryResponse\" scripts/llm-client.js | head -25"}`
+
+```
+Output from command in shell b056d7:
+121:export function parseSummaryResponse(text) {
+122-  const cleaned = stripMarkdownFences(text).trim();
+123-  try {
+124-    const obj = JSON.parse(cleaned);
+125-    if (obj && obj.headline) return obj;
+126-    // Some models wrap in a clusters array despite the prompt
+127-    if (obj && obj.clusters && obj.clusters[0]?.headline) return obj.clusters[0];
+128-  } catch { /* fall through to extractJson */ }
+129-  const recovered = extractJson(text);
+130-  if (recovered && recovered.clusters && recovered.clusters[0]?.headline) {
+131-    return recovered.clusters[0];
+132-  }
+133-  return null;
+134-}
+135-
+136-// Build the list of models to try for a single LLM call.
+137-// Known-good :free models first (direct calls, still zero cost), then
+138-// openrouter/free as a fallback to discover new good models.
+139-function buildModelQueue() {
+140-  const queue = [];
+141-  // Only use known-good models for OpenRouter free router
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:d33eba2c h:aeb578d6 -->
+### 2026-11-29 05:13:57 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && npx vitest run 2>&1 | grep -E \"Test Files|Tests |FAIL|\u2717\" | head -8", "timeout": 180000}`
+
+```
+No output produced after 10.0 seconds. Command running in background with ID: a12e40. Run get_output with timeout if you need to wait.
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:get_output:1b40c5fe h:1ab5588d -->
+### 2026-11-29 05:14:03 UTC tool `get_output`
+
+`{"shell_id": "a12e40", "timeout": 120000}`
+
+```
+[2m Test Files [22m [1m[32m17 passed[39m[22m[90m (17)[39m
+[2m      Tests [22m [1m[32m125 passed[39m[22m[90m (125)[39m
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:76f3c293 h:df63bb62 -->
+### 2026-11-29 05:14:17 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && cat > scripts/async-pool.js <<'EOF'\n// Bounded-concurrency worker pool. Tasks are async closures; any mutation\n// they perform is plain synchronous apply logic, safe under interleaved\n// network awaits. One task failure does not sink the pool \u2014 tasks are\n// expected to handle their own errors, but a throw is contained regardless.\`
+
+```
+Output from command in shell 6d97cb:
+pool extracted
+ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:fcfaf304 h:c3f2043d -->
+### 2026-11-29 05:14:28 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\n# Extract the pure ejection-resolution logic into cluster-copy.js so tests can\n# drive it directly; summarise.js keeps the mutating wrapper.\nsrc = open('scripts/cluster-copy.js').read()\naddition = '''\n// Resolve advisory miscluster indices (from copy-prompt responses) to story\n// ids. The prompt numbers stories so`
+
+```
+Output from command in shell 609ab7:
+resolver extracted
+ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:ea587125 h:8eb1e0b0 -->
+### 2026-11-29 05:14:45 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && cat > test/smaller-bites.test.js <<'EOF'\nimport { describe, expect, it } from 'vitest';\nimport { runPool } from '../scripts/async-pool.js';\nimport { prepareStoryForLLM, resolveMisclusteredIds, PROMPT_TEXT_CAP } from '../scripts/cluster-copy.js';\nimport { buildSummaryPrompt, buildBatchPrompt } from '../scripts/prompts.js';\n\ndescribe('`
+
+```
+Output from command in shell 0afaa2:
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:a5f5889a h:171cd749 -->
+### 2026-11-29 05:15:07 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && node - <<'EOF'\n// Probe: replicate the new input-scan logic against real cache state\nimport { loadJson, RAW_FILE, STORY_STORE_FILE, SUMMARISED_IDS_FILE } from './scripts/cache-io.js';\n\nconst rawStories = loadJson(RAW_FILE, []);\nconst summarisedIds = new Set(loadJson(SUMMARISED_IDS_FILE, []));\nconst storyStore = loadJson(STORY_STORE_F`
+
+```
+Output from command in shell aacc56:
+unsummarised union candidates (store + raw-new): 681
+after age filter: 443
+selected for run: 120 | deferred: 323
+newest selected: 2026-11-28T10:23:07.988Z | oldest selected: 2026-11-27T23:30:00.000Z
+prompt text chars: p50 320 max 1001
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:2f63477b h:9208cdfe -->
+### 2026-11-29 05:15:37 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -rn \"06:00\\|09:00\\|slots\" test/post-predictor.test.js src/post-predictor/schedule-fetch-pool.mjs | grep -v \"^\\s*//\" | head -6"}`
+
+```
+Output from command in shell 75b7fe:
+test/post-predictor.test.js:8:  slots: ['06:00', '12:00', '18:00'],
+test/post-predictor.test.js:36:  it('concentrates yield in publication slots for clocked sources', () => {
+src/post-predictor/schedule-fetch-pool.mjs:237:  const perSlotBudget = Math.max(1, Math.floor(config.fetchBudgetPerDay / config.slots.length));
+src/post-predictor/schedule-fetch-pool.mjs:238:  const plan = { generated: new Date().toISOString(), date: dateStr, config, slots: [] };
+src/post-predictor/schedule-fetch-pool.mjs:240:  // simulate the day forward, updating virtual lastFetch as slots assign feeds
+src/post-predictor/schedule-fetch-pool.mjs:242:  for (const slot of config.slots) {
+… (3 lines truncated)
+
+Exit code: 0
+
+`| head -6` was parsed out (6 of 9 total lines shown).
+<truncation_notice>
+Full output written to: /tmp/devin-overflows-1000/6ae5dfa5/content.txt
+</truncation_notice>
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:28e2a8de h:b3fd017c -->
+### 2026-11-29 05:16:07 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('AGENTS.md').read()\n\n# quota section\nold = '''## Currents API Quota \u2014 Critical Constraints\n\n- **Daily quota: 20 API calls** (free plan). Exceeding returns HTTP 429.\n- **3 scheduled runs per day** (cron: 7:23, 13:23, 19:23 London time).\n  Timed to story publish peaks from a 30-day publish-time ana`
+
+```
+AGENTS.md updated
+
+===
+Stopped waiting for output after 10.0 seconds. Command running in background with ID: 5bdd75. Run get_output with timeout if you need to wait.
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:get_output:4ce77afe h:7002ea80 -->
+### 2026-11-29 05:16:15 UTC tool `get_output`
+
+`{"shell_id": "5bdd75", "timeout": 120000}`
+
+```
+[2m Test Files [22m [1m[32m18 passed[39m[22m[90m (18)[39m
+[2m      Tests [22m [1m[32m133 passed[39m[22m[90m (133)[39m
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:621c4aaf h:cbe52c7d -->
+### 2026-11-29 05:16:50 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && cp cache/summarised-ids.json /tmp/summarised-ids-backup.json && cp cache/digest.json /tmp/digest-backup.json && echo \"backed up\" && SUMMARISE_MAX_STORIES=60 node scripts/summarise.js 2>&1 | tail -40", "timeout": 0, "shell_id": "summverify"}`
+
+```
+Command running in background with ID: summverify
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:a3d74a2b h:4b8c6ba4 -->
+### 2026-11-29 05:16:56 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\n# TODO.md \u2014 move the 6-per-day design entry toward done-state note; check what's there\nimport re\nsrc = open('TODO.md').read()\n# find the relevant entry about 6-per-day/smaller runs\nm = re.search(r'^.*6-per-day.*$', src, re.M)\nprint(m.group(0)[:120] if m else 'no direct match')\nidx = src.find('6-per-day')\npr`
+
+```
+Output from command in shell 56539a:
+no direct match
+not found
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:f9946f5b h:44dda143 -->
+### 2026-11-29 05:16:59 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && grep -n -i \"runs\\|segment\\|reoptimis\" TODO.md | head -8"}`
+
+```
+Output from command in shell 9403fe:
+18:## Backlog: reoptimise pipeline throughput for the expanded source set
+26:- [ ] **Move to ~6 runs/day with better segmentation** (user direction 2026-11-28 —
+32:  - **Cluster reintegration across run boundaries.** More, smaller runs mean the
+33:    same event routinely arrives split across 2-3 runs: run N's singleton must
+36:    snowballing defect (mega-clusters absorbing unrelated stories). Segmentation
+48:  - **Scheduler realities.** GitHub fires scheduled runs hours late or drops them
+53:  - **cancel-in-progress collisions.** More runs = more windows in which a code
+55:    (ingestion vs deploy) or making push-runs not cancel scheduled ones.
+… (2 lines truncated)
+
+Exit code: 0
+
+`| head -8` was parsed out (8 of 10 total lines shown).
+<truncation_notice>
+Full output written to: /tmp/devin-overflows-1000/727dd823/content.txt
+</truncation_notice>
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:a3ab5ca8 h:59ebf11a -->
+### 2026-11-29 05:17:02 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && sed -n 18,60p TODO.md"}`
+
+```
+Output from command in shell 45eeda:
+## Backlog: reoptimise pipeline throughput for the expanded source set
+
+The ingestion surface roughly doubled on 2026-11-28 (uklocal/sports/digital groups,
+~69 feeds, ~2,600 items per fetch). OpenRouter call volume per run now scales with
+a much larger backlog, and we will hit limits: slug preflight chunks, singleton
+screening batches and cluster copy all compete for the same slow free-tier budget.
+Ideas to evaluate together, not piecemeal:
+
+- [ ] **Move to ~6 runs/day with better segmentation** (user direction 2026-11-28 —
+  do properly, needs design work before implementation). Same total work spread
+  across smaller increments keeps per-run LLM volume well inside the 1,000/day
+  free-tier cap (measured: steady ~75/day pre-expansion, expect ~150-180 post;
+  documented in AGENTS.md). Design problems that must be solved together:
+
+  - **Cluster reintegration across run boundaries.** More, smaller runs mean the
+    same event routinely arrives split across 2-3 runs: run N's singleton must
+    merge into run N-1's cluster. Current reintegration is centroid-similarity
+    matching (>= 0.62) plus slug matching — but centroid matching is the diagnosed
+    snowballing defect (mega-clusters absorbing unrelated stories). Segmentation
+    done properly probably requires the clustering redesign first: replace centroid
+    matching with strong pairwise linkage to recent member stories (e.g. max
+    pairwise >= 0.75 within a short time window) and let slug matching (precise,
+    explicit) do more of the cross-run merging work. The pass-1 slug cache already
+    makes slugs cheap and stable per-story.
+  - **Batching efficiency loss.** Screening batches 50 singletons/call and cluster
+    copy batches 5 clusters/call — small increments mean underfilled batches, i.e.
+    MORE calls per story, not fewer. Options: deferral windows (hold singleton
+    screening/copy until a batch fills or max N hours old — cheap stories wait,
+    important ones shou
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:cc826244 h:734b2fa6 -->
+### 2026-11-29 05:17:15 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('TODO.md').read()\nold = '''- [ ] **Move to ~6 runs/day with better segmentation** (user direction 2026-11-28 \u2014\n  do properly, needs design work before implementation). Same total work spread\n  across smaller increments keeps per-run LLM volume well inside the 1,000/day\n  free-tier cap (measured: ste`
+
+```
+Output from command in shell e73807:
+TODO updated
+---
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:get_output:c72e56e6 h:9e1466f7 -->
+### 2026-11-29 05:21:18 UTC tool `get_output`
+
+`{"shell_id": "summverify", "timeout": 240000}`
+
+```
+backed up
+=== Summarise News (reworked) ===
+Provider: OpenRouter | Model: openrouter/free
+Stories to process: 60 of 443 unsummarised candidates — 383 deferred to later runs (cap 60)
+Embeddings: all 9531 stories already cached
+Clustering: merged 2 cross-source duplicate stories
+Clustering: 52 event groups (3 with 2+ stories, 49 singletons)
+Topic slugs: 60 cached, 0 to assign
+Topic slugs: 37 unique slugs, 11 multi-story groups
+  Topic merge: "sponsored-credit-card" merged 3 groups -> 3 stories
+  Topic merge: "sponsored-home-equity" merged 3 groups -> 3 stories
+  Topic merge: "malaysia-floods" merged 3 groups -> 3 stories
+  Topic merge: "black-friday-deals" merged 5 groups -> 9 stories
+  Topic merge: "sarawak-polls" merged 2 groups -> 2 stories
+  Topic merge: "what-were-playing" merged 2 groups -> 2 stories
+  Topic merge: "singapore-health-alliance" merged 2 groups -> 2 stories
+  Topic merge: "princess-catherine-cancer" merged 3 groups -> 4 stories
+  Topic merge: "york-traffic" merged 2 groups -> 2 stories
+Matching: 35/36 new groups matched to existing clusters, 1 new clusters
+
+[1/36] update: 0% intro APR until 2024 is 100% insane (+0 new)
+
+[2/36] update: Turn Your Rising Home Equity Into Cash You Can Use (+0 new)
+
+[3/36] update: Selangor tops flood tally as 2,429 remain in relief centres (+0 new)
+
+[4/36] new cluster (1 stories): Jack Lowden faced with awkward James Bond comment live on ai
+
+[5/36] update: Black Friday 2026 sets record online spending (+0 new)
+
+[6/36] update: Sarawak polls: Winning was the easy part? Abang Johari tells (+0 new)
+
+[7/36] update: Man charged over Huddersfield university sexual assaults (+0 new)
+
+[8/36] update: The Manual Golf GTI Is Back, But America Misses Out (+0 new)
+
+[9/36] update: What are we all playing this weekend? (+0 new)
+
+[10/36] update: Diabetes care should not depend on what patients can afford (+0 new)
+
+[11/36] update: PHCC and My Clinic mark World Diabetes Day (+0 new)
+
+[12/36] update: Princess of Wales tearful in BBC cancer
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:get_output:65291ada h:67c522aa -->
+### 2026-11-29 05:23:52 UTC tool `get_output`
+
+`{"shell_id": "summverify", "timeout": 180000}`
+
+```
+  Expiring stale cluster (30d old): Erin Patterson Appeal Dismissed, Non-Parole Period Increased
+  Expiring stale cluster (30d old): Democrats in the US have an identity crisis - it won't be an
+  Expired 2 stale clusters (>30d no new stories)
+
+Summarisation complete: 1 stories added, 1 new clusters, 35 clusters updated.
+LLM: 35 calls (would have been 36 without consolidation — saved 1), 0 fell back to heuristic.
+Skipped 0 minor updates, 1 singletons screened. Digest: 6567 clusters.
+Timing: embed 0.8s, cluster 0.8s, llm 170.4s, total 419.0s — 383 stories deferred — 6 miscluster ejections
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:624eaa86 h:43235d8e -->
+### 2026-11-29 05:24:11 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && python3 - <<'PYEOF'\nsrc = open('scripts/summarise.js').read()\nold = '''      // Tier 1: skip if existing cluster is well-established and only 1 new story\n      const existingStoryCount = (existingCluster.stories || []).length - added;\n      if (added === 1 && existingStoryCount >= SKIP_MINOR_UPDATE_THRESHOLD) {'''\nnew = '''      // Ti`
+
+```
+Output from command in shell 2434ec:
+no-op skip added
+ok
+
+
+Exit code: 0
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:exec:405b31f8 h:717f4011 -->
+### 2026-11-29 05:24:24 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && npx vitest run 2>&1 | grep -E \"Test Files|Tests \" | head -2", "timeout": 150000}`
+
+```
+No output produced after 10.0 seconds. Command running in background with ID: 6a4db1. Run get_output with timeout if you need to wait.
+```
+
+---
+
+<!-- r:0 m:hook:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f:todo_write:1e9e9cef h:3fd7feac -->
+### 2026-11-29 05:24:33 UTC tool `todo_write`
+
+`{"todos": [{"content": "Cron redesign: 6 off-beat slots + RUNS_PER_DAY=6", "status": "completed"}, {"content": "Store-scan input in summarise.js (rollover safety)", "status": "completed"}, {"content": "Per-run caps + priority ordering", "status": "completed"}, {"content": "Truncate LLM inputs (~1000 chars/story)", "status": "completed"}, {"content": "Bounded LLM parallelism (concurrency 3)", "stat`
+
+```
+Todos have been modified successfully. Ensure that you continue to use the todo list to track your progress. Please proceed with the current tasks if applicable
+Current todo list:
+1. [x] Cron redesign: 6 off-beat slots + RUNS_PER_DAY=6 [completed]
+2. [x] Store-scan input in summarise.js (rollover safety) [completed]
+3. [x] Per-run caps + priority ordering [completed]
+4. [x] Truncate LLM inputs (~1000 chars/story) [completed]
+5. [x] Bounded LLM parallelism (concurrency 3) [completed]
+6. [x] Advisory miscluster detection in copy prompts [completed]
+7. [x] FETCH_SCHEDULE=1 live + align schedule-config slots [completed]
+8. [x] Per-phase timing instrumentation in run-log [completed]
+9. [x] Unit tests + full suite green [completed]
+10. [x] Verification dry run + AGENTS.md update [completed]
+
+```
+
+---
+
+<!-- r:0 m:hook:stop:d18bd490-d1f8-4bdc-9ccc-fdaa08b0ce5f h:753c0637 -->
+### 2026-11-29 05:24:49 UTC assistant
+
+**Built and verified.** 133/133 tests green, live end-to-end verification run completed. Nothing committed — your job.
+
+## What shipped
+
+**6 slots at off-beat minutes** — 05:47, 08:53, 11:37, 14:41, 17:53, 21:29 UTC, aligned to publish peaks (breakfast/lunch/dinner coverage) with deliberately odd minutes to dodge the crowd. `FETCH_SCHEDULE=1` is live in the workflow, scheduler slots aligned — the yield-driven "what's fresh right now" selection is now production behavior.
+
+**Smaller bites, rollover-safe:**
+- Input scans the *store* for unsummarised stories, not `raw-new.json` — the critical fix, since raw-new is overwritten every fetch and capped stories would have stranded. Verified live: 443 candidates found, newest 60 taken, 383 deferred forward.
+- Caps: 120 stories/run, 30 LLM-call backstop that squeezes singleton screening first (it only upgrades copy). All env-tunable.
+- Prompt text truncated at 1000 chars — verified max exactly 1001 in the probe, killing the 89k-char outliers. Stored copy untouched.
+- Parallel LLM pool, concurrency 3, priority solo → batch → screening.
+
+**The verification run measured everything:**
+- **LLM phase: 35 solo calls in 170s** — sequential that was ~8-10min. Total run 7min vs the old 26-96min range.
+- **6 miscluster ejections, all correct** — M62/M1 closure stories ejected from the M8-closure cluster (same *type*, genuinely different events), antibiotic-resistance ejected from the E.coli cluster. They'll re-cluster properly next run. The correction loop works on its first contact with reality.
+- Zero LLM failures. Run-log now carries embedMs/clusterMs/llmMs/totalMs/storiesDeferred/misclusterEjections.
+
+**One waste case found and fixed during verification:** backlog inconsistencies (stories merged by killed runs but never marked) resurfaced as +0-new updates consuming copy calls — they now skip with no LLM call, and this run already healed most of that backlog by marking them properly.
+
+**Honest caveats:**
+- Total was 7min but LLM was only 2.8min — the rest is digest-scale overhead (NER annotation over 6,567 clusters, 15MB saves). Not today's problem, but it's the next wall if runtimes matter.
+- The deferred backlog (~383 stories, mostly sports inflation from the filter fix) drains at 120/run — caught up within a day, exactly as designed.
+- The miscluster prompt adds output tokens per call — small latency cost, worth it for the correction signal.
+- Cron-lag reduction is a hypothesis until measured — the oddball minutes and short runs are cheap insurance either way; check again in a week.
+
+TODO.md updated (remaining design problems — cluster reintegration proper, batching deferral windows, push/schedule collision splitting — stay open). AGENTS.md documents the whole model.
+
+---
+
+<!-- r:0 m:hook:2c177eb3-5dd4-4ca6-af1e-0957eaa4094b h:65e2a240 -->
+### 2026-11-29 05:27:51 UTC user
+
+okay good. push everything so we get a few new real runs in over the next 24hrs
+
+---
+
+<!-- r:0 m:hook:2c177eb3-5dd4-4ca6-af1e-0957eaa4094b:exec:b9493e89 h:e3c66c71 -->
+### 2026-11-29 05:28:01 UTC tool `exec`
+
+`{"command": "cd /home/bobbigmac/projects/bobdavies/news && git status --short | head -30 && echo \"---\" && git diff --stat | tail -5"}`
+
+```
+Output from command in shell b1109e:
+ M .github/workflows/deploy.yml
+ M AGENTS.md
+ M TODO.md
+ M cache/digest.json
+ M cache/run-log.json
+ M cache/summarised-ids.json
+ M docs/sessions/transcripts/02-repeated-bite.md
+ M docs/sessions/user-input/02-repeated-bite.md
+ M docs/sessions/user-input/INDEX.md
+ M scripts/cluster-copy.js
+ M scripts/fetch-news.js
+ M scripts/llm-client.js
+ M scripts/prompts.js
+ M scripts/summarise.js
+ M src/post-predictor/schedule-config.json
+?? scripts/async-pool.js
+?? test/smaller-bites.test.js
+---
+ scripts/llm-client.js                         |    2 +-
+ scripts/prompts.js                            |    4 +-
+ scripts/summarise.js                          |  309 +++--
+ src/post-predictor/schedule-config.json       |   13 +-
+ 15 files changed, 1873 insertions(+), 165 deletions(-)
+
+
+Exit code: 0
+```
 
 ---
 

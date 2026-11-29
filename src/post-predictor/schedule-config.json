@@ -1,10 +1,17 @@
 {
-  "slots": ["06:00", "09:00", "12:00", "15:00", "18:00", "21:00"],
+  "slots": [
+    "05:47",
+    "08:53",
+    "11:37",
+    "14:41",
+    "17:53",
+    "21:29"
+  ],
   "fetchBudgetPerDay": 150,
   "minChecksPerDay": 1,
   "coScanBonus": 0.35,
   "bigEventBonus": 0.8,
   "affinityTopPartners": 5,
   "bigEventActiveLookbackHours": 36,
-  "notes": "slots are UTC run times; fetchBudgetPerDay is total feed-fetches across all slots; minChecksPerDay is the hard floor — every feed is force-selected as it approaches 24h unfetched."
+  "notes": "slots are UTC run times aligned to the 6 workflow crons; fetchBudgetPerDay is total feed-fetches across all slots; minChecksPerDay is the hard floor \u2014 every feed is force-selected as it approaches 24h unfetched. Selection is elapsed-time x expected-yield: 'what is probably fresh RIGHT NOW', robust to GitHub starting runs hours late."
 }

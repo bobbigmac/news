@@ -36,12 +36,14 @@ lookup, and read-state consistently only if both sides agree.
 ## Currents API Quota — Critical Constraints
 
 - **Daily quota: 20 API calls** (free plan). Exceeding returns HTTP 429.
-- **3 scheduled runs per day** (cron: 7:23, 13:23, 19:23 London time).
-  Timed to story publish peaks from a 30-day publish-time analysis: 08:00 is the
-  busiest hour, with a secondary plateau 14:00-17:00 and a dead zone 03:00-05:00.
+- **6 scheduled runs per day** (crons: 05:47, 08:53, 11:37, 14:41, 17:53, 21:29 UTC).
+  "Smaller bites, more often" — see the capped-runs section below. Timed to story
+  publish peaks: 08:00 is the busiest hour, secondary plateau 14:00-17:00, dead
+  zone 03:00-05:00. Minutes are deliberately odd to dodge other repos' crons.
 - **2 fixed calls per run**: `latest-news?language=en` (general) + `latest-news?language=en&country=gb` (GB).
-- **2 plugin calls per run**: 1 call per plugin, 1 keyword per call.
-- **Total: 4 calls/run × 3 runs = 12/day** — safely under 20.
+- **Plugin calls** share what remains after reserving fixed calls for later runs
+  (run-state budgeting computes this dynamically).
+- **Total: 2 fixed × 6 runs = 12/day** + up to 8 plugin calls — at the 20 limit.
 
 ### Plugin Search Design (DO NOT CHANGE WITHOUT EXPLICIT APPROVAL)
 
@@ -248,6 +250,34 @@ The pipeline has three stages: **ingest** (fetch-news.js), **comprehend** (summa
 the LLM to write editorial copy per cluster — it never asks the LLM to decide which stories
 belong together. This fixed the old problem where 86% of clusters were single-story because
 the free LLM failed constantly and the fallback fragmented everything.
+
+### Capped, parallel, fast runs ("smaller bites, more often", added 2026-11-29)
+
+Ingestion runs 6×/day and each run is bounded so it finishes fast — GitHub
+deprioritises hour-long runs (measured median cron lag 4.6h, the morning slot
+effectively never fired), and the repo is public so minutes are free. Design:
+
+- **Input scan reads the STORE, not raw-new.json** — raw-new is overwritten
+  every fetch, so capped/deferred stories would strand. Store scan makes
+  rollover natural: anything unsummarised within INPUT_MAX_AGE_DAYS (10d) is a
+  candidate, newest-first.
+- **`SUMMARISE_MAX_STORIES`** (default 120): per-run story cap, newest-first.
+  Deferred stories roll forward — capacity 720/day vs intake ~400-500.
+- **`SUMMARISE_MAX_LLM_CALLS`** (default 30): backstop. Core copy (solo+batch)
+  always runs; singleton screening chunks fill remaining budget — screening
+  only upgrades copy, so squeezing it first is correct.
+- **`LLM_CONCURRENCY`** (default 3): worker-pool over all LLM units (scripts/
+  async-pool.js), priority ordered solo → batch → screening. Inside the
+  20/min cap even with retries; the biggest wall-clock lever.
+- **Prompt text truncated** at 1000 chars/story (PROMPT_TEXT_CAP in
+  cluster-copy.js) — prompt size drives response latency; the corpus tail
+  ran to 89k chars. Stored copy is never truncated, only prompt input.
+- **Advisory miscluster ejection**: copy prompts invite `misclustered: [ids]`;
+  flagged stories are pulled from the cluster and re-cluster next run (never
+  marked summarised). Tolerant parsing, never empties a cluster. This is the
+  cheap correction loop — full cluster-graph redesign stays in TODO.
+- run-log entries carry per-phase timings (embedMs, clusterMs, llmMs, totalMs)
+  plus storiesDeferred and misclusterEjections for monitoring.
 
 **Comprehend flow** (summarise.js):
 1. Load new stories from `raw-new.json`, filter out already-summarised ids.

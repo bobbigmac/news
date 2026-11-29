@@ -23,11 +23,10 @@ a much larger backlog, and we will hit limits: slug preflight chunks, singleton
 screening batches and cluster copy all compete for the same slow free-tier budget.
 Ideas to evaluate together, not piecemeal:
 
-- [ ] **Move to ~6 runs/day with better segmentation** (user direction 2026-11-28 —
-  do properly, needs design work before implementation). Same total work spread
-  across smaller increments keeps per-run LLM volume well inside the 1,000/day
-  free-tier cap (measured: steady ~75/day pre-expansion, expect ~150-180 post;
-  documented in AGENTS.md). Design problems that must be solved together:
+- [~] **Move to ~6 runs/day with better segmentation** — IMPLEMENTED 2026-11-29
+  (6 off-beat crons, capped store-scan input with rollover, parallel LLM pool,
+  prompt truncation, advisory miscluster ejection — see AGENTS.md "smaller bites").
+  Remaining open design problems from the original analysis:
 
   - **Cluster reintegration across run boundaries.** More, smaller runs mean the
     same event routinely arrives split across 2-3 runs: run N's singleton must
@@ -45,11 +44,9 @@ Ideas to evaluate together, not piecemeal:
     screening/copy until a batch fills or max N hours old — cheap stories wait,
     important ones shouldn't), tiered urgency (multi-source events get copy now,
     singletons queue), or accept the cost inside the headroom.
-  - **Scheduler realities.** GitHub fires scheduled runs hours late or drops them
-    entirely — but 6 slots/day is statistically more resilient than 3 (missing one
-    of six hurts less). Time slots to publish peaks: 08:00 is the busiest hour,
-    14:00-17:00 a plateau, 03:00-05:00 dead — candidate grid something like
-    06/09/12/15/18/21 or 07/10/13/16/19/22.
+  - ~~**Scheduler realities.**~~ DONE: 6 slots at odd minutes (05:47/08:53/11:37/
+    14:41/17:53/21:29 UTC), aligned to publish peaks. Measure cron lag again after
+    a week — lighter runs should be deprioritised less.
   - **cancel-in-progress collisions.** More runs = more windows in which a code
     push kills an ingestion mid-flight. Consider splitting concurrency groups
     (ingestion vs deploy) or making push-runs not cancel scheduled ones.

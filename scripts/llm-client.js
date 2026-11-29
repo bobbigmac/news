@@ -7,7 +7,7 @@ import { loadJson, MODEL_REGISTRY_FILE, saveJson } from './cache-io.js';
 export const MAX_RETRIES = 5;
 export const BASE_DELAY_MS = 5000;
 export const MAX_DELAY_MS = 60000;
-export const INTER_CALL_DELAY_MS = 2000; // pause between LLM calls to avoid rate limiting
+export const INTER_CALL_DELAY_MS = 500; // small stagger between LLM calls — concurrency pool does the heavy lifting, this just decorrelates starts
 
 // --- Model registry ---
 // When openrouter/free gives us a good :free model, we remember it. On

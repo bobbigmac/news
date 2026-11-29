@@ -27,6 +27,7 @@ import {
   stripMarkdownFences,
 } from './llm-client.js';
 import { assignTopicSlugs, mergeGroupsBySlug } from './topic-slugs.js';
+import { runPool } from './async-pool.js';
 import {
   annotateLifecycle,
   fallbackClusterCopy,
@@ -35,6 +36,7 @@ import {
   mergeIntoCluster,
   normaliseCategory,
   prepareStoryForLLM,
+  resolveMisclusteredIds,
 } from './cluster-copy.js';
 
 // --- LLM call consolidation ---
@@ -48,6 +50,17 @@ const BATCH_NEW_CLUSTERS = true;        // Batch small new clusters into one LLM
 const BATCH_SIZE = 5;                   // Max clusters per batch LLM call
 const BATCH_MAX_STORIES = 2;            // Only batch clusters with <= this many stories
 
+// --- Smaller bites, more often ---
+// Runs are capped and fast by design: 6 slots/day, each doing bounded work.
+// Anything deferred rolls forward to the next run because the input scan reads
+// the persistent store, not raw-new.json (which is overwritten every fetch).
+const MAX_STORIES_PER_RUN = parseInt(process.env.SUMMARISE_MAX_STORIES || '120', 10);
+const MAX_LLM_CALLS = parseInt(process.env.SUMMARISE_MAX_LLM_CALLS || '30', 10);
+const LLM_CONCURRENCY = parseInt(process.env.LLM_CONCURRENCY || '3', 10);
+const INPUT_MAX_AGE_DAYS = 10;          // ancient never-summarised stragglers aren't worth budget
+
+
+
 async function main() {
   console.log('=== Summarise News (reworked) ===');
   console.log(`Provider: ${PROVIDER.name} | Model: ${MODEL}`);
@@ -57,10 +70,26 @@ async function main() {
   const summarisedIds = new Set(loadJson(SUMMARISED_IDS_FILE, []));
   const storyStore = loadJson(STORY_STORE_FILE, { stories: {} });
 
-  // Dedupe: only process stories not yet summarised.
-  const toProcess = rawStories.filter(s => !summarisedIds.has(s.id));
+  // Input: scan the STORE for unsummarised stories, newest-first — not just
+  // raw-new.json. raw-new is overwritten on every fetch, so anything the cap
+  // defers would be stranded forever if it were the only input. The store
+  // persists ~30 days, so deferred work rolls forward to the next run.
+  const byId = new Map();
+  for (const s of Object.values(storyStore.stories || {})) {
+    if (s && s.id && !summarisedIds.has(s.id)) byId.set(s.id, s);
+  }
+  for (const s of rawStories) {
+    if (s && s.id && !summarisedIds.has(s.id) && !byId.has(s.id)) byId.set(s.id, s);
+  }
+  const inputAgeCutoff = Date.now() - INPUT_MAX_AGE_DAYS * 86400000;
+  const candidates = [...byId.values()]
+    .filter(s => {
+      const t = Date.parse(s.published || s.firstSeen || 0);
+      return !t || t >= inputAgeCutoff;
+    })
+    .sort((a, b) => (Date.parse(b.published || 0) || 0) - (Date.parse(a.published || 0) || 0));
 
-  if (!toProcess.length) {
+  if (!candidates.length) {
     console.log('No new stories to summarise. Refreshing metadata only.');
     computeClusterTags(digest);
     annotateClusters(digest);
@@ -73,10 +102,12 @@ async function main() {
     return;
   }
 
-  // Every fetched story is a pipeline input. Do not silently discard short or
-  // thin items here; bad source extraction should be visible in output/logs.
-  const storiesToProcess = toProcess;
-  console.log(`Stories to process: ${storiesToProcess.length} (skipped ${rawStories.length - toProcess.length} already summarised)`);
+  // Cap the run's work, newest-first. Deferred stories stay unsummarised and
+  // roll forward — they are not discarded, just postponed a few hours.
+  const storiesToProcess = candidates.slice(0, MAX_STORIES_PER_RUN);
+  const storiesDeferred = candidates.length - storiesToProcess.length;
+  console.log(`Stories to process: ${storiesToProcess.length} of ${candidates.length} unsummarised candidates` +
+    (storiesDeferred ? ` — ${storiesDeferred} deferred to later runs (cap ${MAX_STORIES_PER_RUN})` : ''));
 
   // --- Embed ---
   // We need embeddings for: new stories, AND any existing-cluster stories not
@@ -88,7 +119,11 @@ async function main() {
     .map(id => store[id] || rawStories.find(r => r.id === id))
     .filter(Boolean);
   // embedStories uses the on-disk cache, so already-embedded ids are skipped.
+  const runStart = Date.now();
+  const embedStart = Date.now();
   const embeddings = await embedStories([...storiesToProcess, ...existingStoriesToEmbed]);
+  const embedMs = Date.now() - embedStart;
+  const clusterStart = Date.now();
 
   // --- Dedup + cluster new stories ---
   const dedupGroups = dedupStories(storiesToProcess, embeddings);
@@ -118,6 +153,7 @@ async function main() {
 
   // --- Match to existing clusters ---
   const assignments = matchToExisting(mergedGroups, digest.clusters, embeddings);
+  const clusterMs = Date.now() - clusterStart;
 
   // --- Summarise clusters (consolidated LLM calls) ---
   // Four tiers to minimise LLM calls:
@@ -155,6 +191,16 @@ async function main() {
       const newSlug = stories.find(s => s._topicSlug)?._topicSlug;
       if (newSlug && !existingCluster.topicSlug) existingCluster.topicSlug = newSlug;
 
+      // Tier 0: nothing actually added (already-merged backlog inconsistencies
+      // resurfacing via the store scan) — no new information, no copy rewrite.
+      // Marking summarised heals the inconsistency so this doesn't recur.
+      if (added === 0) {
+        skippedMinor++;
+        console.log(`\n[${i + 1}/${assignments.length}] skip no-op: ${existingCluster.headline?.slice(0, 60)} (stories already in cluster)`);
+        existingCluster.updated = new Date().toISOString();
+        for (const s of prepared) summarisedIds.add(s.id);
+        continue;
+      }
       // Tier 1: skip if existing cluster is well-established and only 1 new story
       const existingStoryCount = (existingCluster.stories || []).length - added;
       if (added === 1 && existingStoryCount >= SKIP_MINOR_UPDATE_THRESHOLD) {
@@ -234,14 +280,51 @@ async function main() {
     cluster.impact = fb.impact;
   }
 
-  // --- Tier 2: Singleton clusters — clickbait screening in 1 LLM call ---
-  // Singletons don't need LLM summarisation (no cluster to summarise — just
-  // 1 story). We use the source headline + description as fallback copy.
-  // But first, screen all singleton headlines in ONE LLM call to flag
-  // clickbait/sensationalism and get clean replacements where needed.
+  // Advisory miscluster ejection. Copy prompts invite the LLM to flag stories
+  // that plainly don't belong in the cluster it just read. Ejected stories are
+  // removed from the cluster and un-marked so they re-cluster next run. The
+  // prompt numbers stories sorted by published desc (see storyLines) — mirror
+  // that ordering here. Never empties a cluster; tolerant of garbage input.
+  let misclusterEjections = 0;
+  function applyMisclusterEjections(cluster, prepared, parsed) {
+    const candidates = resolveMisclusteredIds(prepared, parsed, (cluster.stories || []).length);
+    const ejectedIds = new Set();
+    for (const id of candidates) {
+      const before = (cluster.stories || []).length;
+      cluster.stories = (cluster.stories || []).filter((s) => s.id !== id);
+      if ((cluster.stories || []).length < before) {
+        ejectedIds.add(id); // never marked summarised — re-clusters next run
+        misclusterEjections++;
+        const story = prepared.find((s) => s.id === id);
+        console.log(`  Miscluster ejection: "${(story?.originalTitle || '').slice(0, 55)}" — re-clusters next run`);
+      }
+    }
+    return ejectedIds;
+  }
+
+  // Throttled progress saves — parallel units complete faster than 15MB
+  // digest writes deserve; 5s granularity keeps failure resilience.
+  let lastProgressSave = 0;
+  function saveProgress(force = false) {
+    const now = Date.now();
+    if (!force && now - lastProgressSave < 5000) return;
+    lastProgressSave = now;
+    saveJson(SUMMARISED_IDS_FILE, [...summarisedIds]);
+    saveJson(DIGEST_FILE, digest);
+  }
+
+  // --- Parallel tier execution ---
+  // Priority order: solo (existing-cluster updates + large new clusters) first,
+  // then batch (small new clusters), then singleton screening — screening only
+  // upgrades copy, so it is the lowest priority and the first thing the LLM
+  // call cap squeezes. Core copy work always runs; the cap is a backstop that
+  // at steady state (input-capped) should almost never bind.
+  const cleanHeadlines = new Map(); // cluster.id -> clean headline
+  const llmCategories = new Map();  // cluster.id -> editorial category
+  const screeningTasks = [];
+
   if (singletonTier.length > 0) {
     singletonCount = singletonTier.length;
-    console.log(`\n=== Singleton screening: ${singletonTier.length} single-story clusters ===`);
 
     // Build the headlines list for the clickbait prompt. storyId is the stable
     // key — cluster ids are random per run, story ids are not.
@@ -265,8 +348,6 @@ async function main() {
     }
 
     // External screening results keyed by story id: { category, cleanHeadline? }.
-    // Covered singletons skip the LLM entirely; uncovered ones (new increments
-    // since the file was written) fall through to the LLM batches below.
     const externalScreening = loadJson('cache/singleton-screening.json', {});
     const externalByCluster = new Map();
     const uncovered = [];
@@ -278,90 +359,64 @@ async function main() {
     if (externalByCluster.size > 0) {
       console.log(`  External screening covers ${externalByCluster.size}/${headlines.length} singletons — LLM screens ${uncovered.length}`);
     }
-
-    // Call LLM to screen headlines (batched in chunks of 50 to stay within context)
-    const CLICKBAIT_BATCH = 50;
-    const cleanHeadlines = new Map(); // cluster.id -> clean headline
-    const llmCategories = new Map();  // cluster.id -> editorial category
-
-    // Pre-seed from external screening results (keyed by stable story id).
     for (const [clusterId, ext] of externalByCluster) {
       llmCategories.set(clusterId, ext.category);
       if (ext.cleanHeadline) cleanHeadlines.set(clusterId, ext.cleanHeadline);
     }
 
-    const totalChunks = Math.ceil(uncovered.length / CLICKBAIT_BATCH);
+    const CLICKBAIT_BATCH = 50;
+    const chunks = [];
     for (let bi = 0; bi < uncovered.length; bi += CLICKBAIT_BATCH) {
-      const chunk = uncovered.slice(bi, bi + CLICKBAIT_BATCH);
-      llmCalls++;
-      console.log(`  Screening chunk ${Math.floor(bi / CLICKBAIT_BATCH) + 1}/${totalChunks} (${chunk.length} headlines)`);
-      try {
-        const prompt = buildClickbaitPrompt(chunk);
-        const responseText = await callLLM(prompt);
-        const cleaned = stripMarkdownFences(responseText).trim();
-        const parsed = JSON.parse(cleaned);
-        const flagged = Array.isArray(parsed) ? parsed : (parsed.flagged || parsed.results || parsed.data || []);
-        if (Array.isArray(flagged)) {
-          for (const r of flagged) {
-            if (r.id && r.headline) {
-              cleanHeadlines.set(r.id, r.headline);
-              const original = headlines.find(h => h.id === r.id)?.headline;
-              console.log(`  Clickbait: "${original?.slice(0, 50)}" -> "${r.headline?.slice(0, 50)}"`);
+      chunks.push(uncovered.slice(bi, bi + CLICKBAIT_BATCH));
+    }
+    for (const chunk of chunks) {
+      screeningTasks.push(async () => {
+        llmCalls++;
+        await new Promise(r => setTimeout(r, INTER_CALL_DELAY_MS));
+        try {
+          const prompt = buildClickbaitPrompt(chunk);
+          const responseText = await callLLM(prompt);
+          const cleaned = stripMarkdownFences(responseText).trim();
+          const parsed = JSON.parse(cleaned);
+          const flagged = Array.isArray(parsed) ? parsed : (parsed.flagged || parsed.results || parsed.data || []);
+          if (Array.isArray(flagged)) {
+            for (const r of flagged) {
+              if (r.id && r.headline) {
+                cleanHeadlines.set(r.id, r.headline);
+                const original = headlines.find(h => h.id === r.id)?.headline;
+                console.log(`  Clickbait: "${original?.slice(0, 50)}" -> "${r.headline?.slice(0, 50)}"`);
+              }
             }
           }
-        }
-        const categories = parsed.categories || [];
-        if (Array.isArray(categories)) {
-          for (const r of categories) {
-            if (r.id && r.category) llmCategories.set(r.id, r.category);
+          const categories = parsed.categories || [];
+          if (Array.isArray(categories)) {
+            for (const r of categories) {
+              if (r.id && r.category) llmCategories.set(r.id, r.category);
+            }
           }
+        } catch (err) {
+          console.error(`  Clickbait screening failed: ${err.message}. Using source headlines as-is.`);
+          llmFailed++;
         }
-      } catch (err) {
-        console.error(`  Clickbait screening failed: ${err.message}. Using source headlines as-is.`);
-        llmFailed++;
-      }
-      if (bi + CLICKBAIT_BATCH < uncovered.length) await new Promise(r => setTimeout(r, INTER_CALL_DELAY_MS));
+      });
     }
-
-    // Apply fallback copy to all singletons, using clean headline where available.
-    // The screening call's editorial category replaces the ingest-time
-    // publisher/API metadata — it is the only comprehended judgement a
-    // singleton ever gets.
-    for (const s of singletonTier) {
-      const cleanHeadline = cleanHeadlines.get(s.cluster.id);
-      const editorialCategory = llmCategories.get(s.cluster.id);
-      if (editorialCategory) s.cluster.category = normaliseCategory(editorialCategory);
-      applyFallbackToCluster(s.cluster, s.prepared, cleanHeadline);
-      s.cluster.updated = new Date().toISOString();
-      for (const story of s.prepared) summarisedIds.add(story.id);
-    }
-    saveJson(SUMMARISED_IDS_FILE, [...summarisedIds]);
-    saveJson(DIGEST_FILE, digest);
-    console.log(`  Applied ${cleanHeadlines.size} clean headlines, ${llmCategories.size} editorial categories, ${singletonTier.length - cleanHeadlines.size} source headlines as-is`);
   }
 
-  // --- Tier 3: Batch small new clusters (2+ stories) ---
-  if (batchTier.length > 0) {
-    const batches = [];
-    for (let i = 0; i < batchTier.length; i += BATCH_SIZE) {
-      batches.push(batchTier.slice(i, i + BATCH_SIZE));
-    }
-    console.log(`\n=== Batch summarisation: ${batchTier.length} small clusters in ${batches.length} LLM call(s) ===`);
-
-    for (const batch of batches) {
+  // Batch tasks — one per BATCH_SIZE group of small new clusters
+  const batchTasks = [];
+  for (let i = 0; i < batchTier.length; i += BATCH_SIZE) {
+    const batch = batchTier.slice(i, i + BATCH_SIZE);
+    batchTasks.push(async () => {
       llmCalls++;
+      await new Promise(r => setTimeout(r, INTER_CALL_DELAY_MS));
       const batchClusters = batch.map(b => ({ id: b.cluster.id, stories: b.prepared }));
       try {
         const prompt = buildBatchPrompt(batchClusters);
         const responseText = await callLLM(prompt);
         const cleaned = stripMarkdownFences(responseText).trim();
         const parsed = JSON.parse(cleaned);
-        // The response is a JSON object with a "clusters" array (OpenRouter's
-        // json_object mode can't return a bare array). Also handle bare arrays
-        // for robustness in case the LLM ignores the wrapper.
         const results = Array.isArray(parsed) ? parsed : (parsed.clusters || parsed.data || parsed.results || []);
         if (Array.isArray(results) && results.length > 0) {
-          // Match responses to clusters by id
           const byId = new Map(results.map(p => [p.id, p]));
           for (const b of batch) {
             const result = byId.get(b.cluster.id);
@@ -369,6 +424,8 @@ async function main() {
               console.log(`  Batch: unparseable result for ${b.cluster.id} — using fallback`);
               llmFailed++;
               applyFallbackToCluster(b.cluster, b.prepared);
+            } else {
+              b.ejected = applyMisclusterEjections(b.cluster, b.prepared, result);
             }
           }
         } else {
@@ -381,46 +438,69 @@ async function main() {
         llmFailed++;
         for (const b of batch) applyFallbackToCluster(b.cluster, b.prepared);
       }
-
-      // Persist after each batch
       for (const b of batch) {
         b.cluster.updated = new Date().toISOString();
-        for (const s of b.prepared) summarisedIds.add(s.id);
+        for (const s of b.prepared) if (!b.ejected?.has(s.id)) summarisedIds.add(s.id);
       }
-      saveJson(SUMMARISED_IDS_FILE, [...summarisedIds]);
-      saveJson(DIGEST_FILE, digest);
-      if (batches.indexOf(batch) < batches.length - 1) await new Promise(r => setTimeout(r, INTER_CALL_DELAY_MS));
-    }
+      saveProgress();
+    });
   }
 
-  // --- Tier 4: Solo summarisation for significant updates and large new clusters ---
-  if (soloTier.length > 0) {
-    console.log(`\n=== Solo summarisation: ${soloTier.length} clusters (1 LLM call each) ===`);
-    for (let i = 0; i < soloTier.length; i++) {
-      const { prepared, existingCluster, cluster } = soloTier[i];
-      llmCalls++;
-      try {
-        const prompt = buildSummaryPrompt(prepared, existingCluster);
-        const responseText = await callLLM(prompt);
-        const parsed = parseSummaryResponse(responseText);
-        if (!applySummaryToCluster(cluster, parsed)) {
-          console.log(`  LLM returned unparseable JSON — using fallback copy`);
-          llmFailed++;
-          if (!existingCluster) applyFallbackToCluster(cluster, prepared);
-        }
-      } catch (err) {
-        console.error(`  LLM failed: ${err.message}. Using fallback copy.`);
+  // Solo tasks — existing-cluster updates and large new clusters
+  const soloTasks = soloTier.map(({ prepared, existingCluster, cluster }) => async () => {
+    llmCalls++;
+    await new Promise(r => setTimeout(r, INTER_CALL_DELAY_MS));
+    let ejected = new Set();
+    try {
+      const prompt = buildSummaryPrompt(prepared, existingCluster);
+      const responseText = await callLLM(prompt);
+      const parsed = parseSummaryResponse(responseText);
+      if (!applySummaryToCluster(cluster, parsed)) {
+        console.log(`  LLM returned unparseable JSON — using fallback copy`);
         llmFailed++;
         if (!existingCluster) applyFallbackToCluster(cluster, prepared);
+      } else {
+        ejected = applyMisclusterEjections(cluster, prepared, parsed);
       }
-
-      cluster.updated = new Date().toISOString();
-      for (const s of prepared) summarisedIds.add(s.id);
-      saveJson(SUMMARISED_IDS_FILE, [...summarisedIds]);
-      saveJson(DIGEST_FILE, digest);
-
-      if (i < soloTier.length - 1) await new Promise(r => setTimeout(r, INTER_CALL_DELAY_MS));
+    } catch (err) {
+      console.error(`  LLM failed: ${err.message}. Using fallback copy.`);
+      llmFailed++;
+      if (!existingCluster) applyFallbackToCluster(cluster, prepared);
     }
+    cluster.updated = new Date().toISOString();
+    for (const s of prepared) if (!ejected.has(s.id)) summarisedIds.add(s.id);
+    saveProgress();
+  });
+
+  // Apply the LLM call budget: core copy always runs, screening fills the rest.
+  const coreCalls = soloTasks.length + batchTasks.length;
+  const screeningBudget = Math.max(0, MAX_LLM_CALLS - coreCalls);
+  const runScreening = screeningTasks.slice(0, screeningBudget);
+  if (screeningTasks.length > runScreening.length) {
+    console.log(`LLM call cap ${MAX_LLM_CALLS}: ${screeningTasks.length - runScreening.length} screening chunk(s) dropped — singletons keep source headlines this run`);
+  }
+
+  console.log(`\n=== LLM execution: ${soloTasks.length} solo + ${batchTasks.length} batch + ${runScreening.length} screening chunks, concurrency ${LLM_CONCURRENCY} ===`);
+  const llmStart = Date.now();
+  await runPool([...soloTasks, ...batchTasks, ...runScreening], LLM_CONCURRENCY);
+  const llmMs = Date.now() - llmStart;
+  saveProgress(true);
+
+  // Apply fallback copy to all singletons, using clean headline where available.
+  // The screening call's editorial category replaces the ingest-time
+  // publisher/API metadata — it is the only comprehended judgement a
+  // singleton ever gets.
+  if (singletonTier.length > 0) {
+    for (const s of singletonTier) {
+      const cleanHeadline = cleanHeadlines.get(s.cluster.id);
+      const editorialCategory = llmCategories.get(s.cluster.id);
+      if (editorialCategory) s.cluster.category = normaliseCategory(editorialCategory);
+      applyFallbackToCluster(s.cluster, s.prepared, cleanHeadline);
+      s.cluster.updated = new Date().toISOString();
+      for (const story of s.prepared) summarisedIds.add(story.id);
+    }
+    saveProgress(true);
+    console.log(`  Singletons: ${cleanHeadlines.size} clean headlines, ${llmCategories.size} editorial categories, ${singletonTier.length - cleanHeadlines.size} source headlines as-is`);
   }
 
   if (skippedMinor > 0) console.log(`\nSkipped ${skippedMinor} minor updates (existing cluster + 1 new story, no re-summarisation needed)`);
@@ -449,16 +529,26 @@ async function main() {
   const { kept, dropped } = pruneEmbeddings(liveIds);
   if (dropped > 0) console.log(`Embeddings: pruned ${dropped} dead entries (${kept} live kept)`);
 
-  writeRunLog(digest, storiesToProcess.length, totalAdded, clustersCreated, totalUpdated, llmCalls, llmFailed, false, skippedMinor);
+  writeRunLog(digest, storiesToProcess.length, totalAdded, clustersCreated, totalUpdated, llmCalls, llmFailed, false, skippedMinor, {
+    storiesDeferred,
+    misclusterEjections,
+    embedMs,
+    clusterMs,
+    llmMs: llmMs || 0,
+    totalMs: Date.now() - runStart,
+  });
 
   const wouldHaveCalled = assignments.length;
   const saved = wouldHaveCalled - llmCalls;
   console.log(`\nSummarisation complete: ${totalAdded} stories added, ${clustersCreated} new clusters, ${totalUpdated} clusters updated.`);
   console.log(`LLM: ${llmCalls} calls (would have been ${wouldHaveCalled} without consolidation — saved ${saved}), ${llmFailed} fell back to heuristic.`);
   console.log(`Skipped ${skippedMinor} minor updates, ${singletonCount} singletons screened. Digest: ${digest.clusters.length} clusters.`);
+  console.log(`Timing: embed ${(embedMs/1000).toFixed(1)}s, cluster ${(clusterMs/1000).toFixed(1)}s, llm ${((llmMs||0)/1000).toFixed(1)}s, total ${((Date.now()-runStart)/1000).toFixed(1)}s` +
+    (storiesDeferred ? ` — ${storiesDeferred} stories deferred` : '') +
+    (misclusterEjections ? ` — ${misclusterEjections} miscluster ejections` : ''));
 }
 
-function writeRunLog(digest, processed, added, created, updated, llmCalls, llmFailed, skipped, skippedMinor = 0) {
+function writeRunLog(digest, processed, added, created, updated, llmCalls, llmFailed, skipped, skippedMinor = 0, extras = {}) {
   const runLog = loadJson(RUN_LOG_FILE, []);
   runLog.unshift({
     timestamp: new Date().toISOString(),
@@ -475,6 +565,7 @@ function writeRunLog(digest, processed, added, created, updated, llmCalls, llmFa
     chunks: llmCalls, // retained for frontend compatibility
     chunksFailed: llmFailed, // retained for frontend compatibility
     skipped,
+    ...extras,
   });
   saveJson(RUN_LOG_FILE, runLog.slice(0, 10));
 }
