@@ -391,4 +391,10 @@ async function main() {
   console.log(`Done. ${Object.keys(store.stories).length} stories in store, ${newForSummariser.length} new/updated for summariser.`);
 }
 
-main().catch(err => { console.error(err); process.exit(1); });
+// CLI script: force-exit on completion. RSS/API fetch connections (undici
+// keep-alive pool) can linger as open handles and hold the event loop alive
+// for hours — observed as CI runs hanging silently after "Done." until the
+// 6h GitHub timeout. All writes above are synchronous; nothing is lost.
+main()
+  .then(() => process.exit(0))
+  .catch(err => { console.error(err); process.exit(1); });

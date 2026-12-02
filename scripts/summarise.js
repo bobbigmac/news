@@ -570,4 +570,8 @@ function writeRunLog(digest, processed, added, created, updated, llmCalls, llmFa
   saveJson(RUN_LOG_FILE, runLog.slice(0, 10));
 }
 
-main().catch(err => { console.error(err); process.exit(1); });
+// Same force-exit rationale as fetch-news.js — LLM/embedding HTTP connections
+// can linger as open handles and hang the CI step for hours after completion.
+main()
+  .then(() => process.exit(0))
+  .catch(err => { console.error(err); process.exit(1); });
