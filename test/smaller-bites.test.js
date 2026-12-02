@@ -76,3 +76,41 @@ describe('miscluster resolution', () => {
     expect(batch).toContain('misclustered');
   });
 });
+
+import { repairDuplicatedSummary, fallbackClusterCopy } from '../scripts/cluster-copy.js';
+
+describe('duplicated summary repair', () => {
+  const title = 'Liquidated company behind much-loved York wine bar owes over £40,000';
+  const desc = 'The company behind a much-loved Haxby wine bar recently entered liquidation with debts topping £40,000.';
+
+  it('strips verbatim headline prefix and content echoing description', () => {
+    const broken = `${title} — ${desc} — ${desc}`;
+    expect(repairDuplicatedSummary(title, broken)).toBe(desc);
+  });
+
+  it('leaves clean LLM copy untouched', () => {
+    const clean = 'Sony confirmed record player counts across the launch window, exceeding prior platform highs.';
+    expect(repairDuplicatedSummary('GTA 6 breaks records', clean)).toBe(clean);
+  });
+
+  it('keeps content that continues past the shared prefix', () => {
+    const content = desc + ' Creditors were notified last week.';
+    const broken = `${title} — ${desc} — ${content}`;
+    const repaired = repairDuplicatedSummary(title, broken);
+    expect(repaired).toContain('Creditors were notified');
+    // the shared prefix appears only once
+    expect(repaired.split('The company behind').length - 1).toBe(1);
+  });
+
+  it('does not strip short coincidental overlaps (<6 words)', () => {
+    const a = 'The council voted today.';
+    const b = 'The council of elders objected strongly to the proposal.';
+    expect(repairDuplicatedSummary('x y z', `${a} — ${b}`)).toBe(`${a} — ${b}`);
+  });
+
+  it('fallback copy never contains the headline verbatim', () => {
+    const copy = fallbackClusterCopy([{ originalTitle: title, description: desc, content: desc, category: 'Business' }]);
+    expect(copy.summary.startsWith(copy.headline)).toBe(false);
+    expect(copy.summary.split('The company behind').length - 1).toBe(1);
+  });
+});

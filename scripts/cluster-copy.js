@@ -18,8 +18,8 @@ export function wordCount(text) {
 export const PROMPT_TEXT_CAP = 1000;
 export function prepareStoryForLLM(story) {
   const title = toPlainText(story.title || '');
-  const desc = toPlainText(story.description || '');
-  const content = toPlainText(story.content || '');
+  const desc = stripFeedBoilerplate(toPlainText(story.description || ''));
+  const content = stripFeedBoilerplate(toPlainText(story.content || ''));
   let combined = [title, desc, content].filter(Boolean).join(' — ');
   if (combined.length > PROMPT_TEXT_CAP) combined = combined.slice(0, PROMPT_TEXT_CAP) + '…';
   return {
@@ -115,11 +115,87 @@ export function findClusterForStory(digest, storyId) {
 
 // Source-derived copy for clusters without LLM text (singletons by design,
 // or LLM failure): the full source text, never truncated, never fake-ellipsed.
+// Repair duplicated text in fallback-style summaries. Fallback copy is built
+// from title + description + content, and feeds constantly repeat themselves:
+// the description echoes the title, the content echoes the description —
+// producing summaries that display the same sentence two or three times.
+// Word-level, conservative: only strips verbatim headline prefixes and
+// overlaps of 6+ words, so legitimate LLM copy passes through untouched.
+function summaryWords(s) { return (s || '').split(/\s+/).filter(Boolean); }
+function normWord(w) { return w.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''); }
+
+// Some feeds embed trailing boilerplate in their content ("The post X appeared
+// first on Y") which both duplicates the headline visibly and wastes prompt
+// tokens. Strip at the "The post" marker when the boilerplate follows.
+export function stripFeedBoilerplate(text) {
+  if (!text) return text;
+  const idx = text.indexOf('The post ');
+  if (idx > 40 && /(first appeared|appeared first)/.test(text.slice(idx, idx + 400))) {
+    return text.slice(0, idx).trim();
+  }
+  return text;
+}
+
+export function repairDuplicatedSummary(headline, summary, extraTitles = []) {
+  let text = stripFeedBoilerplate((summary || '').trim());
+  if (!text) return '';
+  // Strip a leading verbatim repeat of the title BEFORE segmenting —
+  // titles themselves often contain em-dashes, which would otherwise
+  // shatter the segment comparison. Try every known title variant
+  // longest-first: headlines can be truncated copies of the original story
+  // title, and matching only the truncated form leaves mangled residue.
+  // Word-level match, then drop the words plus any following dash separator.
+  const titles = [headline, ...extraTitles]
+    .filter(Boolean)
+    .map((t) => summaryWords(t).map(normWord))
+    .filter((w) => w.length >= 3)
+    .sort((a, b) => b.length - a.length);
+  const textW = summaryWords(text);
+  for (const titleW of titles) {
+    if (textW.length >= titleW.length && textW.slice(0, titleW.length).map(normWord).join('|') === titleW.join('|')) {
+      let rest = textW.slice(titleW.length).join(' ');
+      rest = rest.replace(/^[—\-\s]+/, '');
+      // Rebuild with the original spacing separator style; further segment
+      // dedupe below operates on what remains.
+      text = rest;
+      break;
+    }
+  }
+  if (!text) return '';
+  const segments = text.split(/\s+—\s+/).filter(Boolean);
+  const out = [];
+  for (const seg of segments) {
+    let w = summaryWords(seg);
+    // Strip leading overlap with the previous segment (content echoing desc)
+    if (out.length && w.length) {
+      const prev = summaryWords(out[out.length - 1]);
+      let overlap = 0;
+      const max = Math.min(prev.length, w.length);
+      while (overlap < max && normWord(prev[overlap]) === normWord(w[overlap])) overlap++;
+      if (overlap >= 6) w = w.slice(overlap);
+    }
+    if (w.length) out.push(w.join(' '));
+  }
+  const joined = out.join(' — ');
+  // Contentless summaries: when nothing remains but the title text itself
+  // (feeds with no real description/content), empty is the correct answer —
+  // the client shows the headline and no body, rather than the headline twice.
+  const joinedKey = summaryWords(joined).map(normWord).join('|');
+  if (joinedKey && titles.some((titleW) => titleW.join('|') === joinedKey)) return '';
+  return joined;
+}
+
 export function fallbackClusterCopy(stories, cleanHeadline) {
   const lead = stories[0];
   const rawHeadline = lead.originalTitle || lead.title || 'Untitled';
   const headline = cleanHeadline || rawHeadline;
-  const summary = (lead.text || '').trim();
+  // Summary comes from description + content only — never the title, which is
+  // already displayed as the headline directly above it.
+  const joined = [lead.description, lead.content].filter(Boolean).join(' — ');
+  let summary = repairDuplicatedSummary('', joined);
+  if (summary.length > 600) {
+    summary = summary.slice(0, 600).replace(/\s+\S*$/, '') + '…';
+  }
   const triggerWords = extractKeywords(headline + ' ' + summary).slice(0, 5);
   return { headline, summary, triggerWords, impact: 'medium', category: normaliseCategory(lead.category) };
 }
