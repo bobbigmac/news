@@ -7,6 +7,7 @@ import { enrichAllStories } from './story-enrich.js';
 import { canonicalCategory, recategoriseCluster } from './categories.js';
 import { collectSources } from './favicons.js';
 import { splitClientDigest } from './digest-split.js';
+import { loadMeasuredAxes } from './measured-axes.js';
 
 
 const CACHE_DIR = 'cache';
@@ -200,7 +201,18 @@ for (const f of ['favicon.ico', 'favicon-16x16.png', 'favicon-32x32.png', 'apple
 }
 // Machine-readable measured-source export, linked from measured-sources.html.
 const measuredSourcesFile = join('src', 'data', 'measured-sources.json');
-if (existsSync(measuredSourcesFile)) copyFileSync(measuredSourcesFile, join(OUT_DIR, 'measured-sources.json'));
+if (existsSync(measuredSourcesFile)) {
+  copyFileSync(measuredSourcesFile, join(OUT_DIR, 'measured-sources.json'));
+  writeFileSync(join(OUT_DIR, 'measured-axes.json'), JSON.stringify(loadMeasuredAxes(measuredSourcesFile), null, 2));
+}
+
+writeFileSync(join(OUT_DIR, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://bobdavies.co.uk/news/</loc></url>
+  <url><loc>https://bobdavies.co.uk/news/measured-sources.html</loc></url>
+  <url><loc>https://bobdavies.co.uk/news/relationships.html</loc></url>
+</urlset>
+`);
 
 console.log(`Build complete. ${digest.clusters.length} clusters, ${entities.length} entities, ${topics.length} topics, ${timeline.length} stories in timeline -> ${OUT_DIR}/dataset.json`);
 

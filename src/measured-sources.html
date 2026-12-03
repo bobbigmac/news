@@ -13,10 +13,26 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Measured source quality — The Daily Broadsheet">
   <meta property="og:description" content="Which headlines tell you something concrete — and which just want your click.">
+  <link rel="canonical" href="https://bobdavies.co.uk/news/measured-sources.html">
   <meta property="og:url" content="https://bobdavies.co.uk/news/measured-sources.html">
   <meta property="og:image" content="https://bobdavies.co.uk/news/og-measured.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Dataset",
+      "name": "Measured source quality",
+      "description": "Measured headline information value and attention packaging across news sources in The Daily Broadsheet.",
+      "url": "https://bobdavies.co.uk/news/measured-sources.html",
+      "isAccessibleForFree": true,
+      "distribution": [{
+        "@type": "DataDownload",
+        "encodingFormat": "application/json",
+        "contentUrl": "https://bobdavies.co.uk/news/measured-sources.json"
+      }]
+    }
+  </script>
   <script>
     (function() {
       var s = JSON.parse(localStorage.getItem('broadsheet-settings') || '{}');
@@ -50,9 +66,9 @@
     </label>
   </header>
 
-  <nav id="measured-filters" class="measured-filters" aria-label="Filter sources by type"></nav>
+  <nav id="measured-filters" class="measured-filters" aria-label="Filter sources by type"><!--prerender:measured-filters--></nav>
 
-  <main id="measured-main" class="measured-main" aria-live="polite"></main>
+  <main id="measured-main" class="measured-main" aria-live="polite"><!--prerender:measured-main--></main>
 
   <section id="methodology" class="methodology-section">
     <div class="methodology-card">

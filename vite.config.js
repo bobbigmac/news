@@ -1,13 +1,28 @@
 import { defineConfig } from 'vite';
 import { splitClientDigest } from './scripts/digest-split.js';
+import { loadMeasuredAxes } from './scripts/measured-axes.js';
+import { renderMeasuredFilters, renderMeasuredSourcesMain } from './scripts/static-pages/measured-sources-html.js';
+import { renderRelationshipsMain } from './scripts/static-pages/relationships-html.js';
+import { indentHtml } from './scripts/static-pages/html.js';
 import { readFileSync, existsSync } from 'fs';
 import { join } from 'path';
 import { fileURLToPath, URL } from 'node:url';
 
 const CACHE_DIR = 'cache';
+let measuredFiltersHtml;
+let measuredMainHtml;
+let relationshipsMainHtml;
 
 function loadJson(file, fallback) {
   try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return fallback; }
+}
+
+function replacePrerenderPlaceholder(html, name, content) {
+  const marker = `<!--prerender:${name}-->`;
+  if (!html.includes(marker)) {
+    throw new Error(`Missing static-content placeholder ${marker}`);
+  }
+  return html.replace(marker, `\n${indentHtml(content)}\n`);
 }
 
 export default defineConfig({
@@ -32,6 +47,23 @@ export default defineConfig({
     // Inject digest data at build time for preview
   },
   plugins: [
+    {
+      name: 'prerender-static-content-pages',
+      transformIndexHtml(html, ctx) {
+        if (ctx.filename.endsWith('measured-sources.html')) {
+          measuredFiltersHtml ||= renderMeasuredFilters();
+          measuredMainHtml ||= renderMeasuredSourcesMain();
+          let output = replacePrerenderPlaceholder(html, 'measured-filters', measuredFiltersHtml);
+          output = replacePrerenderPlaceholder(output, 'measured-main', measuredMainHtml);
+          return output;
+        }
+        if (ctx.filename.endsWith('relationships.html')) {
+          relationshipsMainHtml ||= renderRelationshipsMain();
+          return replacePrerenderPlaceholder(html, 'relationships-main', relationshipsMainHtml);
+        }
+        return html;
+      },
+    },
     {
       name: 'inject-digest',
       transformIndexHtml(html) {
@@ -62,6 +94,10 @@ export default defineConfig({
         };
         server.middlewares.use('/digest.json', serveSplit('recent'));
         server.middlewares.use('/digest-archive.json', serveSplit('archive'));
+        server.middlewares.use('/measured-axes.json', (req, res) => {
+          res.setHeader('Content-Type', 'application/json');
+          res.end(JSON.stringify(loadMeasuredAxes()));
+        });
         // Also serve run-log.json
         server.middlewares.use('/run-log.json', (req, res, next) => {
           const runLogPath = join(CACHE_DIR, 'run-log.json');

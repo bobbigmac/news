@@ -1,5 +1,35 @@
 # DONE
 
+## Static-first measured-sources and relationships pages (2026-12-03)
+
+- `measured-sources.html` and `relationships.html` now ship content-complete HTML
+  at build time. Pure string renderers in `scripts/static-pages/` generate the
+  sections, cards, closed-`<details>` detail bodies, filter controls, source
+  profiles, ownership notes, and external-assessment text; the
+  `prerender-static-content-pages` Vite plugin injects them into explicit
+  placeholders in the two page templates.
+- Measured source cards carry stable `measured-*` anchors plus machine-readable
+  overall and per-axis score attributes. Spiderweb SVGs are deliberately not
+  serialized into the static document; the browser lazily reconstructs them from
+  those attributes and the external `measured-axes.json` export when a card opens.
+- Static renderer output is formatted multiline semantic HTML rather than
+  compressed single-line markup, keeping `view-source` inspectable and avoiding
+  syntax-highlighter/browser stalls on very large lines. Search behaviour no
+  longer duplicates whole content blobs into `data-search` attributes; the
+  enhancement scripts index the visible DOM plus small source/family metadata.
+- The two page client bundles are now progressive-enhancement-only: measured
+  dropped from ~418KB raw/~84KB gzip to ~4KB/~1.6KB gzip, and relationships from
+  ~289KB/~74KB gzip to ~1KB/~0.5KB gzip, while the static HTML carries the
+  content directly for crawlers and no-JS readers.
+- Added self-referential canonicals, Dataset JSON-LD for the measured export,
+  and publication of `/news/sitemap.xml`. The domain-root `robots.txt` lives in
+  `projects/bobdavies/bobbigmac.github.io` and now allows crawling while pointing
+  at `https://bobdavies.co.uk/news/sitemap.xml`.
+- `test/static-content-pages.test.js` covers static HTML completeness, stable
+  anchors, escaping, filtering/search enhancement, nested relationships search
+  visibility, lazy spiderweb hydration, and multiline output bounds. Full suite:
+  148 tests passing at implementation time.
+
 ## Dead tree keys corrected to live domains (2026-11-28)
 
 ### Cache-size defences: sharded embeddings, compact writes, cache-audit tooling, dead-feed cleanup

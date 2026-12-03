@@ -1,10 +1,14 @@
 /* Split from measured-sources.css: expanded detail, spiderweb and source reading. */
 .measured-detail {
   display: grid;
-  grid-template-columns: minmax(250px, 360px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   border-top: 1px solid var(--rule);
   padding: 0.75rem 0.65rem 0.85rem;
+}
+
+.measured-detail.has-spiderweb {
+  grid-template-columns: minmax(250px, 360px) minmax(0, 1fr);
 }
 
 .spider-column {

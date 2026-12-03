@@ -1,5 +1,9 @@
 # TODO
 
+## Backlog: compact measured-card property names
+
+- [ ] Rename or compact the measured-card data properties in a future export update. Names such as `data-axis-time-place-anchor-adjusted-points` repeat across every card and inflate the static HTML; any shorter encoding needs the renderer, enhancement script, and tests updated together.
+
 ## Backlog: expansion-pool sources with no usable feed (2026-11-28)
 
 Revisit these from `.working/source-expansion-pool-2026-11-28.md` in future passes:

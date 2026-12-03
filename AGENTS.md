@@ -109,6 +109,30 @@ ms, payload sizes, archive timings, JS heap, DOM node count) via
 
 Default age window is 7 days for new readers (`DEFAULT_SETTINGS.ageLimit`).
 
+## Static content pages (build-time pre-rendering)
+
+`measured-sources.html` and `relationships.html` are static-first content pages:
+their meaningful HTML is generated at build time by pure string renderers in
+`scripts/static-pages/` and injected through the `prerender-static-content-pages`
+Vite plugin into explicit `<!--prerender:*-->` placeholders. The main news feed
+is intentionally not pre-rendered.
+
+- Closed `<details>` elements must still contain their full detail content in
+  the shipped HTML; do not create primary content only after a click.
+- The page client entries are progressive enhancement only. They must not
+  reimport the measured/relationship datasets or rebuild the DOM; they only bind
+  search/filter behaviour and small enhancements to the pre-rendered markup.
+- Measured spiderweb SVGs are not serialized into static HTML. Cards carry the
+  displayed axis scores as `data-axis-*` attributes; the client lazily fetches
+  the small `measured-axes.json` export and constructs the SVG when a card opens.
+- Renderers must emit readable multiline semantic HTML directly. Do not compress
+  pages into huge single-line output, embed data JSON islands, or duplicate whole
+  text blobs into search attributes; enhancement search indexes the visible DOM
+  plus small semantic metadata attributes.
+- Future pre-rendered pages (including reader-mode variants) should reuse this
+  placeholder/string-renderer pattern rather than adding jsdom, Puppeteer, or a
+  framework just for static content.
+
 ## Summarise Pipeline
 
 - `scripts/summarise.js` must always write a `run-log.json` entry, even when exiting early
