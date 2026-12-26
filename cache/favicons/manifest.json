@@ -1,0 +1,704 @@
+{
+  "metro.co.uk": {
+    "status": "ok",
+    "file": "metro.co.uk.ico",
+    "fetchedAt": 1795653828796,
+    "bytes": 1150
+  },
+  "ign.com": {
+    "status": "ok",
+    "file": "ign.com.ico",
+    "fetchedAt": 1795653828796,
+    "bytes": 15406
+  },
+  "mirror.co.uk": {
+    "status": "ok",
+    "file": "mirror.co.uk.ico",
+    "fetchedAt": 1795653828796,
+    "bytes": 1406
+  },
+  "reddit.com": {
+    "status": "ok",
+    "file": "reddit.com.png",
+    "fetchedAt": 1795653828796,
+    "bytes": 2441
+  },
+  "thestar.com.my": {
+    "status": "ok",
+    "file": "thestar.com.my.ico",
+    "fetchedAt": 1795653828796,
+    "bytes": 15086
+  },
+  "independent.co.uk": {
+    "status": "ok",
+    "file": "independent.co.uk.ico",
+    "fetchedAt": 1795653828796,
+    "bytes": 5430
+  },
+  "eurogamer.net": {
+    "status": "ok",
+    "file": "eurogamer.net.ico",
+    "fetchedAt": 1795653828796,
+    "bytes": 34494
+  },
+  "inquirer.com": {
+    "status": "ok",
+    "file": "inquirer.com.png",
+    "fetchedAt": 1795653828796,
+    "bytes": 388
+  },
+  "theregister.com": {
+    "status": "ok",
+    "file": "theregister.com.ico",
+    "fetchedAt": 1795653828796,
+    "bytes": 15086
+  },
+  "news.xbox.com": {
+    "status": "ok",
+    "file": "news.xbox.com.png",
+    "fetchedAt": 1795653828796,
+    "bytes": 61608
+  },
+  "vice.com": {
+    "status": "ok",
+    "file": "vice.com.ico",
+    "fetchedAt": 1795653828796,
+    "bytes": 198
+  },
+  "windowscentral.com": {
+    "status": "ok",
+    "file": "windowscentral.com.png",
+    "fetchedAt": 1795653828796,
+    "bytes": 570
+  },
+  "winnipegfreepress.com": {
+    "status": "ok",
+    "file": "winnipegfreepress.com.ico",
+    "fetchedAt": 1795653828796,
+    "bytes": 198
+  },
+  "upi.com": {
+    "status": "ok",
+    "file": "upi.com.ico",
+    "fetchedAt": 1795653828796,
+    "bytes": 1406
+  },
+  "gamespot.com": {
+    "status": "ok",
+    "file": "gamespot.com.webp",
+    "fetchedAt": 1795654302454,
+    "bytes": 588
+  },
+  "dailymail.com": {
+    "status": "ok",
+    "file": "dailymail.com.png",
+    "fetchedAt": 1795654302454,
+    "bytes": 397
+  },
+  "dev.to": {
+    "status": "ok",
+    "file": "dev.to.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 647
+  },
+  "cityam.com": {
+    "status": "ok",
+    "file": "cityam.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 198
+  },
+  "kotaku.com": {
+    "status": "ok",
+    "file": "kotaku.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15086
+  },
+  "jpost.com": {
+    "status": "ok",
+    "file": "jpost.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15406
+  },
+  "phys.org": {
+    "status": "ok",
+    "file": "phys.org.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15086
+  },
+  "medicalxpress.com": {
+    "status": "ok",
+    "file": "medicalxpress.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15086
+  },
+  "bbc.co.uk": {
+    "status": "ok",
+    "file": "bbc.co.uk.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15086
+  },
+  "theguardian.com": {
+    "status": "ok",
+    "file": "theguardian.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 4286
+  },
+  "punchng.com": {
+    "status": "ok",
+    "file": "punchng.com.webp",
+    "fetchedAt": 1795654593924,
+    "bytes": 396
+  },
+  "ft.com": {
+    "status": "failed",
+    "fetchedAt": 1795654593924
+  },
+  "thisismoney.co.uk": {
+    "status": "ok",
+    "file": "thisismoney.co.uk.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 664
+  },
+  "koreatimes.co.kr": {
+    "status": "ok",
+    "file": "koreatimes.co.kr.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 159214
+  },
+  "nypost.com": {
+    "status": "ok",
+    "file": "nypost.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 198
+  },
+  "abc.net.au": {
+    "status": "ok",
+    "file": "abc.net.au.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 22382
+  },
+  "newscientist.com": {
+    "status": "ok",
+    "file": "newscientist.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 198
+  },
+  "businessinsider.com": {
+    "status": "ok",
+    "file": "businessinsider.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15086
+  },
+  "notebookcheck.net": {
+    "status": "ok",
+    "file": "notebookcheck.net.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 894
+  },
+  "brecorder.com": {
+    "status": "ok",
+    "file": "brecorder.com.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 3023
+  },
+  "finextra.com": {
+    "status": "ok",
+    "file": "finextra.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15406
+  },
+  "thehindu.com": {
+    "status": "ok",
+    "file": "thehindu.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 5430
+  },
+  "tweaktown.com": {
+    "status": "ok",
+    "file": "tweaktown.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15086
+  },
+  "standard.co.uk": {
+    "status": "ok",
+    "file": "standard.co.uk.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15086
+  },
+  "handelsblatt.com": {
+    "status": "ok",
+    "file": "handelsblatt.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15086
+  },
+  "nst.com.my": {
+    "status": "ok",
+    "file": "nst.com.my.webp",
+    "fetchedAt": 1795654593924,
+    "bytes": 190
+  },
+  "obits.oregonlive.com": {
+    "status": "ok",
+    "file": "obits.oregonlive.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15086
+  },
+  "techradar.com": {
+    "status": "ok",
+    "file": "techradar.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15086
+  },
+  "inc.com": {
+    "status": "ok",
+    "file": "inc.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15086
+  },
+  "qz.com": {
+    "status": "ok",
+    "file": "qz.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15086
+  },
+  "wccftech.com": {
+    "status": "ok",
+    "file": "wccftech.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15406
+  },
+  "marketbeat.com": {
+    "status": "ok",
+    "file": "marketbeat.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 34494
+  },
+  "cbsnews.com": {
+    "status": "ok",
+    "file": "cbsnews.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 1150
+  },
+  "semafor.com": {
+    "status": "ok",
+    "file": "semafor.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 7406
+  },
+  "dailymaverick.co.za": {
+    "status": "ok",
+    "file": "dailymaverick.co.za.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15406
+  },
+  "businessday.ng": {
+    "status": "ok",
+    "file": "businessday.ng.jpg",
+    "fetchedAt": 1795654593924,
+    "bytes": 852
+  },
+  "psypost.org": {
+    "status": "ok",
+    "file": "psypost.org.webp",
+    "fetchedAt": 1795654593924,
+    "bytes": 670
+  },
+  "qatar-tribune.com": {
+    "status": "ok",
+    "file": "qatar-tribune.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 32038
+  },
+  "newsweek.com": {
+    "status": "ok",
+    "file": "newsweek.com.svg",
+    "fetchedAt": 1795654593924,
+    "bytes": 485
+  },
+  "dw.com": {
+    "status": "ok",
+    "file": "dw.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 16958
+  },
+  "dailytimes.com.pk": {
+    "status": "ok",
+    "file": "dailytimes.com.pk.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 1150
+  },
+  "scmp.com": {
+    "status": "ok",
+    "file": "scmp.com.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 126
+  },
+  "pbs.org": {
+    "status": "ok",
+    "file": "pbs.org.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15086
+  },
+  "myjoyonline.com": {
+    "status": "ok",
+    "file": "myjoyonline.com.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 943
+  },
+  "smh.com.au": {
+    "status": "ok",
+    "file": "smh.com.au.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 4158
+  },
+  "theage.com.au": {
+    "status": "ok",
+    "file": "theage.com.au.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 4158
+  },
+  "statnews.com": {
+    "status": "ok",
+    "file": "statnews.com.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 1239
+  },
+  "thenationalnews.com": {
+    "status": "ok",
+    "file": "thenationalnews.com.webp",
+    "fetchedAt": 1795654593924,
+    "bytes": 496
+  },
+  "chalkbeat.org": {
+    "status": "ok",
+    "file": "chalkbeat.org.webp",
+    "fetchedAt": 1795654593924,
+    "bytes": 484
+  },
+  "nasdaq.com": {
+    "status": "ok",
+    "file": "nasdaq.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15086
+  },
+  "globalnews.ca": {
+    "status": "ok",
+    "file": "globalnews.ca.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 198
+  },
+  "courant.com": {
+    "status": "ok",
+    "file": "courant.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 198
+  },
+  "sports.yahoo.com": {
+    "status": "ok",
+    "file": "sports.yahoo.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 2238
+  },
+  "frontiersin.org": {
+    "status": "ok",
+    "file": "frontiersin.org.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15086
+  },
+  "nature.com": {
+    "status": "failed",
+    "fetchedAt": 1795654593924
+  },
+  "freemalaysiatoday.com": {
+    "status": "ok",
+    "file": "freemalaysiatoday.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 12014
+  },
+  "arabianbusiness.com": {
+    "status": "failed",
+    "fetchedAt": 1795654593924
+  },
+  "bgr.com": {
+    "status": "ok",
+    "file": "bgr.com.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 8641
+  },
+  "english.ajel.sa": {
+    "status": "ok",
+    "file": "english.ajel.sa.svg",
+    "fetchedAt": 1795654593924,
+    "bytes": 283
+  },
+  "aljazeera.com": {
+    "status": "ok",
+    "file": "aljazeera.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 3734
+  },
+  "premiumtimesng.com": {
+    "status": "ok",
+    "file": "premiumtimesng.com.webp",
+    "fetchedAt": 1795654593924,
+    "bytes": 850
+  },
+  "sciencealert.com": {
+    "status": "ok",
+    "file": "sciencealert.com.webp",
+    "fetchedAt": 1795654593924,
+    "bytes": 780
+  },
+  "worldsoccertalk.com": {
+    "status": "ok",
+    "file": "worldsoccertalk.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 1150
+  },
+  "lemonde.fr": {
+    "status": "ok",
+    "file": "lemonde.fr.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 362
+  },
+  "engadget.com": {
+    "status": "ok",
+    "file": "engadget.com.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 8648
+  },
+  "onlineathens.com": {
+    "status": "ok",
+    "file": "onlineathens.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 615
+  },
+  "euronews.com": {
+    "status": "ok",
+    "file": "euronews.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 7406
+  },
+  "channelnewsasia.com": {
+    "status": "ok",
+    "file": "channelnewsasia.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15406
+  },
+  "endpoints.news": {
+    "status": "ok",
+    "file": "endpoints.news.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 10614
+  },
+  "middleeasteye.net": {
+    "status": "ok",
+    "file": "middleeasteye.net.gif",
+    "fetchedAt": 1795654593924,
+    "bytes": 43
+  },
+  "medpagetoday.com": {
+    "status": "ok",
+    "file": "medpagetoday.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 4154
+  },
+  "discovermagazine.com": {
+    "status": "ok",
+    "file": "discovermagazine.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15406
+  },
+  "kait8.com": {
+    "status": "ok",
+    "file": "kait8.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 33310
+  },
+  "businesskorea.co.kr": {
+    "status": "ok",
+    "file": "businesskorea.co.kr.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 1144
+  },
+  "hothardware.com": {
+    "status": "ok",
+    "file": "hothardware.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 85886
+  },
+  "nytimes.com": {
+    "status": "ok",
+    "file": "nytimes.com.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 1648
+  },
+  "nautil.us": {
+    "status": "ok",
+    "file": "nautil.us.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 11519
+  },
+  "dailypost.ng": {
+    "status": "ok",
+    "file": "dailypost.ng.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 10990
+  },
+  "rnz.co.nz": {
+    "status": "ok",
+    "file": "rnz.co.nz.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 3638
+  },
+  "axios.com": {
+    "status": "ok",
+    "file": "axios.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 4286
+  },
+  "space.com": {
+    "status": "ok",
+    "file": "space.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 1150
+  },
+  "france24.com": {
+    "status": "ok",
+    "file": "france24.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 2734
+  },
+  "newsinfo.inquirer.net": {
+    "status": "ok",
+    "file": "newsinfo.inquirer.net.webp",
+    "fetchedAt": 1795654593924,
+    "bytes": 910
+  },
+  "kitguru.net": {
+    "status": "ok",
+    "file": "kitguru.net.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 2523
+  },
+  "politico.eu": {
+    "status": "ok",
+    "file": "politico.eu.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 4119
+  },
+  "freepressjournal.in": {
+    "status": "ok",
+    "file": "freepressjournal.in.jpg",
+    "fetchedAt": 1795654593924,
+    "bytes": 5483
+  },
+  "seekingalpha.com": {
+    "status": "ok",
+    "file": "seekingalpha.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 5430
+  },
+  "belfastlive.co.uk": {
+    "status": "ok",
+    "file": "belfastlive.co.uk.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 1150
+  },
+  "thejakartapost.com": {
+    "status": "ok",
+    "file": "thejakartapost.com.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 1097
+  },
+  "arstechnica.com": {
+    "status": "ok",
+    "file": "arstechnica.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 22382
+  },
+  "androidheadlines.com": {
+    "status": "ok",
+    "file": "androidheadlines.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15086
+  },
+  "usatoday.com": {
+    "status": "ok",
+    "file": "usatoday.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 476
+  },
+  "indiatoday.in": {
+    "status": "ok",
+    "file": "indiatoday.in.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 4286
+  },
+  "torontosun.com": {
+    "status": "ok",
+    "file": "torontosun.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 15086
+  },
+  "techspot.com": {
+    "status": "ok",
+    "file": "techspot.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 38630
+  },
+  "peopledaily.digital": {
+    "status": "ok",
+    "file": "peopledaily.digital.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 1390
+  },
+  "malaymail.com": {
+    "status": "ok",
+    "file": "malaymail.com.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 262
+  },
+  "colombiaone.com": {
+    "status": "ok",
+    "file": "colombiaone.com.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 801
+  },
+  "digitaltrends.com": {
+    "status": "ok",
+    "file": "digitaltrends.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 198
+  },
+  "github.com": {
+    "status": "ok",
+    "file": "github.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 6518
+  },
+  "euroweeklynews.com": {
+    "status": "ok",
+    "file": "euroweeklynews.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 1150
+  },
+  "rte.ie": {
+    "status": "ok",
+    "file": "rte.ie.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 1166
+  },
+  "universetoday.com": {
+    "status": "ok",
+    "file": "universetoday.com.ico",
+    "fetchedAt": 1795654593924,
+    "bytes": 4286
+  },
+  "en.interfax.com.ua": {
+    "status": "ok",
+    "file": "en.interfax.com.ua.png",
+    "fetchedAt": 1795654593924,
+    "bytes": 2539
+  }
+}
